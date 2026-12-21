@@ -1,0 +1,165 @@
+.portrait-cover :is(.profile-link, .address, .mail, .socials) { display: flex; align-items: center; }
+.portrait-cover {
+  --inset: clamp(22px,2.65cqw,48px);
+  border-radius: var(--r); view-transition-name: portrait; position: relative; overflow: clip; background: #241f1b;
+  isolation: isolate; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: var(--inset); padding-bottom: clamp(17px,3cqh,32px);
+  transform: perspective(1600px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition: transform .25s cubic-bezier(.18,.65,.3,1);
+}
+.portrait-hit, .portrait-hit::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portrait-hit { overflow: hidden; text-align: left; }
+.portrait-hit img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 36%;
+  filter: saturate(.81) contrast(1.04); transition: transform .74s cubic-bezier(.2,.7,.25,1);
+}
+.portrait-hit::after {
+  content: ''; pointer-events: none;
+  background: linear-gradient(0deg, #080b10f7 0%, #0a0c11d4 18%, #11141a78 38%, #140d0b08 66%),
+              linear-gradient(60deg, #190f0a5c, transparent 53%);
+}
+.portrait-hit:is(:focus-visible,:hover) img { transform: scale(1.035); }
+.portrait-hit:focus-visible { outline-offset: -4px; border-radius: inherit; }
+.profile-link {
+  z-index: 1; gap: 7px; position: absolute; top: clamp(16px,2.8cqh,30px); right: clamp(16px,1.9cqw,30px);
+  padding: 0 15px; min-height: 40px; border-radius: 30px; color: #f5f9ff; background: #090c1270;
+  backdrop-filter: blur(15px); border: 1px solid #fff5e24a; font-size: .86rem;
+  transition: background .2s;
+}
+.profile-link svg { width: 15px; height: 15px; }
+.portrait-hit:is(:focus-visible,:hover) .profile-link { background: #070a10c4; }
+.portrait-type { position: relative; pointer-events: none; }
+.portrait-type h1 {
+  font-synthesis: style; font: 400 clamp(3.8rem,min(7.85cqw,12.25cqh),8.5rem)/.89 var(--display);
+  margin-left: -.03em; letter-spacing: -.057em; color: #f5f9ff;
+}
+.portrait-type h1 em { color: #b3f1fa; }
+.portrait-type p {
+  margin-top: clamp(12px,2.6cqh,26px); font-size: clamp(1rem,1.5cqw,1.42rem);
+  font-weight: 540; letter-spacing: -.031em; color: #f5f9ff;
+}
+.portrait-type > span { display: block; margin-top: 4px; color: #d6deea; font-size: clamp(.85rem,1.16cqw,1.08rem); }
+.contacts {
+  display: flex; gap: 8px; position: relative; align-items: center; justify-content: space-between;
+  padding-top: clamp(11px,2.4cqh,22px); margin-top: clamp(16px,3.15cqh,32px);
+  border-top: 1px solid #fff1df45;
+}
+.address { position: relative; min-width: 0; gap: 3px; }
+.contacts .mail {
+  gap: 9px; min-height: 42px; color: #f5f9ff; font-size: clamp(.86rem,1.15cqw,1.08rem);
+  font-weight: 450; letter-spacing: -.014em; user-select: text;
+}
+.contacts .mail svg { width: 18px; height: 18px; }
+.contacts .mail:hover { text-decoration: underline; text-underline-offset: .3em; }
+.socials { gap: 8px; }
+.icon-link {
+  display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px;
+  position: relative; border: 1px solid #f2f7ff4a; border-radius: 50%;
+  background: #ffffff07; color: var(--fg); transition: color .2s, background .2s, transform .2s;
+}
+.copy-mail { border: 0; background: none; color: #c5ceda; }
+.copy-mail svg { width: 16px; height: 16px; }
+.hint, .copy-feedback:not(:empty) {
+  position: absolute; bottom: calc(100% + 6px); right: 0; white-space: nowrap;
+  padding: 8px 11px; border-radius: 8px; background: var(--paper); color: var(--ink);
+  box-shadow: 0 4px 14px #0003; font-weight: 550; font-size: .78rem; pointer-events: none;
+}
+.hint { opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; }
+.copy-feedback:not(:empty) { left: 0; right: auto; }
+.icon-link:is(:hover,:focus-visible) { color: var(--ink); background: var(--paper); }
+.icon-link:is(:hover,:focus-visible) .hint { opacity: 1; transform: translateY(0); }
+.address:has(.copy-feedback:not(:empty)) .hint { opacity: 0; }
+.icon-link:active, .pdf:active { transform: scale(.95); }
+.portrait-cover { min-width: 0; }
+.portrait-cover::after {
+  content: ''; pointer-events: none; position: absolute; inset: 0;
+  box-shadow: inset 0 0 0 1px #edf5ff20; border-radius: inherit;
+}
+.portrait-type h1 em { font-style: italic; }
+.profile-link:has(> svg:only-child) { padding-inline: 12px; }
+@container stage (width < 1100px) {
+  .portrait-cover { --inset: 2.2cqw; }
+  .contacts, .socials { gap: 6px; }
+  .contacts .mail { gap: 6px; }
+  .contacts .mail svg { width: 16px; }
+  .icon-link { width: 40px; height: 40px; }
+  .copy-mail { width: 31px; }
+}
+@container stage (width < 865px) {
+  .contacts .mail svg { display: none; }
+  .contacts .mail { font-size: .79rem; }
+  .icon-link { width: 36px; height: 36px; }
+  .copy-mail { width: 27px; }
+  .contacts, .socials { gap: 4px; }
+  .portrait-type p { font-size: .95rem; }
+  .portrait-type > span { font-size: .79rem; }
+}
+@container stage (aspect-ratio < 1.13) and (width >= 700px) {
+  .portrait-hit img { object-position: 49% center; }
+  .portrait-type h1 { font-size: 8.3cqw; }
+}
+@container stage (height < 570px) and (width >= 700px) {
+  .portrait-cover { padding-bottom: 14px; }
+  .portrait-type h1 { font-size: min(7.5cqw,11cqh); }
+  .portrait-type p { margin-top: 2.3cqh; }
+  .contacts { padding-top: 1.6cqh; margin-top: 2cqh; }
+}
+@container stage (width >= 520px) and ((height < 410px) or ((height < 493px) and (width < 700px))) {
+  .portrait-cover { padding: 0 16px 8px; }
+  .portrait-hit img { object-position: center 33%; }
+  .portrait-type h1 { font-size: min(5.5cqw,11cqh); }
+  .portrait-type h1 br { display: none; }
+  .portrait-type p { margin-top: 6px; font-size: .85rem; }
+  .portrait-type > span, .contacts .mail svg { display: none; }
+  .contacts { padding-top: 4px; margin-top: 9px; }
+  .contacts .mail { min-height: 34px; font-size: .77rem; }
+  .icon-link { height: 34px; width: 34px; }
+  .copy-mail { width: 25px; }
+  .profile-link { font-size: .78rem; min-height: 32px; right: 12px; top: 12px; }
+}
+@container stage ((width < 700px) and (height >= 493px)) or (width < 520px) {
+  .portrait-cover { --inset: clamp(14px,4.7cqw,24px); padding-bottom: 1.4cqh; }
+  .portrait-hit img { object-position: 50% 59%; }
+  .portrait-hit::after {
+    background: linear-gradient(0deg,#080b11f9,#0a0e16ae 26%,#0e11153a 53%,transparent 77%),
+      linear-gradient(58deg,#0c0b139c,transparent 58%);
+  }
+  .profile-link { min-height: 34px; font-size: .78rem; top: 12px; right: 12px; padding-inline: 12px; }
+  .portrait-type h1 { line-height: .96; font-size: min(12cqw,6.6cqh); }
+  .portrait-type h1 br { display: none; }
+  .portrait-type p { font-size: clamp(.85rem,3.8cqw,1.1rem); margin-top: 1cqh; }
+  .portrait-type > span { font-size: clamp(.72rem,3.1cqw,.95rem); margin-top: 3px; }
+  .contacts { padding-top: .9cqh; margin-top: 1.4cqh; gap: 2px; }
+  .contacts .mail { min-height: 38px; font-size: clamp(.75rem,3.52cqw,.94rem); }
+  .contacts .mail svg { display: block; }
+  .icon-link { width: 39px; height: 39px; }
+  .copy-mail { width: 31px; }
+  .socials { gap: 7px; }
+}
+@container stage (((width < 700px) and (height < 610px)) or (width < 334px)) {
+  .portrait-type > span, .contacts .mail svg { display: none; }
+  .contacts { padding-top: 4px; margin-top: 7px; }
+  .contacts .mail { min-height: 35px; }
+  .icon-link { width: 35px; height: 35px; }
+  .copy-mail { width: 26px; }
+  .socials { gap: 5px; }
+}
+
+@container stage (width < 700px) and ((height >= 493px) or (width < 520px)) and (aspect-ratio > .71) {
+  .home-layout .portrait-hit img { object-position: 50% 50%; }
+  .home-layout .portrait-type h1 { font-size: min(9cqw,6.45cqh); }
+  .home-layout .portrait-type > span { display: none; }
+}
+@container stage (width < 700px) and (width >= 520px) and ((height < 410px) or ((height < 493px) and (width < 700px))) {
+  .portrait-cover { padding: 0 11px 6px; }
+  .portrait-type p { font-size: .75rem; }
+  .portrait-type h1 { font-size: 4.93cqw; }
+  .contacts .mail { font-size: min(1.86cqw,.735rem); }
+  .contacts, .socials { gap: 2px; }
+  .icon-link { width: 30px; height: 30px; }
+  .copy-mail { width: 24px; }
+  .icon-link svg { width: 16px; height: 16px; }
+}
+@container stage (width < 334px) {
+  .home-layout .portrait-hit img { object-position: 50% 54%; }
+}

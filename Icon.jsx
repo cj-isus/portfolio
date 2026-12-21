@@ -1,0 +1,43 @@
+import React from 'react';
+
+const paths = {
+  search: 'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15.5 15.5l5 5',
+  play: 'M7 4l13 8-13 8z',
+  enter: 'M20 5v8H4m5-5-5 5 5 5',
+  info: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5m0-9v.4',
+  school: 'M3 9h18l-9-6-9 6zm3.5 3v5M12 12v5m5.5-5v5M3 20h18',
+  file: 'M5 3h9l5 5v13H5zm9 0v5h5m-10 5h6m-6 4h4',
+  code: 'm8 7-5 5 5 5m8-10 5 5-5 5m-2-14-4 18',
+  sport: 'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 12Q8 7 9 3m3 9q6 0 9 4m-9-4q-3 6-8 6m11-6Q12 8 13 3m-3 12q5-1 9 4M4 16q4-1 6-7',
+  swipe: 'M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4',
+  checkCircle: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-13 0 3 3 5-6',
+  chev: 'm9 6 6 6-6 6',
+  layers: 'm2 8 10-5 10 5-10 5zm0 4 10 5 10-5M2 16l10 5 10-5',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  lock: 'M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+  copy: 'M8 8h12v13H8zM16 5V3H4v13h1',
+  check: 'M4 12l5 5L20 6',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  home: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  experience: 'M4 7h16v13H4zM8 7V4h8v3M4 12h16',
+  skills: 'm8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18',
+  education: 'm2 9 10-5 10 5-10 5zm5 3v5l5 3 5-3v-5',
+  about: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8v-1a7 5 0 0 1 14 0v1',
+  up: 'M6 18 18 6M6 6h12v12',
+  right: 'M4 12h15m-5-5 5 5-5 5',
+  left: 'M20 12H5m5 5-5-5 5-5',
+  download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  layout: 'M3 5h18v14H3zM3 9h18M9 10v9',
+  chat: 'M4 4h16v12H9l-5 4zM8 9h8m-8 3h5',
+  bell: 'M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3zm5 3h4',
+  shield: 'm12 3 8 3v6c0 3-4 7-8 9-4-2-8-6-8-9V6l8-3zm-3 9 2 2 4-4',
+  data: 'M4 20h16M6 16v-5m6 5V7m6 9v-9',
+  signal: 'M2 12h5l3-7 3 14 3-7h6',
+  mail: 'M3 6h18v12H3zm0 1 9 7 9-7',
+  close: 'M6 6l12 12M18 6 6 18',
+  zoom: 'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',
+};
+export function Icon({ name }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+}

@@ -361,7 +361,7 @@
   position:relative; width:min(100%,66dvh); cursor:zoom-in;
   box-shadow:0 12px 40px #0005; border-radius:18px;
 }
-.thesis-preview img { width:100%; display:block; border-radius:inherit; }
+.thesis-preview img { width:100%; aspect-ratio:auto 4 / 3; display:block; border-radius:inherit; background:#ffffff06; }
 .thesis-preview:hover .photo-zoom { transform:scale(1.06); }
 .notes-tabs[data-count="5"] { gap:min(2.6vw,32px); }
 @media (max-width:550px) {

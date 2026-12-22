@@ -88,7 +88,8 @@ export const skills = [
       ['Wails', 'Связь Go и веб-интерфейса в клиенте Snowden System V3.'],
       ['Vue 3', 'Интерфейс клиента Snowden System V3.'],
       ['Playwright', 'Проверка пользовательских сценариев Snowden System V3.'],
-      ['Vitest', 'Тесты интерфейса Snowden System V3.']
+      ['Vitest', 'Тесты интерфейса Snowden System V3.'],
+      ['C#', 'Для Edge Switch сделал панель настройки жестов на WinForms. Через Win32 возвращаю фокус в прежнее окно при смене ПК.']
     ]
   },
   {

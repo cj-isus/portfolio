@@ -92,6 +92,12 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 .nav button:is([aria-current],:hover) { color: var(--fg); }
 .nav button > svg { display: none; }
+.nav-short { display:none; }
+@media (max-width: 1150px) {
+  .nav-full { display:none; }
+  .nav-short { display:inline; }
+  .nav button { padding-inline:clamp(9px,1.3vw,15px); }
+}
 .mast-actions { justify-content: end; gap: clamp(10px,1.65vw,32px); }
 .pdf {
   justify-content: center; gap: 9px; border-radius: 30px; padding-inline: 19px;
@@ -216,7 +222,7 @@ body:has(dialog:modal) { overflow: hidden; }
 }
 @media (max-width: 930px) {
   #home-link span, .pdf span { display: none; }
-  .nav button { padding-inline: 13px; font-size: .84rem; }
+  .nav button { padding-inline: 10px; font-size: .84rem; }
   .pdf { height: 42px; padding-inline: 14px; }
   .circle { width: 41px; height: 41px; }
   .position { margin-right: 5px; }
@@ -277,7 +283,7 @@ body:has(dialog:modal) { overflow: hidden; }
   :root { --mast: 53px; --bottom: 11px; --outer: 2.4vw; --gap: 3cqw; }
   .surface { min-height: 320px; }
   .mast { gap: 7px; }
-  .nav button { padding-inline: 1.48vw; }
+  .nav button { padding-inline: clamp(5px,1.14vw,12px); }
   .monogram { width: 41px; }
   .nav { padding: 2px; }
   .nav button, .pdf { height: 34px; font-size: .78rem; }

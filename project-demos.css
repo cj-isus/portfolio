@@ -1,0 +1,193 @@
+/* The project examples share the existing dialog, tabs and controls. */
+.lab:has(.demo-info) {
+  container: project / inline-size;
+  gap: clamp(12px,1.8dvh,18px);
+  padding: clamp(18px,2.2vw,29px);
+  background: linear-gradient(155deg,rgb(var(--tone) / .055),transparent 52%),#181c24;
+}
+.demo-info { min-height: 2.86em; }
+.lab:has(.demo-info) .lab-options button { flex: 1 1 0; padding-inline: 5px; }
+.lab:has(.demo-info) .lab-options [aria-pressed=true] {
+  background: rgb(var(--tone) / .125); box-shadow:inset 0 0 0 1px rgb(var(--tone) / .19);
+}
+.demo-chat {
+  --inset: clamp(10px,3.8cqi,17px);
+  padding: var(--inset);
+  border:1px solid #d5cdff16; border-radius: 20px;
+  background: radial-gradient(95% 100% at 96% 0%, #38285699, transparent),
+    radial-gradient(70% 66% at 0% 40%, #394a6c45, transparent), #10111c;
+  box-shadow:inset 0 1px 5px #0909153d;
+  font-size:clamp(.84rem,3.58cqi,.99rem);
+}
+.demo-thread { display:grid; gap:.4em; align-content:start; min-height: 9.88em; }
+.demo-message {
+  display:flex; align-items:flex-end; gap:.85em;
+  max-width:94%; padding:.54em .8em; justify-self:start;
+  border-radius: 16px 16px 16px 4px; background:#282f40;
+  box-shadow:inset 0 1px 0 #ffffff08;
+  line-height:1.26; color:#f3f5ff; animation:lift .28s var(--ease);
+}
+.demo-message[data-own=true] {
+  justify-self:end; border-radius:16px 16px 4px 16px;
+  background:linear-gradient(110deg,#5b468b,#493974);
+}
+.demo-message small {
+  display:flex; align-items:center; gap:3px; flex:none; padding-bottom:.1em;
+  color:#b9c3d6; font-size:.705em; line-height:1.08; letter-spacing:0;
+}
+.demo-message[data-own=true] small { color:#e4d7ff; }
+.demo-message svg { width:1.35em; height:.85em; }
+.demo-toolbar { display:flex; align-items:center; gap:5px; margin:4px 0 5px; min-height:40px; }
+.demo-toolbar > span { margin-right:auto; font-size:.845em; color:#c7c4d2; }
+.demo-toolbar button {
+  min-height: 38px; padding: 5px .72em; background:rgb(var(--tone) / .09);
+  color:#ded3ff; font-size:.876em; border-radius:12px; transition:background .2s, scale .2s;
+}
+.demo-toolbar button:hover { background:rgb(var(--tone) / .18); }
+.demo-toolbar button:active { scale:.965; }
+.demo-preview {
+  margin-top:.32em; padding-left:.7em; border-left:2px solid var(--mark);
+  line-height:1.34; animation: lift .28s var(--ease);
+}
+.demo-preview span { display:block; font-size:.82em; color:var(--mark); font-weight:550; }
+.demo-thread:has(+ .demo-preview) { min-height:auto; }
+.demo-composer {
+  display:flex; align-items:center; gap:.65em; border-radius:22px; background:#222431;
+  padding:.63em .86em; border:1px solid #eeeaff1a; min-height:44px;
+}
+.demo-composer > span:first-child { font-size:1.48em; line-height:1; color:var(--mark); }
+.demo-composer > span + span { animation:lift .2s var(--ease); }
+.demo-composer[data-empty=true] { color:#abb2c4; }
+.demo-composer i { display:inline-block; width:2px; height:1em; margin-left:2px; vertical-align:-.13em; background:var(--mark); }
+
+/* Screen illustrations are drawn in a 404 × 156 view box. */
+.pc-pair {
+  background:radial-gradient(ellipse at 30% 0%,#48353466,transparent 62%),#10141c;
+  border:1px solid #d9e8fc15; border-radius:18px; padding:clamp(12px,4cqi,21px) 3.8cqi 3.7cqi;
+}
+.pc-art { width:100%; height:auto; overflow:visible; }
+.pc-device { opacity:.62; transition:opacity .42s var(--ease); }
+.pc-device[data-focus=true] { opacity:1; }
+.pc-edge { stroke:var(--mark); filter:drop-shadow(0 0 4px #ff8e47); }
+.pc-pair:is([data-pose=local],[data-pose=drag]) .pc-edge { stroke:#bbc3cf; filter:none; stroke-dasharray:3 7; }
+.pc-pointer {
+  --home:translate(20%,48%); --touch:translate(42.4%,45%); --end:translate(74%,35%);
+  transform-box:view-box; transform:var(--home); filter:drop-shadow(0 2px 3px #0008);
+}
+[data-pose=remote] .pc-pointer, [data-pose=local] .pc-pointer { animation: cross-edge .92s var(--ease) both; }
+[data-pose=drag] .pc-pointer { animation: drag-edge .74s var(--ease) both; }
+[data-pose=return] .pc-pointer { animation: return-edge .5s var(--ease) both; }
+@keyframes cross-edge {
+  0% { transform:var(--home); }
+  44%,52% { transform:var(--touch); }
+  100% { transform:var(--end); }
+}
+@keyframes drag-edge {
+  0% { transform:var(--home); }
+  65% { transform:var(--touch); }
+  100% { transform:translate(36%,46%); }
+}
+@keyframes return-edge {
+  0% { transform:var(--end); }
+  100% { transform:var(--home); }
+}
+.pc-labels { display:grid; grid-template-columns:1fr 1fr; gap:4%; text-align:center; font-size:.9em; margin-top:.4em; }
+.pc-labels > span { color:var(--dim); line-height:1.28; }
+.pc-labels > [data-on=true] { color:#ffcb9d; }
+.pc-labels > [data-on=true]::before {
+  content:''; display:inline-block; vertical-align:.12em; width:.5em; height:.5em; margin-right:.45em;
+  border-radius:50%; background:currentColor; box-shadow:0 0 .7em #ff9a5959;
+}
+@container project (width < 340px) {
+  .demo-chat { --inset:10px; }
+  .demo-message { max-width:100%; gap:.6em; padding:.57em .68em; }
+  .demo-message small { font-size:.71em; }
+  .demo-toolbar button { padding-inline:.65em; font-size:.91em; }
+  .demo-info { min-height:0; }
+}
+@container project (width < 286px) {
+  .demo-message small { display:none; }
+  .demo-toolbar { gap:3px; }
+  .demo-toolbar button { font-size:.84em; }
+}
+@media (max-width:550px) or (max-height:700px) {
+  .lab:has(.demo-info) { padding:clamp(12px,3.55vw,17px); gap:12px; }
+}
+@media (max-height:700px) {
+  .lab:has(.demo-info) { gap:9px; }
+  .demo-thread { min-height:auto; }
+  .demo-message { padding-block:.4em; }
+  .pc-art { max-height:130px; }
+  .pc-pair { padding-block:12px; }
+}
+
+@media (max-width:800px) and (max-height:660px) {
+  .lab:has(.demo-info) { padding:10px; gap:7px; }
+  .demo-chat { padding-block:8px; }
+  .demo-thread { gap:4px; }
+  .demo-composer { min-height:38px; padding-block:.39em; }
+  .demo-toolbar { margin-block:3px; }
+  .demo-info { line-height:1.32; }
+}
+
+/* In landscape the example and the text share the same space. The switch
+   stays in the heading, leaving the full height below it for the controls. */
+@media (min-width:540px) and (max-height:620px) {
+  .case-notes[open]:has(.demo-info) {
+    --pad:clamp(12px,2.1vw,22px); --small:clamp(.8rem,1.65vw,.91rem);
+    grid-template: auto minmax(0,1fr) / minmax(0,1fr) auto auto;
+    margin:auto; width:min(97vw,940px); max-height:97dvh;
+    border-radius:20px; border-width:1px;
+  }
+  .case-notes:has(.demo-info) {
+    .notes-heading { grid-area:1/3; padding:6px var(--pad) 6px 9px; }
+    .notes-heading > :is(h2,svg) { display:none; }
+    .notes-heading .circle { width:35px; height:35px; }
+    .notes-tabs { grid-area:1/1; margin:0 var(--pad); gap:clamp(10px,2.7vw,32px); justify-content:flex-start; }
+    .notes-tabs button { font-size:clamp(.79rem,1.67vw,.96rem); padding:6px 0; white-space:nowrap; }
+    .notes-mobile { display:flex; grid-area:1/2; align-items:center; padding:0; }
+    .notes-mobile button {
+      display:flex; align-items:center; justify-content:center; gap:5px; width:auto;
+      font-size:clamp(.75rem,1.57vw,.92rem); line-height:1.16; padding:6px 10px;
+      min-height:35px; color:var(--mark); background:rgb(var(--tone) / .12); border-radius:30px;
+    }
+    .notes-mobile[data-open=false] button { flex-direction:row-reverse; }
+    .notes-mobile svg { width:1.15em; height:1.15em; }
+    .notes-scroll { grid-area:2/1/3/-1; }
+    .notes-columns { display:block; min-height:0; padding-block:clamp(8px,2.9dvh,17px); }
+    .notes-columns[data-example=true] .notes-text, .notes-columns[data-example=false] .lab { display:none; }
+    .notes-text {
+      display:grid; grid-template-columns: minmax(0,.74fr) minmax(0,1.26fr);
+      grid-template-rows:auto auto 1fr; column-gap:3.3vw; padding:1.8dvh .7vw; align-content:center;
+    }
+    .notes-text :is(.lesson, h3, .note-aside) { grid-column:1; }
+    .notes-text h3 { font-size:clamp(1.38rem,3.54vw,2rem); margin:0; grid-row:2; }
+    .notes-text p { font-size:clamp(.8rem,1.65vw,.99rem); line-height:1.36; }
+    .notes-text p:not(.lesson,.note-aside) { grid-column:2; }
+    .notes-text p:nth-child(3) { grid-row:1 / 3; }
+    .notes-text p:nth-child(4) { grid-row:3; }
+    .notes-text .note-aside { grid-row:3; padding-left:.6em; align-self:start; }
+    .notes-text p+p { margin-top:.76em; }
+    .lab {
+      display:grid; grid-template-columns: minmax(0,.97fr) minmax(0,1.03fr);
+      gap:clamp(6px,2.25dvh,14px) 2.8vw; align-content:center; align-items:center;
+      padding:clamp(9px,2.78dvh,17px) var(--pad);
+    }
+    .lab > :is(h4,.lab-options,.demo-info,.pc-action) { grid-column:1; }
+    .lab > :is(.pc-pair,.demo-chat) { grid-column:2; grid-row:1 / 5; width:100%; align-self:center; }
+    .lab h4 { font-size:clamp(.96rem,2.34vw,1.22rem); }
+    .lab-options button { min-height:35px; padding:3px; }
+    .pc-action { min-height:38px; }
+    .demo-info { min-height:auto; line-height:1.3; }
+    .demo-chat { --inset:8px; font-size:clamp(.78rem,1.74vw,.94rem); }
+    .demo-thread { gap:4px; min-height:auto; }
+    .demo-message { padding:.34em .59em; }
+    .demo-message small { display:none; }
+    .demo-composer { min-height:33px; padding:.32em .6em; }
+    .demo-toolbar { min-height:34px; margin:3px 0; }
+    .demo-toolbar button { min-height:33px; padding:3px .62em; }
+    .demo-preview { font-size:.94em; }
+    .pc-pair { padding:2cqi; }
+    .pc-art { max-height:38dvh; }
+  }
+}

@@ -42,7 +42,11 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
             : {section:'education', detail:index ? 'research' : 'crm'})}>
             {index === 2 ? 'Авитолог' : 'Учебные проекты'}<Arrow direction="up"/>
           </button>}
-        {id === 'windows' &&
+        {name === 'C#' &&
+          <button type="button" id="used-edge-switch" onClick={() => navigate({section:'about', topic:1, detail:'edge-switch'})}>
+            <Icon name="screens"/>Edge Switch<Arrow direction="up"/>
+          </button>}
+        {id === 'windows' && name !== 'C#' &&
           <button type="button" onClick={() => navigate({section:'about', topic:1})}>Snowden System V3<Arrow direction="up"/></button>}
       </div>}
     </div>

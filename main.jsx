@@ -16,7 +16,13 @@ import { Skills } from './Skills.jsx';
 import { Education, About, Sport } from './Profile.jsx';
 
 const pages = { home: Home, work: Work, skills: Skills, education: Education, about: About, volleyball: Sport };
-const menu = { home:'Работы', skills:'Навыки', education:'Образование', about:'О себе' };
+const menu = [
+  ['home', 'Работы', {section:'home'}],
+  ['projects', 'Проекты', {section:'about', topic:1}, 'code'],
+  ['skills', 'Навыки', {section:'skills'}],
+  ['education', 'Образование', {section:'education'}],
+  ['about', 'О себе', {section:'about', topic:0}],
+];
 const topics = ['О себе','Личные проекты','Вне работы'];
 
 function Brand() {
@@ -28,7 +34,9 @@ function Brand() {
 
 function Mast({ route, navigate }) {
   const bar = useRef(null);
-  const id = route.section === 'work' ? 'home' : route.section === 'volleyball' ? 'about' : route.section;
+  const projects = route.section === 'about' && route.topic === 1;
+  const id = projects ? 'projects' : route.section === 'work' ? 'home' :
+    route.section === 'volleyball' ? 'about' : route.section;
   useLayoutEffect(() => {
     const parent = bar.current;
     const active = parent.querySelector('[aria-current]');
@@ -48,10 +56,10 @@ function Mast({ route, navigate }) {
       <Brand/><span>{['home','about'].includes(route.section) ? 'Портфолио' : 'Иван Родыгин'}</span>
     </button>
     <nav ref={bar} className="nav" aria-label="Разделы портфолио">
-      {Object.entries(menu).map(([section, title]) =>
-        <button key={section} id={'index-' + section} type="button" aria-current={section === id ? 'page' : undefined}
-          onClick={() => navigate(section === 'about' ? {section, topic:0} : {section}, 'index-' + section)}>
-          <Icon name={section}/><span>{title}</span>
+      {menu.map(([key, title, target, icon = key]) =>
+        <button key={key} id={'index-' + key} type="button" aria-current={key === id ? 'page' : undefined}
+          onClick={() => navigate(target, 'index-' + key)}>
+          <Icon name={icon}/><span>{key === 'projects' ? <><span className="nav-full">Личные проекты</span><span className="nav-short">{title}</span></> : title}</span>
         </button>
       )}
     </nav>
@@ -75,7 +83,8 @@ function App() {
       home: 'Fullstack-разработчик', work: project.name, skills: skills[route.group].items[route.skill][0],
       education: 'Образование', about: topics[route.topic], volleyball:'Волейбол',
     };
-    document.title = 'Иван Родыгин — ' + (chapterFor(route)?.title || title[section]);
+    const entry = chapterFor(route);
+    document.title = 'Иван Родыгин — ' + (entry?.name || entry?.title || title[section]);
   }, [route]);
 
   return <div className="surface" data-section={section} style={{'--tone': ['home','work'].includes(section) ? project.color : '112 230 251'}}>

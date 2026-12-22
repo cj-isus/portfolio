@@ -1,5 +1,6 @@
 import React from 'react';
 import { article, github } from './content.js';
+import { chapters } from './chapters.js';
 import { nextIndex } from './navigation.js';
 import { Arrow, Back, Photo, useArrows, useSwipe } from './ui.jsx';
 import { Portrait } from './Portrait.jsx';
@@ -72,6 +73,17 @@ function Bio() {
 
 function Projects({ openDetail }) {
   return <div className="pet-projects">
+    {chapters.projects.map(({id, name, label, summary, tone}) =>
+      <button key={id} type="button" className={id + '-link'} data-open-detail id={'reveal-' + id}
+        style={{'--p-color':'rgb(' + tone + ')'}} aria-haspopup="dialog" onClick={() => openDetail(id)}>
+        <span className="project-icon" aria-hidden="true">
+          {id === 'avitolog' ? <img src={avitolog} alt=""/> : id === 'prompter'
+            ? <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0Z"/></svg>
+            : <Icon name="screens"/>}
+        </span>
+        <span><strong className="pet-title">{name || label} <Arrow/></strong>
+          <span className="pet-summary">{summary}</span></span>
+      </button>)}
     <a href={github + '/snowden-system-v3'} target="_blank" rel="noreferrer">
       <span className="project-icon"><Icon name="shield"/></span>
       <div><h2>Snowden System V3 <Arrow direction="up"/></h2>
@@ -81,20 +93,6 @@ function Projects({ openDetail }) {
       <span className="project-icon"><Icon name="chat"/></span>
       <div><h2>Маяк</h2><p>Android-приложение для переписки и обмена файлами.</p></div>
     </div>
-    <button type="button" className="prompter-link" data-open-detail id="reveal-prompter" aria-haspopup="dialog"
-      onClick={() => openDetail('prompter')}>
-      <span className="project-icon" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0Z"/></svg>
-      </span>
-      <span><strong className="pet-title">Суфлёр <Arrow/></strong>
-        <span className="pet-summary">Плагин для AyuGram. Предлагает ответ по контексту чата.</span></span>
-    </button>
-    <button type="button" className="avitolog-link" data-open-detail id="reveal-avitolog" aria-haspopup="dialog"
-      onClick={() => openDetail('avitolog')}>
-      <span className="project-icon"><img src={avitolog} alt=""/></span>
-      <span><strong className="pet-title">Авитолог <Arrow/></strong>
-        <span className="pet-summary">Сравнение объявлений с учётом доставки, залога и комиссии.</span></span>
-    </button>
   </div>;
 }
 

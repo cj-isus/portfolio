@@ -16,7 +16,7 @@ const actions = {
   send:'Смоделировать обрыв связи', voice:'Открыть голосовое', chat:'Проверить доступ',
   subscriptions:'Сравнить подписки', delivery:'Проверить доставку', changes:'Пересчитать группу',
   validator:'Проверить текст', crm:'Проверить условия теста', digital:'Сравнить бюджеты', research:'Сравнить концепции',
-  prompter:'Открыть пример чата', avitolog:'Сравнить квартиры',
+  prompter:'Открыть пример чата', 'edge-switch':'Попробовать переключение', avitolog:'Сравнить квартиры',
 };
 
 function RelatedChapter({ link, navigate }) {
@@ -46,7 +46,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
   const index = list.indexOf(entry);
   const study = collection === 'education';
   const heading = project?.name || (study ? 'Учебные проекты ВШЭ' : 'Личные проекты');
-  const tone = project?.color || (study ? '112 230 251' : entry.id === 'prompter' ? '193 172 255' : '185 244 124');
+  const tone = project?.color || entry.tone || '112 230 251';
 
   useLayoutEffect(() => {
     const dialog = panel.current;

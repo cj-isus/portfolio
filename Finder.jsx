@@ -28,7 +28,7 @@ const index = [
     const project = experience.find(entry => entry.id === group);
     const route = personal ? {section:'about', topic:1} : study ? {section:'education'} : {section:'work', work:group, shot:0};
     return {
-      label: personal ? item.label : (study ? item.course : item.title),
+      label: personal ? (item.name || item.label) : (study ? item.course : item.title),
       hint: personal ? 'Проекты' : study ? 'ВШЭ' : project.label,
       icon: personal ? 'code' : study ? 'education' : undefined,
       keywords: [item.label, item.title, item.terms, item.course, project?.label].join(' '),

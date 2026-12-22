@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Options, LabTitle, Rows, Result, Action, Switch } from './Controls.jsx';
+import { Options, LabTitle, Rows, Result, Switch } from './Controls.jsx';
+import { Prompter, EdgeSwitch } from './ProjectDemos.jsx';
 import { onMoveIn } from './scenarios.js';
 
 const number = new Intl.NumberFormat('ru-RU');
@@ -67,27 +68,6 @@ function Research() {
   </>;
 }
 
-function Prompter() {
-  const [busy, set] = useState(true);
-  const [drafted, draft] = useState(false);
-  return <>
-    <LabTitle>Пример переписки</LabTitle>
-    <div className="sample-thread">
-      <p>Пойдём сегодня на волейбол?</p>
-      <p>Да, после работы.</p>
-      <p>В семь у зала?</p>
-      {drafted && busy && <div className="alternative">Вариант Суфлёра<strong>Давай в семь, встречаемся у входа.</strong></div>}
-      <div className="mock-composer"><span aria-hidden="true">✦</span>
-        {busy ? 'Я как раз успею' : drafted ? 'Давай в семь, встречаемся у входа.' : 'Сообщение'}
-      </div>
-    </div>
-    <Switch label="Уже пишу ответ сам" value={busy} set={on => {set(on);draft(false);}}/>
-    <Action onClick={() => draft(!drafted)}>{drafted ? 'Повторить пример' : 'Показать подсказку'}</Action>
-    <p className="lab-caption" role="status">{drafted ? (busy ? 'Мой текст остался в поле. Подсказка открылась отдельно.' :
-      'Поле было пустым, поэтому подсказка появилась в черновике.') : 'В примере используются заранее подготовленные реплики.'} Отправку всегда подтверждаю сам.</p>
-  </>;
-}
-
 function Avitolog() {
   const [fee,set] = useState(1);
   const deposit = 100;
@@ -129,7 +109,7 @@ function Validation() {
   </>;
 }
 
-const components = {validator:Validation, crm:Marketing, digital:Digital, research:Research, prompter:Prompter, avitolog:Avitolog};
+const components = {validator:Validation, crm:Marketing, digital:Digital, research:Research, prompter:Prompter, 'edge-switch':EdgeSwitch, avitolog:Avitolog};
 export function ProfileExample({id}) {
   const Component = components[id];
   return <Component/>;

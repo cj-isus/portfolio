@@ -28,6 +28,7 @@ const paths = {
   right: 'M4 12h15m-5-5 5 5-5 5',
   left: 'M20 12H5m5 5-5-5 5-5',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  screens: 'M8 16H2V5h13v3m-9 8v3m-3 0h6m2-8h11v8H11zM5 10h4M7 8l2 2-2 2m8 3h4m-2-2-2 2 2 2',
   layout: 'M3 5h18v14H3zM3 9h18M9 10v9',
   chat: 'M4 4h16v12H9l-5 4zM8 9h8m-8 3h5',
   bell: 'M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3zm5 3h4',

@@ -7,7 +7,7 @@ const brands = {
   WebSocket:'websocket', React:'react', 'Next.js':'nextjs', TypeScript:'typescript', SCSS:'sass', Git:'git', Figma:'figma',
   Python:'python', FastAPI:'fastapi', PostgreSQL:'postgresql',
   Kotlin:'kotlin', 'Jetpack Compose':'jetpackcompose', 'C++':'cplusplus',
-  Go:'go', Wails:'wails', 'Vue 3':'vuejs', Playwright:'playwright', Vitest:'vitest',
+  'C#':'csharp', Go:'go', Wails:'wails', 'Vue 3':'vuejs', Playwright:'playwright', Vitest:'vitest',
 };
 const sizes = {
   websocket:192, react:192, typescript:147, sass:178, figma:166, nextjs:166, git:176, python:178, go:221,

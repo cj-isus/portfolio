@@ -187,15 +187,6 @@
 .comparison b { font-weight:560; }
 .study-meter { margin-top:.44em; height:8px; background:#0f1319; border-radius:6px; }
 .study-meter i { display:block; height:100%; background:var(--mark); border-radius:inherit; transition:width .47s var(--ease); }
-.sample-thread { display:grid; gap:7px; font-size:.96em; }
-.sample-thread p { background:#303644; padding:.62em .85em; justify-self:start; border-radius:15px 15px 15px 4px; }
-.sample-thread p:nth-child(2) { border-radius:15px 15px 4px 15px; background:rgb(var(--tone)/.21); justify-self:end; }
-.alternative { margin-top:.3em; padding-left:.75em; border-left:2px solid var(--mark); color:var(--mark); animation:lift .26s var(--ease); }
-.alternative strong { display:block; color:var(--fg); margin-top:.23em; font-weight:420; }
-.mock-composer {
-  display:flex; gap:.65em; align-items:center; background:#101318; padding:.75em .87em; border-radius:16px; margin-top:.44em;
-}
-.mock-composer span { font-size:1.43em; color:var(--mark); line-height:1; }
 .rent-table { border-spacing:0; font-size:.95em; width:100%; }
 .rent-table :is(td,th) { text-align:right; white-space:nowrap; padding:.67em 0; font-weight:500; }
 .rent-table th { font-weight:400; color:var(--dim); }

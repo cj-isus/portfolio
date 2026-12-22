@@ -44,6 +44,8 @@ export function Education({ back, openDetail }) {
                 onClick={() => openDetail('crm')}>{t("МТС и исследования")} <Arrow/></button>
               <button type="button" className="course-work" data-open-detail id="reveal-avitolog" aria-haspopup="dialog"
                 onClick={() => openDetail('avitolog')}>{t("Авитолог")} <Arrow/></button>
+              <button type="button" className="course-work" data-open-detail id="reveal-validator" aria-haspopup="dialog"
+                onClick={() => openDetail('validator')}>{t("9 тестов Python")} <Arrow/></button>
             </div>
           </div>
         </li>
@@ -71,9 +73,9 @@ export function Education({ back, openDetail }) {
 const topics = [t('Обо мне'), t('Проекты'), t('Вне работы')];
 function Bio() {
   return <div className="bio">
-    <p>{t("Разрабатываю внутренние сервисы МТС.")}</p>
-    <p>{t("В мессенджере работал над отправкой сообщений при обрыве связи. В конструкторе страниц — над сохранением правок из разных вкладок.")}</p>
-    <p>{t("Для себя пишу утилиты, чтобы управлять мониторами и быстрее переключаться между проектами.")}</p>
+    <p>{t("Работаю в продуктовой команде МТС.")}</p>
+    <p>{t("На React и TypeScript делаю редактор страниц и корпоративный мессенджер. В управлении доступом работаю по обе стороны API, от выбора группы до проверки прав на сервере.")}</p>
+    <p>{t("Для себя написал утилиты, которые раскладывают окна по мониторам и позволяют переключаться между двумя ПК движением мыши.")}</p>
     <p className="bio-meta">{t("Москва · удалённо или гибрид · английский B1")}</p>
   </div>;
 }

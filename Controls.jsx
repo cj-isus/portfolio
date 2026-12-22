@@ -15,9 +15,9 @@ export function Options({ title, choices, value, set }) {
   </div>;
 }
 
-export function Switch({ label, hint, value, set, special }) {
+export function Switch({ label, hint, value, set, special, disabled }) {
   return <button type="button" className="lab-switch" role="switch" aria-checked={value}
-    data-warn={special} onClick={() => set(!value)}>
+    disabled={disabled} data-warn={special} onClick={() => set(!value)}>
     <span>{label}{hint && <small>{hint}</small>}</span><i aria-hidden="true"/>
   </button>;
 }

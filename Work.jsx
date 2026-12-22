@@ -204,6 +204,11 @@ export function Work({ route, back, change, openSkill, openDetail, openVideo, cl
   const step = delta => select(experience[nextIndex(index, delta, experience.length)].id);
   useArrows(step);
   const swipe = useSwipe(step);
+  const prompt = {
+    draft:t('Две вкладки'), versions:t('Вернуть версию'), send:t('Сбой связи'), voice:t('Проверить очередь'),
+    subscriptions:t('Сравнить подписки'), changes:t('Пересчитать группу'), delivery:t('Проверить доставку'),
+    groups:t('Проверить две группы'), roles:t('Проверить роли'), members:t('Изменить состав'),
+  }[chapter];
   return <div className="work" data-case={work}>
     <header className="case-head">
       <Back onClick={back}/>
@@ -222,8 +227,10 @@ export function Work({ route, back, change, openSkill, openDetail, openVideo, cl
         </div>
         {chapter && <button type="button" className="case-more" data-open-detail id={'reveal-' + chapter}
           aria-haspopup="dialog" onClick={() => openDetail(chapter)}>
-          <Icon name="layers"/>{t("Как устроено")}<Arrow/>
+          <Icon name="layers"/>{prompt ?? t("Как устроено")}<Arrow/>
         </button>}
+        {work === 'messenger' && shot === 0 && <button type="button" className="search-link" id="reveal-search"
+          aria-haspopup="dialog" onClick={()=>openDetail('search')}>{t('Поиск по 1 000 сообщениям')} <Arrow/></button>}
         {project.tools && <Stack tools={project.tools} openSkill={openSkill}/>}
         {project.confidential && <span className="privacy-note"><Icon name="lock"/>{t("Детали проекта не разглашаются")}</span>}
       </div>

@@ -2,6 +2,7 @@ import { t } from './locale.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { skills, skillItems, relatedWork } from './content.js';
+import { skillProof } from './evidence.js';
 import { still } from './Art.jsx';
 import { Arrow, Back, useArrows, useSwipe } from './ui.jsx';
 import { nextIndex } from './navigation.js';
@@ -16,6 +17,7 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
   const { id, items } = skills[group];
   const [name, note] = items[index];
   const related = relatedWork(name);
+  const proof = skillProof[name];
   const extension = ['Dexie','WXT'].includes(name);
   const swipe = useSwipe(step);
   return <div className="skill-detail" {...swipe}>
@@ -25,6 +27,7 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
         <h2 key={name}>{name}</h2><p key={note}>{note}</p>
       </div>
       {(extension || related.length > 0 || ['android','windows','research'].includes(id)) && <div className="used-in">
+        {proof && <a target="_blank" rel="noreferrer" href={proof.url}>{proof.label}<Arrow direction="up"/></a>}
         {related.map(project => <button key={project.id} type="button" id={'used-' + project.id}
           onClick={() => navigate({ section:'work', work:project.id, shot:0, detail:project.example })}>
           <img src={still(project.id)} alt=""/>{project.label}<Arrow direction="up"/>

@@ -84,12 +84,12 @@
   line-height: 1.46; color: #bac4d1; letter-spacing: -.018em; text-wrap: pretty; animation: lift .35s var(--ease);
 }
 .used-in { margin-top: clamp(13px,3.5cqh,45px); display: flex; align-items: center; justify-content: center; gap: 5px 20px; flex-wrap: wrap; }
-.used-in button {
+.used-in :is(button,a) {
   display: inline-flex; align-items: center; gap: .47em; white-space: nowrap;
   min-height: 42px; letter-spacing: -.02em; font-weight: 505; font-size: clamp(.85rem,1.12cqw,1.12rem);
 }
 .used-in button img { width: 2.45em; height: 2.45em; }
-.used-in button:hover, .used-in svg { color: var(--key-color); }
+.used-in :is(button,a):hover, .used-in svg { color: var(--key-color); }
 .used-in svg { width: 1.13em; height: 1.13em; }
 @container stage (height < 665px) and (aspect-ratio >= 1.17) {
   .skill-matrix { padding: 0; }
@@ -101,7 +101,7 @@
   .keycap { width: min(24cqw,41cqh); }
   .skill-description p { font-size: min(1.35cqw,3cqh); }
   .used-in { gap: 3px 1.3cqw; margin-top: 2.4cqh; }
-  .used-in button { min-height: 34px; font-size: min(1.1cqw,3cqh); }
+  .used-in :is(button,a) { min-height: 34px; font-size: min(1.1cqw,3cqh); }
 }
 @container stage (width < 1100px) and (aspect-ratio >= 1.17) {
   .skills-layout { gap: 3.4cqw; }
@@ -110,7 +110,7 @@
   .skill-matrix h2 { font-size: 1.4cqw; }
   .skill-chips button { font-size: 1.34cqw; padding-inline: 1.15cqw; }
   .used-in { gap: 3px 8px; }
-  .used-in button { font-size: 1.32cqw; }
+  .used-in :is(button,a) { font-size: 1.32cqw; }
 }
 @container stage (aspect-ratio < 1.17) {
   .skills-layout { grid-template-columns: 1fr; gap: 1.5cqh; grid-template-rows: minmax(0,1fr) 30%; }
@@ -125,7 +125,7 @@
   .skill-description h2 { font-size: min(4.6cqw,4.2cqh); }
   .skill-description p { font-size: min(2.42cqw,1.94cqh); margin: 1.26cqh 0 0; }
   .used-in { justify-content: start; gap: 0 12px; margin-top: 1cqh; }
-  .used-in button { font-size: min(2.04cqw,1.64cqh); }
+  .used-in :is(button,a) { font-size: min(2.04cqw,1.64cqh); }
 }
 @container stage (width < 700px) and (height >= 410px) {
   .skills-head { padding-top: 1cqh; }
@@ -148,7 +148,7 @@
   .skill-description h2 { font-size: min(6.7cqw,4.2cqh); }
   .skill-description p { font-size: clamp(.79rem,min(3.75cqw,2.05cqh),1.04rem); line-height: 1.35; }
   .used-in { display: flex; flex-flow: column; align-items: start; gap: 0; }
-  .used-in button { font-size: clamp(.76rem,3.5cqw,.93rem); min-height: min(5.2cqh,39px); }
+  .used-in :is(button,a) { font-size: clamp(.76rem,3.5cqw,.93rem); min-height: min(5.2cqh,39px); }
   .used-in button img { height: 1.92em; width: 1.92em; }
 }
 @container stage (width < 700px) and (height < 587px) and (height >= 410px) {
@@ -161,14 +161,14 @@
   .keycap { width: 27cqw; }
   .skill-description p { font-size: .755rem; line-height: 1.26; margin-top: 5px; }
   .used-in { margin-top: 4px; }
-  .used-in button { min-height: 25px; }
+  .used-in :is(button,a) { min-height: 25px; }
 }
 
 @container stage (height < 512px) and (width < 420px) {
   .skill-description h2 { font-size: 1.04rem; }
   .skill-description p { font-size: .725rem; }
   .skill-detail { padding-top: 1cqh; }
-  .used-in button { min-height: 24px; }
+  .used-in :is(button,a) { min-height: 24px; }
 }
 @container stage (height < 410px) and (width >= 520px) {
   .skills-head { padding-top: 0; }
@@ -178,7 +178,7 @@
   .skill-matrix h2 { font-size: 1.37cqw; }
   .skill-chips { gap: 3px; }
   .skill-chips button { min-height: 7.6cqh; padding-inline: 1.13cqw; font-size: min(1.41cqw,3.4cqh); }
-  .used-in button { min-height: 24px; font-size: min(1.31cqw,3.37cqh); }
+  .used-in :is(button,a) { min-height: 24px; font-size: min(1.31cqw,3.37cqh); }
   .skill-description p { margin-top: 1.3cqh; font-size: min(1.55cqw,3.74cqh); }
   .skill-detail { grid-template-rows: 45% minmax(0,1fr); }
   .keycap { width: 36cqh; }
@@ -192,7 +192,7 @@
   .skill-description p { margin: 6px 0 0; }
   .skill-detail { grid-template-columns: 22% 1fr; gap: 3cqw; }
   .used-in { margin-top: 5px; flex-direction: row; justify-content: flex-start; gap: 4px 15px; }
-  .used-in button { font-size: .77rem; }
+  .used-in :is(button,a) { font-size: .77rem; }
   .keycap { width: 27cqh; }
 }
 @container stage (height >= 410px) and (height < 540px) and (width >= 420px) and (width < 700px) {
@@ -201,7 +201,7 @@
   .skill-description h2 { font-size: 4.45cqh; }
   .skill-description p { font-size: clamp(.74rem,2.52cqh,.84rem); margin: 5px 0; }
   .used-in { flex-flow: row wrap; justify-content: start; gap: 2px 10px; }
-  .used-in button { font-size: min(.77rem,2.42cqw); }
+  .used-in :is(button,a) { font-size: min(.77rem,2.42cqw); }
 }
 .used-in button .used-hse, .used-spark {
   width: 1.65em; height: 1.65em; margin-inline: .33em; border-radius: 50%;

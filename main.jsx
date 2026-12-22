@@ -86,7 +86,7 @@ function App() {
   const project = workById(route.work);
   useEffect(() => {
     const title = {
-      home: t('Fullstack-разработчик'), work: project.name, skills: skills[route.group].items[route.skill][0],
+      home: t('Frontend-разработчик · React и TypeScript'), work: project.name, skills: skills[route.group].items[route.skill][0],
       education: t('Образование'), about: topics[route.topic], volleyball:t('Волейбол'),
     };
     const entry = chapterFor(route);

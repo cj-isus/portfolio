@@ -69,13 +69,13 @@
 .pc-device { opacity:.62; transition:opacity .42s var(--ease); }
 .pc-device[data-focus=true] { opacity:1; }
 .pc-edge { stroke:var(--mark); filter:drop-shadow(0 0 4px #ff8e47); }
-.pc-pair:is([data-pose=local],[data-pose=drag]) .pc-edge { stroke:#bbc3cf; filter:none; stroke-dasharray:3 7; }
+.pc-pair:is([data-pose=local],[data-pose=drag],[data-pose=alt]) .pc-edge { stroke:#bbc3cf; filter:none; stroke-dasharray:3 7; }
 .pc-pointer {
   --home:translate(20%,48%); --touch:translate(42.4%,45%); --end:translate(74%,35%);
   transform-box:view-box; transform:var(--home); filter:drop-shadow(0 2px 3px #0008);
 }
 [data-pose=remote] .pc-pointer, [data-pose=local] .pc-pointer { animation: cross-edge .92s var(--ease) both; }
-[data-pose=drag] .pc-pointer { animation: drag-edge .74s var(--ease) both; }
+:is([data-pose=drag],[data-pose=alt]) .pc-pointer { animation: drag-edge .74s var(--ease) both; }
 [data-pose=return] .pc-pointer { animation: return-edge .5s var(--ease) both; }
 @keyframes cross-edge {
   0% { transform:var(--home); }

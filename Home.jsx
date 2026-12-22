@@ -6,6 +6,7 @@ import { nextIndex } from './navigation.js';
 import { Arrow, Employer, Stepper, useArrows, useSwipe } from './ui.jsx';
 import { Portrait } from './Portrait.jsx';
 import { Sculpture, still } from './Art.jsx';
+import { proof } from './evidence.js';
 import './home.css';
 
 export function WorkStrip({ work, select, open }) {
@@ -68,9 +69,18 @@ export function Home({ route, change, navigate }) {
               <p>{current.intro}</p>
             </div>
           </div>
-          <Magnetic type="button" className="primary" onClick={() => open(work)}>
+          {work === 'access' ? <div className="proof-actions">
+            <Magnetic id="try-groups" type="button" className="primary" aria-haspopup="dialog"
+              onClick={() => navigate({section:'work',work,shot:3,detail:'groups'},'try-groups')}>
+              {t('Проверить права')} <Arrow direction="up"/>
+            </Magnetic>
+            <a href={proof.race.url} target="_blank" rel="noreferrer"
+              title={t('Snowden · Vitest · запоздалый ответ')}>
+              {t('Тест Snowden')} <Arrow direction="up"/>
+            </a>
+          </div> : <Magnetic type="button" className="primary" onClick={() => open(work)}>
             {t("Открыть работу")} <Arrow direction="up"/>
-          </Magnetic>
+          </Magnetic>}
         </div>
       </div>
       <WorkStrip work={work} select={select} open={open}/>

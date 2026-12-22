@@ -12,9 +12,12 @@ import { ProfileExample } from './ProfileExamples.jsx';
 import hse from './assets/hse-brand.webp';
 import leonov from './assets/leonov-brand.webp';
 import thesisDesk from './assets/education/thesis-desk.webp';
+import { sources } from './evidence.js';
 import './notes.css';
 
+const previewFirst = new Set(['groups','search','events']);
 const actions = {
+  events:t('Проверить события'), groups:t('Проверить две группы'), search:t('Открыть поиск'),
   page:t('Проверить доступ'), columns:t('Изменить права на столбец'), roles:t('Настроить права'), members:t('Изменить состав'),
   draft:t('Открыть две вкладки'), versions:t('Посмотреть восстановление'), rules:t('Проверить правило'),
   send:t('Смоделировать обрыв связи'), voice:t('Открыть голосовое'), chat:t('Проверить доступ'),
@@ -43,7 +46,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
   const tabs = useRef(null);
   const scrolling = useRef(null);
   const closing = useRef(false);
-  const [example, showExample] = useState(false);
+  const [example, showExample] = useState(() => previewFirst.has(route.detail));
   const collection = collectionFor(route);
   const list = chaptersFor(route);
   const entry = chapterFor(route);
@@ -82,7 +85,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
   function select(index) {
     if (closing.current) return;
     if (list[index] === entry) return;
-    showExample(false);
+    showExample(previewFirst.has(list[index].id));
     change({detail:list[index].id});
     const button = tabs.current.children[index];
     button.focus({preventScroll:true});
@@ -127,8 +130,10 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
           <h3>{entry.title}</h3>
           {entry.body.map(p => <p key={p}>{p}</p>)}
           <p className="note-aside">{entry.note}</p>
-          {entry.repo && <div className="plugin-links">
-            <a href={entry.repo} target="_blank" rel="noreferrer">GitHub <Arrow direction="up"/></a>
+          {(entry.repo || sources[entry.id]) && <div className="plugin-links">
+            {sources[entry.id]?.map(({url,label}) =>
+              <a key={url} href={url} target="_blank" rel="noreferrer">{label} <Arrow direction="up"/></a>)}
+            {entry.repo && <a href={entry.repo} target="_blank" rel="noreferrer">GitHub <Arrow direction="up"/></a>}
             {entry.id === 'mayak' && <a target="_blank" rel="noreferrer" href="https://www.rustore.ru/catalog/app/app.mayak.transfer">RuStore <Arrow direction="up"/></a>}
             {entry.id === 'prompter' && <a href={entry.repo + '/releases/latest/download/sufler.plugin'}>{t('Скачать для Android')} <Icon name="download"/></a>}
           </div>}

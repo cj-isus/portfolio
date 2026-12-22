@@ -87,6 +87,7 @@ export function Prompter() {
 const situations = [
   { pose:'remote', result:t('Управление на втором ПК. В приложении Ctrl + Alt + E возвращает курсор и фокус в прежнее окно.') },
   { pose:'drag', result:t('Пока вы перетаскиваете файл, касание края не переключает управление на второй ПК.') },
+  { pose:'alt', result:t('Пока зажат Alt, курсор остаётся на ноутбуке. Можно работать у края экрана без смены ПК.') },
   { pose:'local', result:t('Справа монитор того же ноутбука. Курсор переходит на него без переключения между компьютерами.') },
 ];
 
@@ -94,7 +95,7 @@ function DesktopPair({ pose, attempt, returned }) {
   const local = pose === 'local';
   const active = attempt > 0 && !returned;
   const switched = active && pose === 'remote';
-  const destination = active && pose !== 'drag';
+  const destination = active && (switched || local);
   return <div className="pc-pair" data-pose={active ? pose : returned ? 'return' : 'start'} aria-hidden="true">
     <svg viewBox="0 0 404 156" fill="none" className="pc-art">
       <defs>
@@ -142,6 +143,10 @@ function DesktopPair({ pose, attempt, returned }) {
       </g>
       <path d="M173 48v68" className="pc-edge" strokeWidth="3.5" strokeLinecap="round"/>
       <g className="pc-pointer" key={attempt + pose}>
+        {pose === 'alt' && <g transform="translate(-36 4)">
+          <rect width="31" height="21" rx="5" fill="#141922" stroke="#ffc47d"/>
+          <text x="15.5" y="15" fontSize="13" textAnchor="middle" fill="#ffc47d">Alt</text>
+        </g>}
         {pose === 'drag' && <g transform="translate(-13 6)">
           <path fill="#ffc47d" stroke="#191d25" d="M-1 6h12l4 4h13v17H-1z"/>
           <path fill="#ffe4ba" d="M1 12h25v11H1z"/>
@@ -169,7 +174,7 @@ export function EdgeSwitch() {
   }
   return <>
     <LabTitle>{t("У правого края экрана")}</LabTitle>
-    <Options title={t("Условия переключения")} choices={[t('Два ПК'),t('Тяну файл'),t('Один ПК')]}
+    <Options title={t("Условия переключения")} choices={[t('Два ПК'),t('Тяну файл'),'Alt',t('Один ПК')]}
       value={mode} set={i => { if (i !== mode) play(i); }}/>
     <DesktopPair pose={pose} attempt={attempt} returned={returned}/>
     <button type="button" className="lab-action pc-action" onClick={() => switched ? setReturned(true) : play(mode)}>

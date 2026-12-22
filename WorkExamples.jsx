@@ -2,6 +2,7 @@ import { t } from './locale.js';
 import React, { useState } from 'react';
 import { PageExample, RolesExample, MembersExample, ChatExample, ColumnExample } from './AccessExamples.jsx';
 import { Switch, Options, LabTitle, Action, Rows, Result } from './Controls.jsx';
+import { TwoGroups, SearchWindow, LiveAccess } from './ProofLabs.jsx';
 import { channels } from './scenarios.js';
 import sample from './assets/message-demo.wav';
 import { Icon } from './Icon.jsx';
@@ -171,6 +172,7 @@ function GroupChanges() {
 }
 
 const components = {
+  groups:TwoGroups, search:SearchWindow, events:LiveAccess,
   draft:Draft, versions:Versions, rules:RuleVersion,
   send:Outbox, voice:Voice, chat:ChatExample,
   subscriptions:Subscriptions, delivery:Delivery, changes:GroupChanges,

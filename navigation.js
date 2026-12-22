@@ -4,7 +4,7 @@ import { experience, skills } from './content.js';
 import { recordingFor } from './recordings.js';
 import { chapterFor } from './chapters.js';
 
-const defaults = { section: 'home', work: 'builder', shot: 0, group: 0, skill: 0, topic: 0 };
+const defaults = { section: 'home', work: 'access', shot: 0, group: 0, skill: 0, topic: 0 };
 const validWork = id => experience.some(entry => entry.id === id);
 const order = ['home', 'work', 'skills', 'education', 'about', 'volleyball'];
 

@@ -50,13 +50,14 @@
   margin-block: 1.63cqh 1.3cqh; line-height: 1.155; font-size: min(2.31cqw,4.35cqh); text-wrap: balance;
   letter-spacing: -.045em; font-weight: 545; max-width: 22em;
 }
-.courses p, .thesis-link {
+.courses p {
   font-size: clamp(.87rem,1.23cqw,1.26rem); font-weight: 390; color: #b7c1d0; line-height: 1.42; letter-spacing: -.014em;
 }
-.thesis-link { display: block; margin-top: 1.85cqh; text-align: left; }
-.thesis-link strong { display: inline-flex; align-items: center; gap: 6px; color: var(--fg); font-weight: 515; }
-.thesis-link svg { width: 15px; height: 15px; color: var(--accent); }
-.thesis-link:hover strong { color: var(--accent); }
+.study-links {
+  display: flex; align-items: center; gap: clamp(12px,1.8cqw,26px); flex-wrap: wrap;
+}
+.study-links #reveal-avitolog { color: #b9ed91; }
+.study-links #reveal-avitolog:is(:hover,:focus-visible) { color: white; }
 .study-extra {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding-block: 3cqh 0; border-top: 1px solid var(--line);
@@ -75,7 +76,7 @@
 @container stage (height < 610px) and (aspect-ratio >= 1.13) {
   .courses li { padding-block: 3.5cqh; }
   .courses h2 { font-size: min(2.16cqw,4.47cqh); }
-  .courses p, .thesis-link, .degree { font-size: min(1.3cqw,3cqh); }
+  .courses p, .degree { font-size: min(1.3cqw,3cqh); }
   .school-mark { width: min(5.3cqw,12cqh); }
   .study-extra { padding-top: 2.4cqh; }
   .study-page h1 { font-size: 7.65cqh; }
@@ -84,7 +85,7 @@
   .study-page { grid-template-columns: 39% minmax(0,1fr); gap: 4cqw; }
   .courses li { display: block; padding-block: 3.4cqh; }
   .courses h2 { font-size: 3.1cqw; margin-block: 1.26cqh; }
-  .courses p, .thesis-link { font-size: clamp(.88rem,1.8cqw,1.22rem); }
+  .courses p { font-size: clamp(.88rem,1.8cqw,1.22rem); }
   .school-mark { width: min(6.6cqw,7.5cqh); margin-bottom: 1.8cqh; }
   .degree { font-size: 1.78cqw; }
   .study-page .back { font-size: 1.45cqw; }
@@ -115,8 +116,7 @@
   .degree { font-size: clamp(.72rem,3.55cqw,.95rem); gap: .6em; }
   .degree span { gap: .6em; }
   .courses h2 { font-size: clamp(1.03rem,min(4.95cqw,3.1cqh),1.55rem); margin-block: 1cqh; }
-  .courses p, .thesis-link { font-size: clamp(.78rem,min(3.75cqw,2.13cqh),1.1rem); line-height: 1.37; }
-  .thesis-link { margin-top: 1.25cqh; }
+  .courses p { font-size: clamp(.78rem,min(3.75cqw,2.13cqh),1.1rem); line-height: 1.37; }
   .study-extra { grid-area: extra; padding-top: 1.5cqh; }
   .study-extra p, .study-extra a { font-size: clamp(.75rem,3.59cqw,.96rem); }
   .study-extra a { min-height: 40px; padding-inline: .85em; gap: 5px; }
@@ -125,7 +125,7 @@
   .courses li { padding-block: 1.33cqh; gap: 2.75cqw; }
   .courses h2 { margin-block: 4px; font-size: .935rem; }
   .study-head { margin-bottom: 1cqh; }
-  .courses p, .thesis-link, .degree { font-size: .708rem; }
+  .courses p, .degree { font-size: .708rem; }
   .study-extra p, .study-extra a { font-size: .708rem; }
   .study-extra a { min-height: 34px; }
   .study-page .back { font-size: .75rem; }
@@ -142,9 +142,7 @@
   .school-mark { width: 36px; }
   .courses li { padding-block: 1.9cqh; gap: 11px; }
   .courses h2 { font-size: .83rem; margin-block: 3px; }
-  .courses p, .thesis-link, .degree { font-size: .66rem; line-height: 1.29; }
-  .thesis-link { margin-top: 4px; }
-  .thesis-link svg { width: 10px; height: 10px; }
+  .courses p, .degree { font-size: .66rem; line-height: 1.29; }
 }
 .course-work {
   display: inline-flex; gap: .65em; color: var(--accent); align-items: center;

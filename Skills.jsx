@@ -36,7 +36,7 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
           </button>
         </>}
         {id === 'android' &&
-          <button type="button" onClick={() => navigate({section:'education'})}>AudioSynchronizer<Arrow direction="up"/></button>}
+          <button type="button" id="used-audiosynchronizer" onClick={() => navigate({section:'education', detail:'audiosynchronizer'})}>AudioSynchronizer<Arrow direction="up"/></button>}
         {id === 'research' &&
           <button type="button" onClick={() => navigate(index === 2 ? {section:'about', topic:1, detail:'avitolog'}
             : {section:'education', detail:index ? 'research' : 'crm'})}>

@@ -38,8 +38,12 @@ export function Education({ back, openDetail }) {
             <div className="degree">Магистратура <span>Сейчас</span></div>
             <h2>Искусственный интеллект в маркетинге и управлении продуктом</h2>
             <p>НИУ «Высшая школа экономики»<br/>Факультет компьютерных наук</p>
-            <button type="button" className="course-work" data-open-detail id="reveal-crm" aria-haspopup="dialog"
-              onClick={() => openDetail('crm')}>Кейсы МТС и исследования <Arrow/></button>
+            <div className="study-links">
+              <button type="button" className="course-work" data-open-detail id="reveal-crm" aria-haspopup="dialog"
+                onClick={() => openDetail('crm')}>МТС и исследования <Arrow/></button>
+              <button type="button" className="course-work" data-open-detail id="reveal-avitolog" aria-haspopup="dialog"
+                onClick={() => openDetail('avitolog')}>Авитолог <Arrow/></button>
+            </div>
           </div>
         </li>
         <li>
@@ -48,8 +52,9 @@ export function Education({ back, openDetail }) {
             <div className="degree">Бакалавриат <span>Диплом с отличием</span></div>
             <h2>Прикладная информатика</h2>
             <p>Технологический университет им. А. А. Леонова<br/>Филиал МИИГАиК</p>
-            <button type="button" className="thesis-link" onClick={() => document.querySelector('.thesis-shot').click()} aria-haspopup="dialog">
-              <strong>AudioSynchronizer <Icon name="zoom"/></strong> — Android-приложение для синхронизации звука на двух устройствах.
+            <button type="button" className="course-work thesis-link" data-open-detail id="reveal-audiosynchronizer"
+              aria-haspopup="dialog" onClick={() => openDetail('audiosynchronizer')}>
+              ВКР · AudioSynchronizer <Arrow/>
             </button>
           </div>
         </li>
@@ -71,27 +76,37 @@ function Bio() {
   </div>;
 }
 
+function ProjectIcon({ id }) {
+  if (id === 'avitolog') return <img src={avitolog} alt=""/>;
+  if (id === 'prompter') return <svg viewBox="0 0 32 32" fill="currentColor">
+    <path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0Z"/>
+  </svg>;
+  if (id === 'audiosynchronizer') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+    <path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-10v6"/>
+  </svg>;
+  return <Icon name="screens"/>;
+}
+
 function Projects({ openDetail }) {
   return <div className="pet-projects">
-    {chapters.projects.map(({id, name, label, summary, tone}) =>
+    {chapters.projects.map(({id, name, label, summary, tone, school}) =>
       <button key={id} type="button" className={id + '-link'} data-open-detail id={'reveal-' + id}
         style={{'--p-color':'rgb(' + tone + ')'}} aria-haspopup="dialog" onClick={() => openDetail(id)}>
         <span className="project-icon" aria-hidden="true">
-          {id === 'avitolog' ? <img src={avitolog} alt=""/> : id === 'prompter'
-            ? <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0Z"/></svg>
-            : <Icon name="screens"/>}
+          <ProjectIcon id={id}/>
         </span>
-        <span><strong className="pet-title">{name || label} <Arrow/></strong>
+        <span><strong className="pet-title">{name || label}
+            {school && <small>{school === 'hse' ? 'ВШЭ' : 'ВКР'}</small>}<Arrow/></strong>
           <span className="pet-summary">{summary}</span></span>
       </button>)}
     <a href={github + '/snowden-system-v3'} target="_blank" rel="noreferrer">
       <span className="project-icon"><Icon name="shield"/></span>
       <div><h2>Snowden System V3 <Arrow direction="up"/></h2>
-        <p>Собственная VPN-система с клиентом для Windows.</p></div>
+        <p>Собственная VPN-система для Windows.</p></div>
     </a>
     <div>
       <span className="project-icon"><Icon name="chat"/></span>
-      <div><h2>Маяк</h2><p>Android-приложение для переписки и обмена файлами.</p></div>
+      <div><h2>Маяк</h2><p>Android-чат с обменом файлами.</p></div>
     </div>
   </div>;
 }

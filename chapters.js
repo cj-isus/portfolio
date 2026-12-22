@@ -193,16 +193,27 @@ export const chapters = {
       terms:'личный проект edge-switch edgeswitch эдж свитч эджсвитч control3 control 3 usb ch340 ch9329 kvm c# csharp си шарп .net winforms win32 мышь клавиатура монитор курсор жесты управление два компьютера пк переключение',
     },
     {
-      id:'avitolog', label:'Авитолог', tone:'185 244 124',
-      summary:'Сравнение объявлений с учётом доставки, залога и комиссии.',
+      id:'avitolog', label:'Авитолог', school:'hse', tone:'185 244 124',
+      summary:'Сравнивает затраты на покупку или аренду.',
       title:'Во сколько обойдётся переезд?',
-      course:'Веб-приложение и расширение для браузера',
+      course:'Проект НИУ ВШЭ · Веб-приложение и расширение для браузера',
       body:[
         'Собрал помощника для сравнения объявлений. При покупке он учитывает доставку и обязательные расходы. При аренде считает месячную плату и сумму на въезде с залогом и комиссией.',
         'Если в объявлении чего-то не хватает, расширение предлагает вопрос продавцу. Ответ сохраняется рядом с объявлением и уточняет расчёт.',
       ],
       note:'TypeScript · React · WXT · Dexie',
-      terms:'личный проект авитолог avito расширение объявления покупка аренда сравнение залог комиссия',
+      terms:'личный проект авитолог avitolog avito вшэ магистратура расширение объявления покупка аренда сравнение залог комиссия',
+    },
+    {
+      id:'audiosynchronizer', label:'Аудио', name:'AudioSynchronizer', school:'leonov', tone:'255 183 150',
+      summary:'Синхронизирует звук на двух устройствах.',
+      title:'AudioSynchronizer',
+      course:'ВКР · Технологический университет им. А. А. Леонова',
+      body:[
+        'Самостоятельно разработал приложение для синхронного воспроизведения звука на двух Android-устройствах.',
+      ],
+      note:'Kotlin · Jetpack Compose · C++ · JNI',
+      terms:'личный проект аудиосинхронизатор audio synchronizer синхронизация звука аудио android диплом бакалавриат ВКР Леонова',
     },
   ],
 };
@@ -213,8 +224,18 @@ export function collectionFor(route) {
   if (route.section === 'about' && route.topic === 1) return 'projects';
 }
 
+// The same project has two entry points. Keep its description in one place
+// and scope adjacent tabs to the degree or project list the reader opened.
+const hseChapters = [...chapters.education, ...chapters.projects.filter(p => p.school === 'hse')];
+const theses = chapters.projects.filter(p => p.school === 'leonov');
+
+export function chaptersFor(route) {
+  if (route.section !== 'education') return chapters[collectionFor(route)];
+  return theses.some(p => p.id === route.detail) ? theses : hseChapters;
+}
+
 export function chapterFor(route) {
-  return chapters[collectionFor(route)]?.find(item => item.id === route.detail);
+  return chaptersFor(route)?.find(item => item.id === route.detail);
 }
 
 // A shot opens the explanation closest to what the visitor is looking at.

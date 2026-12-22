@@ -12,7 +12,7 @@ const pages = [
   ['Личные проекты', 'code', { section:'about', topic:1 }, 'сноуден snowden system v3 маяк vpn клиент windows android'],
   ['Вне работы', 'layers', { section:'about', topic:2 }, 'хобби спорт теннис плавание тяжелая атлетика алиса'],
   ['Волейбол', 'sport', { section:'volleyball' }, 'лига чемпионов лчб мсси pinkov фото галерея'],
-  ['Образование', 'education', { section:'education' }, 'вшэ фкн леонова яндекс прикладная информатика диплом ии маркетинг вак статья audiosynchronizer'],
+  ['Образование', 'education', { section:'education' }, 'вшэ фкн леонова яндекс прикладная информатика диплом ии маркетинг вак статья'],
   ['Навыки', 'skills', { section:'skills' }, 'технологии инструменты стек'],
 ];
 const normalize = str => str.toLowerCase().replaceAll('ё', 'е').trim();
@@ -29,7 +29,8 @@ const index = [
     const route = personal ? {section:'about', topic:1} : study ? {section:'education'} : {section:'work', work:group, shot:0};
     return {
       label: personal ? (item.name || item.label) : (study ? item.course : item.title),
-      hint: personal ? 'Проекты' : study ? 'ВШЭ' : project.label,
+      hint: personal ? (item.school === 'hse' ? 'ВШЭ · Проекты' : item.school ? 'ВКР · Проекты' : 'Проекты')
+        : study ? 'ВШЭ' : project.label,
       icon: personal ? 'code' : study ? 'education' : undefined,
       keywords: [item.label, item.title, item.terms, item.course, project?.label].join(' '),
       route: {...route, detail:item.id},

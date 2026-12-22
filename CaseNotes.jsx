@@ -2,12 +2,14 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { still } from './Art.jsx';
 import { workById } from './content.js';
-import { chapterFor, chapters, collectionFor, relatedChapters } from './chapters.js';
+import { chapterFor, chaptersFor, collectionFor, relatedChapters } from './chapters.js';
 import { hashFor, nextIndex, reduce } from './navigation.js';
-import { Arrow } from './ui.jsx';
+import { Arrow, Photo } from './ui.jsx';
 import { WorkExample } from './WorkExamples.jsx';
 import { ProfileExample } from './ProfileExamples.jsx';
 import hse from './assets/hse-brand.webp';
+import leonov from './assets/leonov-brand.webp';
+import thesisDesk from './assets/education/thesis-desk.webp';
 import './notes.css';
 
 const actions = {
@@ -17,6 +19,7 @@ const actions = {
   subscriptions:'Сравнить подписки', delivery:'Проверить доставку', changes:'Пересчитать группу',
   validator:'Проверить текст', crm:'Проверить условия теста', digital:'Сравнить бюджеты', research:'Сравнить концепции',
   prompter:'Открыть пример чата', 'edge-switch':'Попробовать переключение', avitolog:'Сравнить квартиры',
+  audiosynchronizer:'Посмотреть фото ВКР',
 };
 
 function RelatedChapter({ link, navigate }) {
@@ -40,12 +43,13 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
   const closing = useRef(false);
   const [example, showExample] = useState(false);
   const collection = collectionFor(route);
-  const list = chapters[collection];
+  const list = chaptersFor(route);
   const entry = chapterFor(route);
   const project = workById(collection);
   const index = list.indexOf(entry);
   const study = collection === 'education';
-  const heading = project?.name || (study ? 'Учебные проекты ВШЭ' : 'Личные проекты');
+  const thesis = entry.school === 'leonov';
+  const heading = project?.name || (study ? (thesis ? 'Выпускная работа' : 'Учебные проекты ВШЭ') : 'Личные проекты');
   const tone = project?.color || entry.tone || '112 230 251';
 
   useLayoutEffect(() => {
@@ -76,7 +80,8 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
     tabs.current.children[index].focus({preventScroll:true});
   }
   function keys(event) {
-    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey ||
+    if (list.length < 2 || event.target.closest('dialog') !== panel.current ||
+        event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey ||
         event.target.closest('input,textarea,select,audio,[role=group]')) return;
     const {key} = event;
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(key)) return;
@@ -88,23 +93,24 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
 
   return <dialog ref={panel} className="case-notes" style={{'--tone':tone}}
     aria-labelledby="notes-title" onKeyDown={keys}
-    onCancel={event => {event.preventDefault(); dismiss();}}
+    onCancel={event => {if (event.target === panel.current) {event.preventDefault(); dismiss();}}}
     onClick={event => {
       if (event.target !== panel.current) return;
       const r = event.currentTarget.getBoundingClientRect();
       if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dismiss();
     }}>
     <header className="notes-heading">
-      {project ? <img src={still(collection)} alt=""/> : study ? <img className="notes-school" src={hse} alt=""/> : <Icon name="code"/>}
+      {project ? <img src={still(collection)} alt=""/> : study ? <img className="notes-school" src={thesis ? leonov : hse} alt=""/> : <Icon name="code"/>}
       <h2 id="notes-title" tabIndex={-1}>{heading}</h2>
       <button className="circle" type="button" onClick={dismiss} aria-label="Закрыть подробности"><Icon name="close"/></button>
     </header>
-    <div className="notes-tabs" ref={tabs} role="tablist" aria-label="Разделы" data-count={list.length}>
+    {list.length > 1 ? <div className="notes-tabs" ref={tabs} role="tablist" aria-label="Разделы" data-count={list.length}>
       {list.map((item, i) => <button type="button" role="tab" id={'guide-' + item.id}
         key={item.id} tabIndex={i === index ? 0 : -1} aria-controls="notes-page"
         aria-selected={i === index} onClick={() => select(i)}>{item.label}</button>)}
-    </div>
-    <div ref={scrolling} className="notes-scroll" role="tabpanel" id="notes-page" tabIndex={0} aria-labelledby={'guide-' + entry.id}>
+    </div> : <div className="notes-tabs" aria-hidden="true" data-heading={heading}/>}
+    <div ref={scrolling} className="notes-scroll" role={list.length > 1 ? 'tabpanel' : 'region'} id="notes-page" tabIndex={0}
+      aria-labelledby={list.length > 1 ? 'guide-' + entry.id : 'notes-title'}>
       <div className="notes-columns" key={entry.id} data-example={example}>
         <article className="notes-text">
           {entry.course && <p className="lesson">{entry.course}</p>}
@@ -113,9 +119,12 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
           <p className="note-aside">{entry.note}</p>
           <RelatedChapter link={relatedChapters[entry.id]} navigate={navigate}/>
         </article>
-        <section className="lab" aria-label="Интерактивный пример">
+        {thesis ? <section className="lab thesis-photo" aria-label="Фотография выпускной работы">
+          <Photo className="thesis-preview" src={thesisDesk} alt="ВКР AudioSynchronizer на столе перед мониторами"
+            label="Увеличить фотографию ВКР AudioSynchronizer"/>
+        </section> : <section className="lab" aria-label="Интерактивный пример">
           {project ? <WorkExample id={entry.id}/> : <ProfileExample id={entry.id}/>}
-        </section>
+        </section>}
       </div>
     </div>
     <div className="notes-mobile" data-open={example}>

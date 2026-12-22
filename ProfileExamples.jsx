@@ -1,4 +1,4 @@
-import { t } from './locale.js';
+import { english, t } from './locale.js';
 import React, { useState } from 'react';
 import { Options, LabTitle, Rows, Result, Switch } from './Controls.jsx';
 import { Prompter, EdgeSwitch } from './ProjectDemos.jsx';
@@ -117,18 +117,74 @@ function Snowden() {
     ['Go', t('Логика клиента'), t('Управляет подключением и состоянием сетевого ядра на Windows.')],
     ['sing-box', t('Сетевое ядро'), t('Обрабатывает сетевой трафик в соответствии с настройками клиента.')],
   ];
-  const [active, select] = useState(0);
+  const [active, select] = useState(2);
+  const [reply, setReply] = useState(0);
+  const outcomes = english ? [
+    'The same process replied in time. Confirm the switch.',
+    'The previous process replied after a restart. Discard its reply.',
+    'The deadline expired. The switch is unconfirmed.',
+  ] : [
+    'Текущий процесс ответил вовремя. Смену канала можно подтвердить.',
+    'Ответ пришёл от старого процесса после перезапуска. Отбрасываю его.',
+    'Время ожидания истекло. Подтверждения смены канала нет.',
+  ];
   return <div className="architecture">
     <div className="stack-layers" role="group" aria-label={t("Слои клиента")}>
       {layers.map(([name, label], i) => <button key={name} type="button" aria-pressed={i === active}
         onClick={() => select(i)}><i aria-hidden="true"/><strong>{name}</strong><span>{label}</span></button>)}
     </div>
-    <p key={active} role="status">{layers[active][2]}</p>
-    <a href="https://github.com/cj-isus/snowden-system-v3" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <div className="reply-check">
+      <Options title={english?'Network process reply':'Ответ сетевого процесса'}
+        choices={english?['On time','Restarted','Late']:['Вовремя','Перезапуск','Опоздал']}
+        value={active===2?reply:-1} set={i=>{select(2);setReply(i);}}/>
+      <p key={active+'-'+reply} role="status">{active===2?outcomes[reply]:layers[active][2]}</p>
+    </div>
   </div>;
 }
 
-const components = {snowden:Snowden, validator:Validation, crm:Marketing, digital:Digital, research:Research, prompter:Prompter, 'edge-switch':EdgeSwitch, avitolog:Avitolog};
+// Illustrations with fixed input. No camera, microphone or OS access.
+function Mayak() {
+  const [mode,set] = useState(2);
+  const qr = [1,2,4,6], audio = [2,3,5,6];
+  const both = new Set([...(mode===1?[]:qr), ...(mode===0?[]:audio)]);
+  const cells = (label,values) => <div className="transfer-row" key={label}>
+    <strong>{label}</strong>
+    {[1,2,3,4,5,6].map(n=><span key={n} data-lit={values.includes(n)}>{values.includes(n)?n:'–'}</span>)}
+  </div>;
+  const sound = english?'Audio':'Звук';
+  return <>
+    <LabTitle>{english?'One file, six blocks':'Один файл, шесть блоков'}</LabTitle>
+    <Options title={english?'Receive via':'Канал приёма'} choices={['QR',sound,'QR + '+sound]} value={mode} set={set}/>
+    <div className="transfer-map" key={mode}>
+      {cells('QR',mode===1?[]:qr)}
+      {cells(sound,mode===0?[]:audio)}
+      {cells(english?'File':'Файл',[...both])}
+    </div>
+    <Result caution={mode!==2}>{mode===2
+      ? english?'All six blocks arrived. Blocks 2 and 6 arrived twice but were counted once.':'Все шесть блоков на месте. Блоки 2 и 6 пришли дважды, но учтены по одному разу.'
+      : (english?'Missing blocks ':'Не хватает блоков ')+(mode===1?'1, 4.':'3, 5.')+(english?' Combine both channels.':' Объедините каналы.')}</Result>
+  </>;
+}
+
+function Workspace() {
+  const [placed,set] = useState(false);
+  return <>
+    <LabTitle>{english?'Two displays, three windows':'Два монитора, три окна'}</LabTitle>
+    <div className="monitor-map" data-tiled={placed}>
+      <div/><div/>
+      <span>VS Code</span><span>{english?'Docs':'Документация'}</span><span>{english?'Preview':'Сайт'}</span>
+    </div>
+    <button className="lab-action" type="button" onClick={()=>set(!placed)}>
+      {placed ? english?'Reset example':'Вернуть как было' : english?'Restore work profile':'Применить профиль «Работа»'}
+    </button>
+    <p className="lab-caption" role="status">{placed
+      ? english?'The editor is on the left. The two browser windows are on the right, matched by title.':'Редактор слева. Справа два окна браузера, каждое на своём месте благодаря разным заголовкам.'
+      : english?'The windows overlap after a restart. Apply the saved layout.':'После перезапуска окна перекрывают друг друга. Восстановите сохранённую раскладку.'}</p>
+  </>;
+}
+
+
+const components = {mayak:Mayak, windows:Workspace, snowden:Snowden, validator:Validation, crm:Marketing, digital:Digital, research:Research, prompter:Prompter, 'edge-switch':EdgeSwitch, avitolog:Avitolog};
 export function ProfileExample({id}) {
   const Component = components[id];
   return <Component/>;

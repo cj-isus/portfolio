@@ -12,7 +12,6 @@ import hseLogo from './assets/hse-brand.webp';
 import leonovLogo from './assets/leonov-brand.webp';
 import graduation from './assets/education/graduation.webp';
 import thesisDesk from './assets/education/thesis-desk.webp';
-import avitolog from './assets/avitolog.svg';
 import jump from './assets/volleyball/jump.jpg';
 import closeup from './assets/volleyball/closeup.jpg';
 import spike from './assets/volleyball/spike.jpg';
@@ -79,37 +78,6 @@ function Bio() {
   </div>;
 }
 
-function ProjectIcon({ id }) {
-  if (id === 'snowden') return <Icon name="shield"/>;
-  if (id === 'avitolog') return <img src={avitolog} alt=""/>;
-  if (id === 'prompter') return <svg viewBox="0 0 32 32" fill="currentColor">
-    <path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0Z"/>
-  </svg>;
-  if (id === 'audiosynchronizer') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-    <path d="M2 10v4m4-8v12m4-15v18m4-13v8m4-11v14m4-10v6"/>
-  </svg>;
-  return <Icon name="screens"/>;
-}
-
-function Projects({ openDetail }) {
-  return <div className="pet-projects">
-    {chapters.projects.map(({id, name, label, summary, tone, school}) =>
-      <button key={id} type="button" className={id + '-link'} data-open-detail id={'reveal-' + id}
-        style={{'--p-color':'rgb(' + tone + ')'}} aria-haspopup="dialog" onClick={() => openDetail(id)}>
-        <span className="project-icon" aria-hidden="true">
-          <ProjectIcon id={id}/>
-        </span>
-        <span><strong className="pet-title">{name || label}
-            {school && <small>{school === 'hse' ? t('ВШЭ') : t('ВКР')}</small>}<Arrow/></strong>
-          <span className="pet-summary">{summary}</span></span>
-      </button>)}
-    <div>
-      <span className="project-icon"><Icon name="chat"/></span>
-      <div><h2>{t("Маяк")}</h2><p>{t("Разработал Android-чат с обменом файлами.")}</p></div>
-    </div>
-  </div>;
-}
-
 function Interests({ gallery }) {
   return <div className="interests">
     <p>{t("Родом из Кировской области. Играю в")} <button type="button" onClick={gallery}>{t("волейбол")}<Icon name="up"/></button> {t("и настольный теннис, плаваю и занимаюсь тяжёлой атлетикой. Интересуюсь биологией, физикой и информатикой.")}</p>
@@ -127,7 +95,12 @@ function GalleryLink({ gallery }) {
   </button>;
 }
 
-export function About({ route, navigate, change, openDetail }) {
+export function About(props) {
+  if (props.route.topic === 1) return <FanCards projects={chapters.projects} {...props}/>;
+  return <Personal {...props}/>;
+}
+
+function Personal({ route, navigate, change }) {
   const { topic } = route;
   const gallery = () => navigate({section:'volleyball'}, 'volley-link');
   function step(delta) {
@@ -138,9 +111,7 @@ export function About({ route, navigate, change, openDetail }) {
   useArrows(step);
   const swipe = useSwipe(step);
   return <div className="split-layout about-layout" data-topic={topic}>
-    {topic === 1 ? <FanCards projects={['edge-switch','prompter','snowden'].map((id,i) => ({
-      ...chapters.projects.find(item => item.id === id), tools:['C# · Win32','Android · ChatGPT','Go · Wails · Vue 3'][i],
-    }))} open={id => navigate({detail:id},'fan-'+id)}/> : <Portrait navigate={navigate} profile/>}
+    <Portrait navigate={navigate} profile/>
     <div className="profile">
       <div className="topics" role="group" aria-label={t("Разделы профиля")}>
         {topics.map((title,i) =>
@@ -150,7 +121,7 @@ export function About({ route, navigate, change, openDetail }) {
       </div>
       <div className="topic-body" aria-live="polite" {...swipe}>
         <div key={topic}>
-          {topic === 0 ? <Bio/> : topic === 1 ? <Projects openDetail={openDetail}/> : <Interests gallery={gallery}/>}
+          {topic === 0 ? <Bio/> : <Interests gallery={gallery}/>}
         </div>
       </div>
       <GalleryLink gallery={gallery}/>

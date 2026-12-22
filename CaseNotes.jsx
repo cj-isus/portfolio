@@ -62,7 +62,12 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
     dialog.querySelector('#notes-title').focus({preventScroll:true});
     return () => dialog.close();
   }, []);
-  useLayoutEffect(() => { scrolling.current.scrollTop = 0; }, [entry.id, example]);
+  useLayoutEffect(() => {
+    scrolling.current.scrollTop = 0;
+    const target = tabs.current?.children[index];
+    if (target && tabs.current.scrollWidth > tabs.current.clientWidth)
+      tabs.current.scrollLeft = target.offsetLeft - (tabs.current.clientWidth-target.offsetWidth)/2;
+  }, [entry.id, example, index]);
 
   function dismiss() {
     if (closing.current) return;
@@ -79,7 +84,9 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
     if (list[index] === entry) return;
     showExample(false);
     change({detail:list[index].id});
-    tabs.current.children[index].focus({preventScroll:true});
+    const button = tabs.current.children[index];
+    button.focus({preventScroll:true});
+    button.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
   }
   function keys(event) {
     if (list.length < 2 || event.target.closest('dialog') !== panel.current ||
@@ -122,7 +129,8 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
           <p className="note-aside">{entry.note}</p>
           {entry.repo && <div className="plugin-links">
             <a href={entry.repo} target="_blank" rel="noreferrer">GitHub <Arrow direction="up"/></a>
-            <a href={entry.repo + '/releases/latest/download/sufler.plugin'}>{t('Скачать для Android')} <Icon name="download"/></a>
+            {entry.id === 'mayak' && <a target="_blank" rel="noreferrer" href="https://www.rustore.ru/catalog/app/app.mayak.transfer">RuStore <Arrow direction="up"/></a>}
+            {entry.id === 'prompter' && <a href={entry.repo + '/releases/latest/download/sufler.plugin'}>{t('Скачать для Android')} <Icon name="download"/></a>}
           </div>}
           <RelatedChapter link={relatedChapters[entry.id]} navigate={navigate}/>
         </article>
@@ -141,7 +149,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
         scrolling.current.focus({preventScroll:true});
       }}>
         <Icon name={example ? 'left' : 'right'}/>
-        {example ? t('Вернуться к описанию') : actions[entry.id]}
+        {example ? t('Вернуться к описанию') : (entry.action || actions[entry.id])}
       </button>
     </div>
   </dialog>;

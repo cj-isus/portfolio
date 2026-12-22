@@ -39,7 +39,6 @@
   .contacts .icon-link { width:13cqw; height:13cqw; }
 }
 .bio-meta { color:#bcdcf6; font-size:.85em; font-weight:520; }
-.snowden-link .project-icon { color:var(--p-color); }
 .architecture { display:grid; align-content:center; gap:clamp(10px,2.4vh,24px); margin-block:auto; }
 .stack-layers { display:grid; gap:3px; isolation:isolate; }
 .stack-layers button {
@@ -87,7 +86,7 @@
   .mast .pdf { padding-inline:8px; }
 }
 @media (min-width:540px) and (max-width:650px) and (max-height:620px) {
-  .case-notes:has(.notes-tabs[data-count="5"]) .notes-mobile button { max-width:22vw; font-size:.72rem; }
+  .case-notes:has(.notes-tabs:is([data-count="5"],[data-count="7"])) .notes-mobile button { max-width:22vw; font-size:.72rem; }
   .case-notes .notes-heading { gap:5px; padding-left:5px; }
 }
 @media (min-width:540px) and (max-height:620px) {

@@ -10,7 +10,7 @@ import { dismissBackdrop } from './ui.jsx';
 
 const pages = [
   [t('Профиль и контакты'), 'about', { section:'about', topic:0 }, t('иван родыгин почта телеграм telegram github linkedin о себе')],
-  [t('Личные проекты'), 'code', { section:'about', topic:1 }, t('маяк android')],
+  [t('Личные проекты'), 'code', { section:'about', topic:1 }, t('Личные проекты')],
   [t('Вне работы'), 'layers', { section:'about', topic:2 }, t('хобби спорт теннис плавание тяжелая атлетика алиса')],
   [t('Волейбол'), 'sport', { section:'volleyball' }, t('лига чемпионов лчб мсси pinkov фото галерея')],
   [t('Образование'), 'education', { section:'education' }, t('вшэ фкн леонова яндекс прикладная информатика диплом ии маркетинг вак статья')],
@@ -33,7 +33,7 @@ const index = [
       hint: personal ? (item.school === 'hse' ? t('ВШЭ · Проекты') : item.school ? t('ВКР · Проекты') : t('Проекты'))
         : study ? t('ВШЭ') : project.label,
       icon: personal ? 'code' : study ? 'education' : undefined,
-      keywords: [item.label, item.title, item.terms, item.course, project?.label].join(' '),
+      keywords: [item.label, item.title, item.terms, item.summary, item.tools, item.challenge, item.course, project?.label].join(' '),
       route: {...route, detail:item.id},
     };
   })),

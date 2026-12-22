@@ -1,5 +1,7 @@
+import { FanCards } from './Motion.jsx';
+import { t } from './locale.js';
 import React from 'react';
-import { article, github } from './content.js';
+import { article } from './content.js';
 import { chapters } from './chapters.js';
 import { nextIndex } from './navigation.js';
 import { Arrow, Back, Photo, useArrows, useSwipe } from './ui.jsx';
@@ -21,62 +23,64 @@ import './volleyball.css';
 export function Education({ back, openDetail }) {
   return <div className="study-page split-layout">
     <div className="graduation">
-      <Photo className="graduation-shot" src={graduation} alt="Иван Родыгин на выпускном в Технологическом университете им. А. А. Леонова"
-        label="Увеличить фото с выпускного"/>
-      <Photo className="thesis-shot" src={thesisDesk} alt="ВКР AudioSynchronizer на рабочем столе перед мониторами"
-        label="Увеличить фотографию ВКР AudioSynchronizer"/>
+      <Photo className="graduation-shot" src={graduation} alt={t("Иван Родыгин на выпускном в Технологическом университете им. А. А. Леонова")}
+        label={t("Увеличить фото с выпускного")}/>
+      <Photo className="thesis-shot" src={thesisDesk} alt={t("ВКР AudioSynchronizer на рабочем столе перед мониторами")}
+        label={t("Увеличить фотографию ВКР AudioSynchronizer")}/>
     </div>
     <div className="study-words">
       <header className="study-head">
-        <h1 id="page-heading" tabIndex={-1}>Образование</h1>
+        <h1 id="page-heading" tabIndex={-1}>{t("Образование")}</h1>
         <Back onClick={back}/>
       </header>
       <ol className="courses">
         <li>
           <div className="school-mark"><img src={hseLogo} width="60" height="60" alt=""/></div>
           <div>
-            <div className="degree">Магистратура <span>Сейчас</span></div>
-            <h2>Искусственный интеллект в маркетинге и управлении продуктом</h2>
-            <p>НИУ «Высшая школа экономики»<br/>Факультет компьютерных наук</p>
+            <div className="degree">{t("Магистратура")} <span>{t("Сейчас")}</span></div>
+            <h2>{t("Искусственный интеллект в маркетинге и управлении продуктом")}</h2>
+            <p>{t("НИУ «Высшая школа экономики»")}<br/>{t("Факультет компьютерных наук")}</p>
             <div className="study-links">
               <button type="button" className="course-work" data-open-detail id="reveal-crm" aria-haspopup="dialog"
-                onClick={() => openDetail('crm')}>МТС и исследования <Arrow/></button>
+                onClick={() => openDetail('crm')}>{t("МТС и исследования")} <Arrow/></button>
               <button type="button" className="course-work" data-open-detail id="reveal-avitolog" aria-haspopup="dialog"
-                onClick={() => openDetail('avitolog')}>Авитолог <Arrow/></button>
+                onClick={() => openDetail('avitolog')}>{t("Авитолог")} <Arrow/></button>
             </div>
           </div>
         </li>
         <li>
           <div className="school-mark"><img src={leonovLogo} width="60" height="60" alt=""/></div>
           <div>
-            <div className="degree">Бакалавриат <span>Диплом с отличием</span></div>
-            <h2>Прикладная информатика</h2>
-            <p>Технологический университет им. А. А. Леонова<br/>Филиал МИИГАиК</p>
+            <div className="degree">{t("Бакалавриат")} <span>{t("2026 · Диплом с отличием")}</span></div>
+            <h2>{t("Прикладная информатика")}</h2>
+            <p>{t("Технологический университет им. А. А. Леонова")}<br/>{t("Филиал МИИГАиК")}</p>
             <button type="button" className="course-work thesis-link" data-open-detail id="reveal-audiosynchronizer"
               aria-haspopup="dialog" onClick={() => openDetail('audiosynchronizer')}>
-              ВКР · AudioSynchronizer <Arrow/>
+              {t("ВКР · AudioSynchronizer")} <Arrow/>
             </button>
           </div>
         </li>
       </ol>
       <footer className="study-extra">
-        <div><Icon name="code"/><p><strong>Курс Python</strong><span>Яндекс Лицей и ЦДООШ г. Кирова</span></p></div>
-        <a href={article} target="_blank" rel="noreferrer">Статья ВАК <Arrow direction="up"/></a>
+        <div><Icon name="code"/><p><strong>{t("Яндекс Лицей · Python")}</strong><span>{t("ЦДООШ Кирова · математика, физика, биология")}</span></p></div>
+        <a href={article} target="_blank" rel="noreferrer">{t("Статья ВАК")} <Arrow direction="up"/></a>
       </footer>
     </div>
   </div>;
 }
 
-const topics = ['Обо мне', 'Проекты', 'Вне работы'];
+const topics = [t('Обо мне'), t('Проекты'), t('Вне работы')];
 function Bio() {
   return <div className="bio">
-    <p>Люблю автоматизировать повседневные задачи.</p>
-    <p>Смотрю на задачи широко и учитываю их связь с другими процессами. Иногда могу упустить отдельные детали.</p>
-    <p>Дисциплинирован и целеустремлён, уверенно берусь за задачи и легко нахожу общий язык с коллегами.</p>
+    <p>{t("Разрабатываю внутренние сервисы МТС.")}</p>
+    <p>{t("В мессенджере работал над отправкой сообщений при обрыве связи. В конструкторе страниц — над сохранением правок из разных вкладок.")}</p>
+    <p>{t("Для себя пишу утилиты, чтобы управлять мониторами и быстрее переключаться между проектами.")}</p>
+    <p className="bio-meta">{t("Москва · удалённо или гибрид · английский B1")}</p>
   </div>;
 }
 
 function ProjectIcon({ id }) {
+  if (id === 'snowden') return <Icon name="shield"/>;
   if (id === 'avitolog') return <img src={avitolog} alt=""/>;
   if (id === 'prompter') return <svg viewBox="0 0 32 32" fill="currentColor">
     <path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0Z"/>
@@ -96,26 +100,21 @@ function Projects({ openDetail }) {
           <ProjectIcon id={id}/>
         </span>
         <span><strong className="pet-title">{name || label}
-            {school && <small>{school === 'hse' ? 'ВШЭ' : 'ВКР'}</small>}<Arrow/></strong>
+            {school && <small>{school === 'hse' ? t('ВШЭ') : t('ВКР')}</small>}<Arrow/></strong>
           <span className="pet-summary">{summary}</span></span>
       </button>)}
-    <a href={github + '/snowden-system-v3'} target="_blank" rel="noreferrer">
-      <span className="project-icon"><Icon name="shield"/></span>
-      <div><h2>Snowden System V3 <Arrow direction="up"/></h2>
-        <p>Собственная VPN-система для Windows.</p></div>
-    </a>
     <div>
       <span className="project-icon"><Icon name="chat"/></span>
-      <div><h2>Маяк</h2><p>Android-чат с обменом файлами.</p></div>
+      <div><h2>{t("Маяк")}</h2><p>{t("Разработал Android-чат с обменом файлами.")}</p></div>
     </div>
   </div>;
 }
 
 function Interests({ gallery }) {
   return <div className="interests">
-    <p>Родом из Кировской области. Играю в <button type="button" onClick={gallery}>волейбол<Icon name="up"/></button> и настольный теннис, плаваю и занимаюсь тяжёлой атлетикой. Интересуюсь биологией, физикой и информатикой.</p>
-    <p>Люблю настраивать технику под себя. Пишу утилиты, чтобы управлять мониторами и быстрее переключаться между проектами. В быту автоматизирую всё, что могу, вплоть до отправки налоговых деклараций.</p>
-    <p>Иногда пробую новые технологии просто из любопытства. Сейчас, например, экспериментирую с ChatGPT на колонке с Алисой, которую сам перепрошил. На очереди — телевизор с Android TV.</p>
+    <p>{t("Родом из Кировской области. Играю в")} <button type="button" onClick={gallery}>{t("волейбол")}<Icon name="up"/></button> {t("и настольный теннис, плаваю и занимаюсь тяжёлой атлетикой. Интересуюсь биологией, физикой и информатикой.")}</p>
+    <p>{t("Люблю настраивать технику под себя. Пишу утилиты, чтобы управлять мониторами и быстрее переключаться между проектами. В быту автоматизирую всё, что могу, вплоть до отправки налоговых деклараций.")}</p>
+    <p>{t("Иногда пробую новые технологии просто из любопытства. Сейчас, например, экспериментирую с ChatGPT на колонке с Алисой, которую сам перепрошил. На очереди — телевизор с Android TV.")}</p>
   </div>;
 }
 
@@ -124,7 +123,7 @@ function GalleryLink({ gallery }) {
     <span className="prints" aria-hidden="true">
       {[closeup,spike,jump].map(src => <img src={src} key={src} alt=""/>)}
     </span>
-    Волейбол <span className="album-arrow"><Arrow direction="up"/></span>
+    {t("Волейбол")} <span className="album-arrow"><Arrow direction="up"/></span>
   </button>;
 }
 
@@ -139,9 +138,11 @@ export function About({ route, navigate, change, openDetail }) {
   useArrows(step);
   const swipe = useSwipe(step);
   return <div className="split-layout about-layout" data-topic={topic}>
-    <Portrait navigate={navigate} profile/>
+    {topic === 1 ? <FanCards projects={['edge-switch','prompter','snowden'].map((id,i) => ({
+      ...chapters.projects.find(item => item.id === id), tools:['C# · Win32','Android · ChatGPT','Go · Wails · Vue 3'][i],
+    }))} open={id => navigate({detail:id},'fan-'+id)}/> : <Portrait navigate={navigate} profile/>}
     <div className="profile">
-      <div className="topics" role="group" aria-label="Разделы профиля">
+      <div className="topics" role="group" aria-label={t("Разделы профиля")}>
         {topics.map((title,i) =>
           <button type="button" key={title} aria-pressed={i===topic}
             id={'topic-' + i} onClick={() => change({topic:i})}>{title}</button>
@@ -160,8 +161,8 @@ export function About({ route, navigate, change, openDetail }) {
 export function Sport({ back }) {
   return <div className="sport-page">
     <header className="sport-head">
-      <h1 id="page-heading" tabIndex={-1}>Волейбол</h1>
-      <Back onClick={back}>К профилю</Back>
+      <h1 id="page-heading" tabIndex={-1}>{t("Волейбол")}</h1>
+      <Back onClick={back}>{t("К профилю")}</Back>
     </header>
     <Volleyball/>
   </div>;

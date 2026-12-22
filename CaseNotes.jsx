@@ -1,3 +1,5 @@
+import { t } from './locale.js';
+import { Language } from './Language.jsx';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { still } from './Art.jsx';
@@ -13,13 +15,13 @@ import thesisDesk from './assets/education/thesis-desk.webp';
 import './notes.css';
 
 const actions = {
-  page:'Проверить доступ', columns:'Изменить права на столбец', roles:'Настроить права', members:'Изменить состав',
-  draft:'Открыть две вкладки', versions:'Посмотреть восстановление', rules:'Проверить правило',
-  send:'Смоделировать обрыв связи', voice:'Открыть голосовое', chat:'Проверить доступ',
-  subscriptions:'Сравнить подписки', delivery:'Проверить доставку', changes:'Пересчитать группу',
-  validator:'Проверить текст', crm:'Проверить условия теста', digital:'Сравнить бюджеты', research:'Сравнить концепции',
-  prompter:'Открыть пример чата', 'edge-switch':'Попробовать переключение', avitolog:'Сравнить квартиры',
-  audiosynchronizer:'Посмотреть фото ВКР',
+  page:t('Проверить доступ'), columns:t('Изменить права на столбец'), roles:t('Настроить права'), members:t('Изменить состав'),
+  draft:t('Открыть две вкладки'), versions:t('Посмотреть восстановление'), rules:t('Проверить правило'),
+  send:t('Смоделировать обрыв связи'), voice:t('Открыть голосовое'), chat:t('Проверить доступ'),
+  subscriptions:t('Сравнить подписки'), delivery:t('Проверить доставку'), changes:t('Пересчитать группу'),
+  validator:t('Проверить текст'), crm:t('Проверить условия теста'), digital:t('Сравнить бюджеты'), research:t('Сравнить концепции'),
+  prompter:t('Открыть пример чата'), 'edge-switch':t('Попробовать переключение'), avitolog:t('Сравнить квартиры'),
+  snowden:t('Изучить архитектуру'), audiosynchronizer:t('Посмотреть фото ВКР'),
 };
 
 function RelatedChapter({ link, navigate }) {
@@ -49,7 +51,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
   const index = list.indexOf(entry);
   const study = collection === 'education';
   const thesis = entry.school === 'leonov';
-  const heading = project?.name || (study ? (thesis ? 'Выпускная работа' : 'Учебные проекты ВШЭ') : 'Личные проекты');
+  const heading = project?.name || (study ? (thesis ? t('Выпускная работа') : t('Учебные проекты ВШЭ')) : t('Личные проекты'));
   const tone = project?.color || entry.tone || '112 230 251';
 
   useLayoutEffect(() => {
@@ -102,9 +104,10 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
     <header className="notes-heading">
       {project ? <img src={still(collection)} alt=""/> : study ? <img className="notes-school" src={thesis ? leonov : hse} alt=""/> : <Icon name="code"/>}
       <h2 id="notes-title" tabIndex={-1}>{heading}</h2>
-      <button className="circle" type="button" onClick={dismiss} aria-label="Закрыть подробности"><Icon name="close"/></button>
+      <Language/>
+      <button className="circle" type="button" onClick={dismiss} aria-label={t("Закрыть подробности")}><Icon name="close"/></button>
     </header>
-    {list.length > 1 ? <div className="notes-tabs" ref={tabs} role="tablist" aria-label="Разделы" data-count={list.length}>
+    {list.length > 1 ? <div className="notes-tabs" ref={tabs} role="tablist" aria-label={t("Разделы")} data-count={list.length}>
       {list.map((item, i) => <button type="button" role="tab" id={'guide-' + item.id}
         key={item.id} tabIndex={i === index ? 0 : -1} aria-controls="notes-page"
         aria-selected={i === index} onClick={() => select(i)}>{item.label}</button>)}
@@ -117,12 +120,16 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
           <h3>{entry.title}</h3>
           {entry.body.map(p => <p key={p}>{p}</p>)}
           <p className="note-aside">{entry.note}</p>
+          {entry.repo && <div className="plugin-links">
+            <a href={entry.repo} target="_blank" rel="noreferrer">GitHub <Arrow direction="up"/></a>
+            <a href={entry.repo + '/releases/latest/download/sufler.plugin'}>{t('Скачать для Android')} <Icon name="download"/></a>
+          </div>}
           <RelatedChapter link={relatedChapters[entry.id]} navigate={navigate}/>
         </article>
-        {thesis ? <section className="lab thesis-photo" aria-label="Фотография выпускной работы">
-          <Photo className="thesis-preview" src={thesisDesk} alt="ВКР AudioSynchronizer на столе перед мониторами"
-            label="Увеличить фотографию ВКР AudioSynchronizer"/>
-        </section> : <section className="lab" aria-label="Интерактивный пример">
+        {thesis ? <section className="lab thesis-photo" aria-label={t("Фотография выпускной работы")}>
+          <Photo className="thesis-preview" src={thesisDesk} alt={t("ВКР AudioSynchronizer на столе перед мониторами")}
+            label={t("Увеличить фотографию ВКР AudioSynchronizer")}/>
+        </section> : <section className="lab" aria-label={t("Интерактивный пример")}>
           {project ? <WorkExample id={entry.id}/> : <ProfileExample id={entry.id}/>}
         </section>}
       </div>
@@ -134,7 +141,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
         scrolling.current.focus({preventScroll:true});
       }}>
         <Icon name={example ? 'left' : 'right'}/>
-        {example ? 'Вернуться к описанию' : actions[entry.id]}
+        {example ? t('Вернуться к описанию') : actions[entry.id]}
       </button>
     </div>
   </dialog>;

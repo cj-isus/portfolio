@@ -1,3 +1,5 @@
+import { Language } from './Language.jsx';
+import { t } from './locale.js';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { timecode } from './recordings.js';
@@ -18,7 +20,7 @@ function Play({ playing, ended }) {
 export function VideoButton({ item, start }) {
   const hint = item.title + ' · ' + timecode(item.seconds);
   return <button id="watch-example" type="button" className="watch-example" data-recording={item.id}
-    aria-label={'Смотреть видео «' + item.title + '», ' + item.seconds + ' с'} title={hint}
+    aria-label={t('Смотреть видео «') + item.title + '», ' + item.seconds + t(' с')} title={hint}
     aria-haspopup="dialog" onClick={start}>
     <Play/><span className="watch-name">{item.label}</span>
     <span className="watch-duration">{timecode(item.seconds)}</span>
@@ -48,10 +50,10 @@ export function CaseVideo({ item, playRequested, close }) {
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
   const [retry, setRetry] = useState(0);
-  const action = playing ? 'Пауза' : ended ? 'Сначала' : 'Воспроизвести';
+  const action = playing ? t('Пауза') : ended ? t('Сначала') : t('Воспроизвести');
   const caption = item.captions.findLast(([start]) => seconds >= start)?.[1];
-  const soundHint = muted ? 'Включить звук' : 'Выключить звук';
-  const sizeHint = expanded ? 'Вернуть размер' : 'Во весь экран';
+  const soundHint = muted ? t('Включить звук') : t('Выключить звук');
+  const sizeHint = expanded ? t('Вернуть размер') : t('Во весь экран');
 
   function play(el) {
     if (!el || el.error) return;
@@ -138,8 +140,9 @@ export function CaseVideo({ item, playRequested, close }) {
     onClick={e => { if (e.target === e.currentTarget) close(); }} onKeyDown={keys}>
     <div className="record-shell" ref={surface} data-expanded={expanded} data-playing={playing}>
       <header className="record-header">
-        <div><h2 id="example-title">{item.title}</h2><p>Реконструкция на тестовых данных</p></div>
-        <button type="button" className="record-icon record-close" onClick={close} aria-label="Закрыть видео" title="Закрыть · Esc"><Icon name="close"/></button>
+        <div><h2 id="example-title">{item.title}</h2><p>{t("Реконструкция на тестовых данных")}</p></div>
+        <Language/>
+        <button type="button" className="record-icon record-close" onClick={close} aria-label={t("Закрыть видео")} title={t("Закрыть · Esc")}><Icon name="close"/></button>
       </header>
       <div className="record-stage">
         <video playsInline preload="auto" ref={video} aria-label={item.title}
@@ -152,8 +155,8 @@ export function CaseVideo({ item, playRequested, close }) {
           onClick={toggle} disabled={failed}>
           {!playing && !failed && (seconds < .08 || ended) && <span className="record-large"><Play ended={ended}/></span>}
         </button>
-        {failed && <div role="alert" className="record-failure">Видео не загрузилось
-          <button type="button" onClick={()=>{ setFailed(false); setReady(false); setRetry(n=>n+1); }}>Загрузить ещё раз</button></div>}
+        {failed && <div role="alert" className="record-failure">{t("Видео не загрузилось")}
+          <button type="button" onClick={()=>{ setFailed(false); setReady(false); setRetry(n=>n+1); }}>{t("Загрузить ещё раз")}</button></div>}
       </div>
       <div className="record-caption"><span key={caption}>{caption}</span></div>
       <div className="record-bottom">
@@ -162,7 +165,7 @@ export function CaseVideo({ item, playRequested, close }) {
             {item.steps.slice(1).map(([time])=><i key={time} style={{left: (100*time/item.seconds)+'%'}}/>)}
           </div>
           <input type="range" min="0" max={item.seconds} step="0.05" value={seconds}
-            aria-label="Позиция в видео" aria-valuetext={timecode(seconds)+' из '+timecode(item.seconds)}
+            aria-label={t("Позиция в видео")} aria-valuetext={timecode(seconds)+t(' из ')+timecode(item.seconds)}
             disabled={!ready || failed} onChange={e=>seek(Number(e.target.value))}/>
         </div>
         <div className="record-controls">
@@ -170,15 +173,15 @@ export function CaseVideo({ item, playRequested, close }) {
             <Play playing={playing} ended={ended}/>
           </button>
           <div className="record-time">{timecode(seconds)} <span>/ {timecode(item.seconds)}</span></div>
-          <div className="record-steps" role="group" aria-label="Моменты видео">
+          <div className="record-steps" role="group" aria-label={t("Моменты видео")}>
             {item.steps.map(([time, label], index) => {
               const active = seconds >= time && (!item.steps[index+1] || seconds < item.steps[index+1][0]);
               return <button type="button" key={time} aria-current={active?'step':undefined}
                 disabled={!ready || failed} onClick={()=>seek(time,true)}
-                title={'Смотреть с ' + timecode(time)}>{label}</button>;
+                title={t('Смотреть с ') + timecode(time)}>{label}</button>;
             })}
           </div>
-          <button type="button" onClick={cycle} className="record-speed" aria-label={'Скорость воспроизведения ' + speed + '×'} title="Скорость воспроизведения">{String(speed).replace('.',',')}×</button>
+          <button type="button" onClick={cycle} className="record-speed" aria-label={t('Скорость воспроизведения ') + speed + '×'} title={t("Скорость воспроизведения")}>{String(speed).replace('.',',')}×</button>
           <button type="button" className="record-icon" onClick={sound} aria-label={soundHint} aria-keyshortcuts="M" title={soundHint+' · M'}><Sound muted={muted}/></button>
           <button type="button" className="record-icon" onClick={enlarge} aria-label={sizeHint} aria-keyshortcuts="F" title={sizeHint+' · F'}><Icon name={expanded?'minus':'zoom'}/></button>
         </div>

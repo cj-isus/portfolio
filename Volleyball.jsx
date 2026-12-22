@@ -1,3 +1,4 @@
+import { t } from './locale.js';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import jump from './assets/volleyball/jump.jpg';
@@ -9,18 +10,18 @@ import block from './assets/volleyball/block.jpg';
 import point from './assets/volleyball/point.mp4';
 
 const tournaments = [
-  ['МССИ', 'https://mrsss.ru/tournament1671/'],
-  ['ЛЧБ', 'https://volleyball.businesschampions.ru/vesna-2026/msc/player/1478886/#:~:text=Статистика%20сезона'],
+  [t('МССИ'), 'https://mrsss.ru/tournament1671/'],
+  [t('ЛЧБ'), 'https://volleyball.businesschampions.ru/vesna-2026/msc/player/1478886/#:~:text=Статистика%20сезона'],
   ['Pinkov', 'https://pinkov.ru/game/47222_zolotoy_kubok_final_vk_lsr__nedvizhimost_m___vk_rostelekom/#match-media'],
 ];
 const shots = [
-  { id: 'jump', src: jump, alt: 'Атака в прыжке против двойного блока' },
-  { id: 'spike', src: spike, alt: 'Игрок «Ростелекома» в момент удара' },
-  { id: 'net', src: net, alt: 'Борьба над сеткой крупным планом' },
-  { id: 'point', src: point, alt: 'Видео розыгрыша у сетки', video: true },
-  { id: 'block', src: block, alt: 'Удар по мячу мимо рук блокирующих' },
-  { id: 'rally', src: rally, alt: 'Двойной блок в прыжке' },
-  { id: 'closeup', src: closeup, alt: 'Замах перед ударом' },
+  { id: 'jump', src: jump, alt: t('Атака в прыжке против двойного блока') },
+  { id: 'spike', src: spike, alt: t('Игрок «Ростелекома» в момент удара') },
+  { id: 'net', src: net, alt: t('Борьба над сеткой крупным планом') },
+  { id: 'point', src: point, alt: t('Видео розыгрыша у сетки'), video: true },
+  { id: 'block', src: block, alt: t('Удар по мячу мимо рук блокирующих') },
+  { id: 'rally', src: rally, alt: t('Двойной блок в прыжке') },
+  { id: 'closeup', src: closeup, alt: t('Замах перед ударом') },
 ];
 
 function Gallery() {
@@ -92,11 +93,11 @@ function Gallery() {
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(start.clientY - end.clientY) * 1.4) step(Math.sign(dx));
   }
 
-  return <div className="volley-gallery" role="group" aria-label="Волейбол, шесть фотографий и видео">
+  return <div className="volley-gallery" role="group" aria-label={t("Волейбол, шесть фотографий и видео")}>
     {shots.map((shot, i) => <button type="button" key={shot.id}
       ref={el => { cards.current[i] = el; }}
       className={'volley-print volley-' + shot.id} data-front={front === i}
-      aria-label={(shot.video ? 'Смотреть видео' : 'Увеличить фото') + ' — ' + shot.alt}
+      aria-label={(shot.video ? t('Смотреть видео') : t('Увеличить фото')) + ' — ' + shot.alt}
       aria-haspopup="dialog"
       onPointerEnter={e => { if (e.pointerType === 'mouse' && !opened) setFront(i); }}
       onFocus={e => { if (e.currentTarget.matches(':focus-visible') && !opened) setFront(i); }}
@@ -106,7 +107,7 @@ function Gallery() {
         <span aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4 20 12 7 20Z"/></svg></span>
       </> : <img src={shot.src} alt="" draggable="false"/>}
     </button>)}
-    <dialog className="volley-viewer" ref={viewer} aria-label="Волейбол"
+    <dialog className="volley-viewer" ref={viewer} aria-label={t("Волейбол")}
       onCancel={e => { e.preventDefault(); close(); }}
       onClose={() => { setOpened(false); cards.current[front]?.focus({ preventScroll: true }); }}
       onClick={e => { if (e.target === e.currentTarget) close(); }}
@@ -118,7 +119,7 @@ function Gallery() {
         }
       }}>
       {opened && <>
-        <button type="button" className="volley-close" aria-label="Закрыть галерею" onPointerUp={closeTap} onClick={close}><Icon name="close"/></button>
+        <button type="button" className="volley-close" aria-label={t("Закрыть галерею")} onPointerUp={closeTap} onClick={close}><Icon name="close"/></button>
         <div ref={frame} className="volley-frame"
           onTouchStart={e => { touch.current = e.touches.length === 1 ? e.touches[0] : null; }}
           onTouchEnd={swipe} onTouchCancel={() => { touch.current = null; }}>
@@ -127,9 +128,9 @@ function Gallery() {
             : <img key={current.id} src={current.src} alt={current.alt} draggable="false" onClick={close}/>}
         </div>
         <div className="volley-controls">
-          <button type="button" aria-label="Предыдущий кадр" onClick={() => step(-1)}><Icon name="left"/></button>
+          <button type="button" aria-label={t("Предыдущий кадр")} onClick={() => step(-1)}><Icon name="left"/></button>
           <span aria-live="polite" aria-atomic="true">{front + 1} / {shots.length}</span>
-          <button type="button" aria-label="Следующий кадр" onClick={() => step(1)}><Icon name="right"/></button>
+          <button type="button" aria-label={t("Следующий кадр")} onClick={() => step(1)}><Icon name="right"/></button>
         </div>
       </>}
     </dialog>
@@ -139,7 +140,7 @@ function Gallery() {
 export function Volleyball() {
   return <div className="volley">
     <Gallery/>
-    <nav className="volley-links" aria-label="Волейбольные турниры">
+    <nav className="volley-links" aria-label={t("Волейбольные турниры")}>
       {tournaments.map(([label, href]) =>
         <a key={label} href={href} target="_blank" rel="noreferrer">{label} <Icon name="up"/></a>
       )}

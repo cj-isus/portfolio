@@ -1,3 +1,4 @@
+import { t } from './locale.js';
 import React, { useEffect, useRef } from 'react';
 import { Icon } from './Icon.jsx';
 import { experience } from './content.js';
@@ -17,8 +18,8 @@ export function Employer({ work }) {
   return <div className="employer">
     {internship ? <span className="company-symbol"><Icon name="signal"/></span> :
       <img src={mtsLogo} width="36" height="36" alt=""/>}
-    <span><strong>{internship ? 'КТРВ' : 'МТС'}</strong>
-      <span>{internship ? 'Производственная практика' : 'С декабря 2025'}</span>
+    <span><strong>{internship ? t('КТРВ') : t('МТС')}</strong>
+      <span>{internship ? t('Практика · июнь — август 2024') : t('С декабря 2025')}</span>
     </span>
   </div>;
 }
@@ -29,7 +30,7 @@ export function Stepper({ index, step }) {
     {[-1,1].map(delta => {
       const title = experience[nextIndex(index, delta, experience.length)].name;
       return <button type="button" className="circle" key={delta}
-        aria-label={(delta < 0 ? 'Предыдущая работа, ' : 'Следующая работа, ') + title}
+        aria-label={(delta < 0 ? t('Предыдущая работа, ') : t('Следующая работа, ')) + title}
         aria-keyshortcuts={delta < 0 ? 'ArrowLeft' : 'ArrowRight'}
         onClick={() => step(delta)}>
         <Arrow direction={delta < 0 ? 'left' : 'right'}/>
@@ -38,7 +39,7 @@ export function Stepper({ index, step }) {
   </div>;
 }
 
-export function Back({ onClick, children = 'Все работы' }) {
+export function Back({ onClick, children = t('Все работы') }) {
   return <button type="button" className="back" onClick={onClick} aria-keyshortcuts="Escape">
     <Arrow direction="left"/>{children}
   </button>;
@@ -99,7 +100,7 @@ export function dismissBackdrop(event) {
   }
 }
 
-export function PictureDialog({ viewer, src, alt, closeLabel='Закрыть фото' }) {
+export function PictureDialog({ viewer, src, alt, closeLabel=t('Закрыть фото') }) {
   return <dialog ref={viewer} className="portrait-dialog" aria-label={alt} onClick={dismissBackdrop}>
     <img src={src} alt={alt} onClick={() => viewer.current.close()}/>
     <button type="button" className="circle" aria-label={closeLabel} onClick={() => viewer.current.close()}>

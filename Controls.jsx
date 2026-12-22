@@ -1,3 +1,4 @@
+import { t } from './locale.js';
 import React from 'react';
 import { Icon } from './Icon.jsx';
 
@@ -24,7 +25,7 @@ export function Switch({ label, hint, value, set, special }) {
 export function States({ rows, title }) {
   return <ul className="lab-states" aria-label={title}>
     {rows.map(([name, ok]) => <li key={name} data-on={!!ok}>
-      <Icon name={ok ? 'check' : 'minus'}/><span className="visually-hidden">{ok ? 'Доступно. ' : 'Недоступно. '}</span>{name}
+      <Icon name={ok ? 'check' : 'minus'}/><span className="visually-hidden">{ok ? t('Доступно. ') : t('Недоступно. ')}</span>{name}
     </li>)}
   </ul>;
 }

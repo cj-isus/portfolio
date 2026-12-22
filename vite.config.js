@@ -12,7 +12,7 @@ export default defineConfig({
       const notices = await Promise.all(['devicon','devicons'].map(name =>
         readFile(new URL('./assets/logos/' + name + '-license.txt', import.meta.url), 'utf8')));
       return html.replace('</head>', () =>
-        '<!-- Technology marks from Devicon, Devicons (Theodore Vorillas) and Simple Icons (Wails, CC0).\n' +
+        '<!-- Technology marks from Devicon, Devicons (Theodore Vorillas) and Simple Icons (Wails, WXT, React Hook Form, CC0).\n' +
         notices.join('\n') + '\n-->\n</head>');
     },
   }],

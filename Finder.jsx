@@ -1,3 +1,4 @@
+import { t } from './locale.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { experience, skillItems, skills } from './content.js';
@@ -8,29 +9,29 @@ import { still } from './Art.jsx';
 import { dismissBackdrop } from './ui.jsx';
 
 const pages = [
-  ['Профиль и контакты', 'about', { section:'about', topic:0 }, 'иван родыгин почта телеграм telegram github о себе'],
-  ['Личные проекты', 'code', { section:'about', topic:1 }, 'сноуден snowden system v3 маяк vpn клиент windows android'],
-  ['Вне работы', 'layers', { section:'about', topic:2 }, 'хобби спорт теннис плавание тяжелая атлетика алиса'],
-  ['Волейбол', 'sport', { section:'volleyball' }, 'лига чемпионов лчб мсси pinkov фото галерея'],
-  ['Образование', 'education', { section:'education' }, 'вшэ фкн леонова яндекс прикладная информатика диплом ии маркетинг вак статья'],
-  ['Навыки', 'skills', { section:'skills' }, 'технологии инструменты стек'],
+  [t('Профиль и контакты'), 'about', { section:'about', topic:0 }, t('иван родыгин почта телеграм telegram github linkedin о себе')],
+  [t('Личные проекты'), 'code', { section:'about', topic:1 }, t('маяк android')],
+  [t('Вне работы'), 'layers', { section:'about', topic:2 }, t('хобби спорт теннис плавание тяжелая атлетика алиса')],
+  [t('Волейбол'), 'sport', { section:'volleyball' }, t('лига чемпионов лчб мсси pinkov фото галерея')],
+  [t('Образование'), 'education', { section:'education' }, t('вшэ фкн леонова яндекс прикладная информатика диплом ии маркетинг вак статья')],
+  [t('Навыки'), 'skills', { section:'skills' }, t('технологии инструменты стек')],
 ];
 const normalize = str => str.toLowerCase().replaceAll('ё', 'е').trim();
 const index = [
   ...experience.map(project => ({
-    label: project.name, hint: project.id === 'telemetry' ? 'КТРВ' : 'МТС',
+    label: project.name, hint: project.id === 'telemetry' ? t('КТРВ') : t('МТС'),
     keywords: [project.label, project.tools?.join(' '), project.detail, project.intro].join(' '),
     route: { section:'work', work:project.id, shot:0 },
   })),
-  ...pages.map(([label, icon, route, keywords]) => ({label, icon, route, keywords, hint:'Раздел'})),
+  ...pages.map(([label, icon, route, keywords]) => ({label, icon, route, keywords, hint:t('Раздел')})),
   ...Object.entries(chapters).flatMap(([group, entries]) => entries.map(item => {
     const personal = group === 'projects', study = group === 'education';
     const project = experience.find(entry => entry.id === group);
     const route = personal ? {section:'about', topic:1} : study ? {section:'education'} : {section:'work', work:group, shot:0};
     return {
       label: personal ? (item.name || item.label) : (study ? item.course : item.title),
-      hint: personal ? (item.school === 'hse' ? 'ВШЭ · Проекты' : item.school ? 'ВКР · Проекты' : 'Проекты')
-        : study ? 'ВШЭ' : project.label,
+      hint: personal ? (item.school === 'hse' ? t('ВШЭ · Проекты') : item.school ? t('ВКР · Проекты') : t('Проекты'))
+        : study ? t('ВШЭ') : project.label,
       icon: personal ? 'code' : study ? 'education' : undefined,
       keywords: [item.label, item.title, item.terms, item.course, project?.label].join(' '),
       route: {...route, detail:item.id},
@@ -91,26 +92,26 @@ export function Finder({ navigate }) {
     document.getElementById('result-' + next)?.scrollIntoView({ block:'nearest' });
   }
   return <>
-    <button id="find" type="button" className="search-trigger" onClick={reveal} aria-label="Поиск по портфолио"
+    <button id="find" type="button" className="search-trigger" onClick={reveal} aria-label={t("Поиск по портфолио")}
       aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k /">
       <Icon name="search"/><kbd>{isMac ? '⌘ K' : 'Ctrl K'}</kbd>
     </button>
-    <dialog className="finder" ref={panel} aria-label="Поиск по портфолио" onClick={dismissBackdrop}
+    <dialog className="finder" ref={panel} aria-label={t("Поиск по портфолио")} onClick={dismissBackdrop}
       onClose={() => { setQuery(''); setSelected(0); }}>
       <div className="find-input">
         <Icon name="search"/>
         <input ref={field} type="text" role="combobox" aria-controls="matches" aria-expanded="true"
           aria-activedescendant={matches.length ? 'result-' + selected : undefined}
-          autoComplete="off" autoCorrect="off" spellCheck="false" aria-label="Поиск"
-          placeholder="Работа, навык или раздел" value={query} onKeyDown={handle}
+          autoComplete="off" autoCorrect="off" spellCheck="false" aria-label={t("Поиск")}
+          placeholder={t("Работа, навык или раздел")} value={query} onKeyDown={handle}
           onChange={event => {
             setQuery(event.target.value);
             setSelected(0);
             document.getElementById('matches').scrollTop = 0;
           }}/>
-        <button type="button" className="circle" aria-label="Закрыть поиск" onClick={() => panel.current.close()}><Icon name="close"/></button>
+        <button type="button" className="circle" aria-label={t("Закрыть поиск")} onClick={() => panel.current.close()}><Icon name="close"/></button>
       </div>
-      <div id="matches" role="listbox" aria-label="Результаты">
+      <div id="matches" role="listbox" aria-label={t("Результаты")}>
         {matches.map((item, i) =>
           <div key={item.label + item.hint} id={'result-'+i} role="option" aria-selected={selected === i}
             onPointerMove={event => { if (event.pointerType === 'mouse') setSelected(i); }}
@@ -120,8 +121,8 @@ export function Finder({ navigate }) {
           </div>
         )}
       </div>
-      {!matches.length && <p role="status">Ничего не нашёл. Попробуй «React» или «Волейбол».</p>}
-      <div className="find-help"><span>↑ ↓ Выбор</span><span>Enter Открыть</span><span>Esc Закрыть</span></div>
+      {!matches.length && <p role="status">{t("Ничего не нашёл. Попробуй «React» или «Волейбол».")}</p>}
+      <div className="find-help"><span>{t("↑ ↓ Выбор")}</span><span>{t("Enter Открыть")}</span><span>{t("Esc Закрыть")}</span></div>
     </dialog>
   </>;
 }

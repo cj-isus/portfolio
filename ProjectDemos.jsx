@@ -1,18 +1,12 @@
-import React, { useState } from 'react';
+import { t } from './locale.js';
+import React, { useState, useRef, useEffect } from 'react';
 import { Icon } from './Icon.jsx';
 import { LabTitle, Options } from './Controls.jsx';
 import './project-demos.css';
 
-// A fixed conversation makes the timing reproducible. No access to a user's
-// messages, input field or API key is needed to try the three outcomes.
-const replies = [
-  ['Да, давай в 15:30', 'В 15:30 мне удобно', 'Хорошо, до 15:30!'],
-  ['Я свободен только после трёх', 'До 15:00 не получится'],
-];
-
 function Message({ children, own, time }) {
   return <p className="demo-message" data-own={!!own}>
-    <span><span className="visually-hidden">{own ? 'Я. ' : 'Собеседник. '}</span>{children}</span>
+    <span><span className="visually-hidden">{own ? t('Я. ') : t('Собеседник. ')}</span>{children}</span>
     <small aria-hidden="true">{time}
       {own && <svg viewBox="0 0 18 10" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M1 5l4 4 8-8M8 7l2 2 7-8"/>
@@ -23,74 +17,77 @@ function Message({ children, own, time }) {
 
 export function Prompter() {
   const [mode, setMode] = useState(0);
+  const [choice, setChoice] = useState(-1);
+  const timer = useRef(null);
+  const held = useRef(false);
+  const stop = () => clearTimeout(timer.current);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const select = i => { setMode(i); setChoice(-1); };
+  const draft = t('Давай в 15:30');
+  const answers = [t('Да, давай в 15:30'), t('В 15:30 мне удобно'), t('Хорошо, до 15:30!')];
+  const edits = [t('Предлагаю созвониться в 15:30.'), t('Давай в 15:30, я пришлю ссылку.')];
+  const typing = mode === 1;
+  const analysis = mode === 2;
+  const text = typing ? edits[choice] || draft : analysis ? '' : answers[choice] || '';
+  const next = () => setChoice((choice + 1) % answers.length);
+  const activate = () => {
+    if (analysis) setChoice(0);
+    else if (typing) setChoice(choice === 0 ? 1 : 0);
+    else next();
+  };
+  const hint = analysis ? t('Разбор открывается отдельно. Собеседник его не видит.')
+    : typing ? t('Попробуйте переписать фразу или продолжить её. Исходный текст можно вернуть.')
+    : choice < 0 ? t('Нажмите ✦ для ответа или удерживайте для разбора переписки.')
+    : t('Ответ в строке ввода. Отправить его можно только вручную.');
   return <>
-    <LabTitle>Пример переписки</LabTitle>
-    <Options title="Что происходит в чате" choices={['Пустое поле','Я печатаю','Новый вопрос']}
-      value={mode} set={setMode}/>
-    <ChatPreview key={mode} typing={mode === 1} incoming={mode === 2}/>
+    <LabTitle>{t("Пример переписки")}</LabTitle>
+    <Options title={t("Что происходит в чате")} choices={[t('Ответ'),t('Черновик'),t('Разбор')]}
+      value={mode} set={select}/>
+    <div className="demo-chat sufler">
+      <div className="demo-thread" aria-label={t("Пример диалога о созвоне")} role="group">
+        <Message time="12:04">{t("Когда сможем созвониться?")}</Message>
+        <Message time="12:05" own>{t("После 15:00 я свободен")}</Message>
+        <Message time="12:05">{t("В 15:30?")}</Message>
+      </div>
+      <div className="demo-toolbar">
+        {analysis ? <button type="button" onClick={() => setChoice(choice < 0 ? 0 : -1)}>
+          {choice < 0 ? t('О чём договорились?') : t('Скрыть разбор')}
+        </button> : typing ? <>
+          <button type="button" onClick={() => setChoice(0)}>{t('Переписать')}</button>
+          <button type="button" onClick={() => setChoice(1)}>{t('Дополнить')}</button>
+          {choice >= 0 && <button type="button" onClick={() => setChoice(-1)}>{t('Вернуть')}</button>}
+        </> : choice < 0 ? <span>{t('Быстрый ответ')}</span> : <>
+          <span>{choice + 1}/3</span>
+          <button type="button" onClick={next}>{t('Ещё вариант')}</button>
+          <button type="button" onClick={() => setChoice(-1)}>{t('Убрать')}</button>
+        </>}
+      </div>
+      <div className="demo-composer" data-empty={!text}>
+        <button type="button" className="suf-star" aria-label={t("Суфлёр. Нажмите для подсказки, удерживайте для разбора")}
+          onContextMenu={e => e.preventDefault()}
+          onPointerDown={e => {
+            if (e.button !== 0 || !e.isPrimary) return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            held.current = false;
+            timer.current = setTimeout(() => { held.current = true; select(2); }, 480);
+          }}
+          onPointerCancel={stop} onPointerUp={stop} onLostPointerCapture={stop}
+          onClick={e => { if (!held.current || e.detail === 0) activate(); held.current = false; }}>✦</button>
+        <span key={text} aria-live="polite">{text || t('Сообщение')}</span>
+      </div>
+    </div>
+    <p className="lab-caption demo-info" role="status">{analysis && choice >= 0
+      ? t('Предложили созвон в 15:30. Вы ещё не подтвердили время.') : hint}</p>
   </>;
 }
 
-function ChatPreview({ typing, incoming }) {
-  const [variant, setVariant] = useState(0);
-  const [removed, remove] = useState(false);
-  const [revealed, reveal] = useState(false);
-  const [updated, refresh] = useState(false);
-  const needsUpdate = incoming && !updated;
-  const choices = replies[updated ? 1 : 0];
-  const answer = choices[variant];
-  const draft = typing ? 'В полчетвёртого удобно, но' : needsUpdate || removed ? '' : answer;
-  const last = variant === choices.length - 1;
-  const action = typing ? (revealed ? 'Скрыть' : 'Показать') :
-    needsUpdate ? 'Обновить' : last ? 'Сначала' : 'Ещё вариант';
-  function showReply() {
-    if (typing) reveal(!revealed);
-    else if (needsUpdate) refresh(true);
-    else setVariant(last ? 0 : variant + 1);
-  }
-  const caption = typing
-    ? 'Мой черновик сохранён. Подсказку можно открыть отдельно.'
-    : needsUpdate ? 'Время изменилось. Нажмите «Обновить», чтобы учесть новый вопрос.'
-    : removed ? 'Поле снова пустое. «Повторить» вернёт убранный вариант.'
-    : updated ? 'В новом варианте учтено, что до 15:00 я занят.'
-    : 'Три варианта за один запрос. Я сам выбираю и отправляю ответ.';
-  return <>
-    <div className="demo-chat">
-      <div className="demo-thread" aria-label="Пример диалога о созвоне" role="group">
-        <Message time="12:04">Когда сможем созвониться?</Message>
-        <Message time="12:05" own>После 15:00 я свободен</Message>
-        <Message time="12:05">В 15:30?</Message>
-        {incoming && <Message time="12:06">А если в 14:30?</Message>}
-      </div>
-      {typing && revealed && <div className="demo-preview">
-        <span>Вариант Суфлёра</span>{answer}
-      </div>}
-      <div className="demo-toolbar">
-        <span>{typing ? 'Ответ готов' : needsUpdate ? 'Новое сообщение' :
-          removed ? 'Ответ убран' : (variant + 1) + ' из ' + choices.length}</span>
-        {!removed && <button type="button" aria-expanded={typing ? revealed : undefined}
-          onClick={showReply}>{action}</button>}
-        {!typing && !needsUpdate && <button type="button"
-          onClick={() => remove(!removed)}>{removed ? 'Повторить' : 'Убрать'}</button>}
-      </div>
-      <div className="demo-composer" data-empty={!draft}>
-        <span aria-hidden="true">✦</span>
-        <span key={draft}>{draft || 'Сообщение'}{typing && <i aria-hidden="true"/>}</span>
-      </div>
-    </div>
-    <p className="lab-caption demo-info" role="status" aria-atomic="true">
-      <span className="visually-hidden">{draft && 'Черновик. ' + draft + '. '}{revealed && 'Предложение. ' + answer + '. '}</span>
-      {caption}
-    </p>
-  </>;
-}
 
 // The two screens are illustrations. Motion stays inside the SVG, including
 // the shortcut demonstration. No pointer lock or global shortcuts are used.
 const situations = [
-  { pose:'remote', result:'Управление на втором ПК. В приложении Ctrl + Alt + E возвращает курсор и фокус в прежнее окно.' },
-  { pose:'drag', result:'Пока вы перетаскиваете файл, касание края не переключает управление на второй ПК.' },
-  { pose:'local', result:'Справа монитор того же ноутбука. Курсор переходит на него без переключения между компьютерами.' },
+  { pose:'remote', result:t('Управление на втором ПК. В приложении Ctrl + Alt + E возвращает курсор и фокус в прежнее окно.') },
+  { pose:'drag', result:t('Пока вы перетаскиваете файл, касание края не переключает управление на второй ПК.') },
+  { pose:'local', result:t('Справа монитор того же ноутбука. Курсор переходит на него без переключения между компьютерами.') },
 ];
 
 function DesktopPair({ pose, attempt, returned }) {
@@ -153,8 +150,8 @@ function DesktopPair({ pose, attempt, returned }) {
         <path d="M0 0l17 12-7 1 4 9-4 2-4-9-5 5z" fill="white" stroke="#0a1120" strokeWidth="1.5" strokeLinejoin="round"/>
       </g>
     </svg>
-    <div className="pc-labels"><span data-on={!switched}>Ноутбук</span>
-      <span data-on={switched}>{local ? 'Его монитор' : 'Второй ПК'}</span>
+    <div className="pc-labels"><span data-on={!switched}>{t("Ноутбук")}</span>
+      <span data-on={switched}>{local ? t('Его монитор') : t('Второй ПК')}</span>
     </div>
   </div>;
 }
@@ -171,17 +168,17 @@ export function EdgeSwitch() {
     replay(n => n + 1);
   }
   return <>
-    <LabTitle>У правого края экрана</LabTitle>
-    <Options title="Условия переключения" choices={['Два ПК','Тяну файл','Один ПК']}
+    <LabTitle>{t("У правого края экрана")}</LabTitle>
+    <Options title={t("Условия переключения")} choices={[t('Два ПК'),t('Тяну файл'),t('Один ПК')]}
       value={mode} set={i => { if (i !== mode) play(i); }}/>
     <DesktopPair pose={pose} attempt={attempt} returned={returned}/>
     <button type="button" className="lab-action pc-action" onClick={() => switched ? setReturned(true) : play(mode)}>
-      {switched ? <><Icon name="left"/>Вернуться на ноутбук</> :
-        <>{attempt && !returned ? 'Повторить движение' : 'Подвести курсор к краю'}<Icon name="right"/></>}
+      {switched ? <><Icon name="left"/>{t("Вернуться на ноутбук")}</> :
+        <>{attempt && !returned ? t('Повторить движение') : t('Подвести курсор к краю')}<Icon name="right"/></>}
     </button>
     <p className="lab-caption demo-info" role="status" aria-atomic="true">
-      {returned ? 'Управление снова на ноутбуке. Курсор вернулся в прежнее окно.' : attempt ? result :
-        'Сейчас мышь и клавиатура подключены к ноутбуку. Переключение настроено на касание правого края.'}
+      {returned ? t('Управление снова на ноутбуке. Курсор вернулся в прежнее окно.') : attempt ? result :
+        t('Сейчас мышь и клавиатура подключены к ноутбуку. Переключение настроено на касание правого края.')}
     </p>
   </>;
 }

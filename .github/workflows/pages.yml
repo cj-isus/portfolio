@@ -22,12 +22,15 @@ jobs:
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund --ignore-scripts
       - run: npm run build
-      - name: Provide a stable resume URL
-        run: cp assets/Ivan-Rodygin-Resume.pdf dist/resume.pdf
+      - name: Publish both resume URLs
+        run: |
+          cp assets/Ivan-Rodygin-Resume.pdf dist/resume.pdf
+          cp assets/Ivan-Rodygin-Resume-EN.pdf dist/resume-en.pdf
       - name: Check public assets
         run: |
           test -s dist/index.html
           test -s dist/resume.pdf
+          test -s dist/resume-en.pdf
           test -s dist/films/builder.mp4
           test -s dist/films/messenger.mp4
           test -s dist/films/notifications.mp4

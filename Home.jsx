@@ -1,3 +1,5 @@
+import { Magnetic } from './Motion.jsx';
+import { t } from './locale.js';
 import React, { useEffect, useRef } from 'react';
 import { experience } from './content.js';
 import { nextIndex } from './navigation.js';
@@ -10,11 +12,11 @@ export function WorkStrip({ work, select, open }) {
   const intent = useRef(null);
   const cancel = () => clearTimeout(intent.current);
   useEffect(() => cancel, []);
-  return <div className="work-strip" role="group" aria-label="Все работы">
+  return <div className="work-strip" role="group" aria-label={t("Все работы")}>
     {experience.map(project =>
       <button key={project.id} id={'entry-' + project.id} type="button"
         style={{ '--swatch': project.color }}
-        aria-label={'Открыть работу «' + project.name + '»'}
+        aria-label={t('Открыть работу «') + project.name + '»'}
         aria-current={project.id === work ? 'true' : undefined}
         onPointerEnter={e => {
           cancel();
@@ -46,7 +48,7 @@ export function Home({ route, change, navigate }) {
 
   return <div className="split-layout home-layout">
     <Portrait navigate={navigate}/>
-    <section className="showcase" aria-label="Работы" data-work={work}>
+    <section className="showcase" aria-label={t("Работы")} data-work={work}>
       <div className="showcase-head">
         <Employer work={work}/>
         <Stepper index={index} step={step}/>
@@ -57,7 +59,7 @@ export function Home({ route, change, navigate }) {
           <div className="orbit-mask" aria-hidden="true">
             <div className="orbit"><i/><i/><i/><i/></div>
           </div>
-          <Sculpture id={work} onClick={() => open(work)} label={'Открыть «' + current.name + '»'}/>
+          <Sculpture id={work} onClick={() => open(work)} label={t('Открыть «') + current.name + '»'}/>
         </div>
         <div className="work-copy">
           <div aria-live="polite" aria-atomic="true">
@@ -66,9 +68,9 @@ export function Home({ route, change, navigate }) {
               <p>{current.intro}</p>
             </div>
           </div>
-          <button type="button" className="primary" onClick={() => open(work)}>
-            Открыть работу <Arrow direction="up"/>
-          </button>
+          <Magnetic type="button" className="primary" onClick={() => open(work)}>
+            {t("Открыть работу")} <Arrow direction="up"/>
+          </Magnetic>
         </div>
       </div>
       <WorkStrip work={work} select={select} open={open}/>

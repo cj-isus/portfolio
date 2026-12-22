@@ -1,3 +1,4 @@
+import { t } from './locale.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { skills, skillItems, relatedWork } from './content.js';
@@ -15,6 +16,7 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
   const { id, items } = skills[group];
   const [name, note] = items[index];
   const related = relatedWork(name);
+  const extension = ['Dexie','WXT'].includes(name);
   const swipe = useSwipe(step);
   return <div className="skill-detail" {...swipe}>
     <Keycap id={id} name={name} pulse={pulse}/>
@@ -22,17 +24,18 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
       <div aria-live="polite" aria-atomic="true">
         <h2 key={name}>{name}</h2><p key={note}>{note}</p>
       </div>
-      {(related.length > 0 || ['android','windows','research'].includes(id)) && <div className="used-in">
+      {(extension || related.length > 0 || ['android','windows','research'].includes(id)) && <div className="used-in">
         {related.map(project => <button key={project.id} type="button" id={'used-' + project.id}
-          onClick={() => navigate({ section:'work', work:project.id, shot:0 })}>
+          onClick={() => navigate({ section:'work', work:project.id, shot:0, detail:project.example })}>
           <img src={still(project.id)} alt=""/>{project.label}<Arrow direction="up"/>
         </button>)}
+        {extension && <button type="button" onClick={() => navigate({section:'about', topic:1, detail:'avitolog'})}>{t("Авитолог")}<Arrow direction="up"/></button>}
         {name === 'Python' && <>
           <button type="button" id="used-prompter" onClick={() => navigate({section:'about', topic:1, detail:'prompter'})}>
-            <span className="used-spark" aria-hidden="true">✦</span>Суфлёр<Arrow direction="up"/>
+            <span className="used-spark" aria-hidden="true">✦</span>{t("Суфлёр")}<Arrow direction="up"/>
           </button>
           <button type="button" id="used-validator" onClick={() => navigate({section:'education', detail:'validator'})}>
-            <img className="used-hse" src={hse} alt=""/>Проверка текстов<Arrow direction="up"/>
+            <img className="used-hse" src={hse} alt=""/>{t("Проверка текстов")}<Arrow direction="up"/>
           </button>
         </>}
         {id === 'android' &&
@@ -40,14 +43,14 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
         {id === 'research' &&
           <button type="button" onClick={() => navigate(index === 2 ? {section:'about', topic:1, detail:'avitolog'}
             : {section:'education', detail:index ? 'research' : 'crm'})}>
-            {index === 2 ? 'Авитолог' : 'Учебные проекты'}<Arrow direction="up"/>
+            {index === 2 ? t('Авитолог') : t('Учебные проекты')}<Arrow direction="up"/>
           </button>}
         {name === 'C#' &&
           <button type="button" id="used-edge-switch" onClick={() => navigate({section:'about', topic:1, detail:'edge-switch'})}>
             <Icon name="screens"/>Edge Switch<Arrow direction="up"/>
           </button>}
         {id === 'windows' && name !== 'C#' &&
-          <button type="button" onClick={() => navigate({section:'about', topic:1})}>Snowden System V3<Arrow direction="up"/></button>}
+          <button type="button" onClick={() => navigate({section:'about', topic:1, detail:'snowden'})}>Snowden System V3<Arrow direction="up"/></button>}
       </div>}
     </div>
   </div>;
@@ -74,8 +77,8 @@ export function Skills({ route, change, back, navigate }) {
   useArrows(next);
   return <div className="skills-page" style={{'--tone':palette[skills[group].id]}}>
     <div className="skills-head">
-      <h1 id="page-heading" tabIndex={-1}>Навыки</h1>
-      <Back onClick={back}>{route.source === 'work' ? 'К работе' : 'Все работы'}</Back>
+      <h1 id="page-heading" tabIndex={-1}>{t("Навыки")}</h1>
+      <Back onClick={back}>{route.source === 'work' ? t('К работе') : t('Все работы')}</Back>
     </div>
     <div className="skills-layout">
       <div className="skill-matrix">

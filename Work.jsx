@@ -1,3 +1,5 @@
+import { PaginationDots } from './Motion.jsx';
+import { t } from './locale.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { experience, skillItems, team } from './content.js';
@@ -13,7 +15,7 @@ import { VideoButton, CaseVideo } from './CaseVideo.jsx';
 
 function ShotChoices({ photos, selected, select }) {
   if (photos.length === 1) return null;
-  return <div className="shot-choices" data-count={photos.length} role="group" aria-label="Примеры интерфейса"
+  return <div className="shot-choices" data-count={photos.length} role="group" aria-label={t("Примеры интерфейса")}
     onKeyDown={event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
@@ -43,7 +45,7 @@ function DemoTheatre({ work, photos, selected, select, recording, openVideo, wat
   }, [watching, audio]);
   const illustration = work === 'automation';
   const single = photos.length === 1;
-  const expandLabel = (full ? 'Свернуть ' : 'Развернуть ') + (illustration ? 'иллюстрацию' : 'макет');
+  const expandLabel = (full ? t('Свернуть ') : t('Развернуть ')) + (illustration ? t('иллюстрацию') : t('макет'));
   const swipe = useSwipe(delta => choose(nextIndex(selected, delta, photos.length)), !single && !zoom);
 
   function scale(next, x = .5, y = .5) {
@@ -108,34 +110,35 @@ function DemoTheatre({ work, photos, selected, select, recording, openVideo, wat
     <div className="screen-tools">
       <ShotChoices photos={photos} selected={selected} select={choose}/>
       {recording && !full && <VideoButton item={recording} start={openVideo}/>}
-      {illustration && <span className="case-kind">Иллюстрация</span>}
+      {illustration && <span className="case-kind">{t("Иллюстрация")}</span>}
       {full && <button type="button" className="magnify-demo circle" aria-pressed={zoom}
-        aria-label={zoom ? 'Уместить целиком' : 'Приблизить изображение'}
-        title={zoom ? 'Уместить целиком' : 'Приблизить изображение'} onClick={() => scale(!zoom)}>
+        aria-label={zoom ? t('Уместить целиком') : t('Приблизить изображение')}
+        title={zoom ? t('Уместить целиком') : t('Приблизить изображение')} onClick={() => scale(!zoom)}>
         <Icon name={zoom ? 'minus' : 'plus'}/>
       </button>}
       <button type="button" className="expand-demo circle" ref={action} onClick={() => resize(!full)}
-        aria-label={expandLabel} title={full ? 'Свернуть · Esc' : expandLabel}>
+        aria-label={expandLabel} title={full ? t('Свернуть · Esc') : expandLabel}>
         <Icon name={full ? 'close' : 'zoom'}/>
       </button>
     </div>
     <Example work={work} example={shot} select={choose} zoom={zoom} viewport={viewport} onInspect={inspect} sound={sound}/>
     {!illustration && <div className="case-foot">
-      <span className="case-kind">Макет по скриншоту</span>
+      <span className="case-kind">{t("Макет по скриншоту")}</span>
+      {!single && <PaginationDots items={photos} selected={selected} select={choose} viewport={viewport}/>}
       {work === 'messenger' && !zoom ?
         <button type="button" className="listen" aria-pressed={sound.playing}
-          aria-label={sound.playing ? 'Приостановить пример' : 'Воспроизвести пример голосового сообщения'}
-          title="Демозапись с синтезированной речью" onClick={sound.toggle}>
+          aria-label={sound.playing ? t('Приостановить пример') : t('Воспроизвести пример голосового сообщения')}
+          title={t("Демозапись с синтезированной речью")} onClick={sound.toggle}>
           <span className="waveform" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/></span>
-          {sound.playing ? 'Пауза' : <span>Прослушать<span> пример</span></span>}
+          {sound.playing ? t('Пауза') : <span>{t("Прослушать")}<span> {t("пример")}</span></span>}
         </button> :
-        <span key={shot.shot}>{zoom ? 'Перетаскивайте, чтобы рассмотреть детали' : shot.caption}</span>}
+        <span key={shot.shot}>{zoom ? t('Перетаскивайте, чтобы рассмотреть детали') : shot.caption}</span>}
     </div>}
   </dialog>;
 }
 
 function CaseNav({ current, select }) {
-  return <div className="case-nav" role="group" aria-label="Перейти к другой работе">
+  return <div className="case-nav" role="group" aria-label={t("Перейти к другой работе")}>
     {experience.map(project =>
       <button type="button" key={project.id} aria-current={current === project.id ? 'true' : undefined}
         onClick={() => select(project.id)} aria-label={project.name} style={{'--swatch':project.color}}>
@@ -169,19 +172,19 @@ function TeamNote() {
     };
   },[shown]);
   return <div ref={wrapper} className="team-note" onPointerLeave={event => { delete event.currentTarget.dataset.dismissed; }}>
-    <button type="button" aria-label="О подразделении МТС" aria-expanded={shown} aria-controls="team-name"
+    <button type="button" aria-label={t("О подразделении МТС")} aria-expanded={shown} aria-controls="team-name"
       onClick={() => {
         if (shown) wrapper.current.dataset.dismissed = '';
         show(!shown);
       }}><Icon name="info"/></button>
-    <div className="team-body" id="team-name"><strong>Fullstack-разработчик</strong>{team}</div>
+    <div className="team-body" id="team-name"><strong>{t("Fullstack-разработчик")}</strong>{team}</div>
   </div>;
 }
 
 function Stack({ tools, openSkill }) {
-  return <ul className="tech-list" aria-label="Технологии">
+  return <ul className="tech-list" aria-label={t("Технологии")}>
     {tools.map(tool => <li key={tool}>
-      <button type="button" id={'tool-' + tool.replaceAll(' ', '-')} aria-label={'Навык ' + tool} onClick={() => openSkill(tool)}>
+      <button type="button" id={'tool-' + tool.replaceAll(' ', '-')} aria-label={t('Навык ') + tool} onClick={() => openSkill(tool)}>
         {tool}<Icon name="up"/>
       </button>
       <span aria-hidden="true">{skillItems.find(item => item.name === tool).note}</span>
@@ -219,17 +222,17 @@ export function Work({ route, back, change, openSkill, openDetail, openVideo, cl
         </div>
         {chapter && <button type="button" className="case-more" data-open-detail id={'reveal-' + chapter}
           aria-haspopup="dialog" onClick={() => openDetail(chapter)}>
-          <Icon name="layers"/>Как устроено<Arrow/>
+          <Icon name="layers"/>{t("Как устроено")}<Arrow/>
         </button>}
         {project.tools && <Stack tools={project.tools} openSkill={openSkill}/>}
-        {project.confidential && <span className="privacy-note"><Icon name="lock"/>Детали проекта не разглашаются</span>}
+        {project.confidential && <span className="privacy-note"><Icon name="lock"/>{t("Детали проекта не разглашаются")}</span>}
       </div>
       {photos ? <DemoTheatre work={work} photos={photos} selected={shot} select={index => change({shot:index})}
         recording={recording} openVideo={openVideo} watching={route.video}/> :
         <div className="orbit-art">
           <div className="art-light"/>
           <div className="orbit-mask" aria-hidden="true"><div className="orbit"><i/><i/><i/><i/></div></div>
-          <Sculpture id={work} label="Вращать кольца"/>
+          <Sculpture id={work} label={t("Вращать кольца")}/>
         </div>}
     </div>
     {route.video && recording && <CaseVideo key={'recording-' + recording.id} item={recording} playRequested={playRequested} close={closeVideo}/>}

@@ -1,3 +1,4 @@
+import { t } from './locale.js';
 // Small public examples with fictional roles and values. No requests, production
 // identifiers, private data or application code are required to run them.
 export function pageRights({direct, editors, coordinators, admin, suspended}) {
@@ -10,8 +11,8 @@ export function pageRights({direct, editors, coordinators, admin, suspended}) {
 }
 
 export const groupActions = [
-  'Менять состав', 'Задавать правила', 'Менять шаблоны', 'Настраивать группу',
-  'Выдавать права', 'Создавать подгруппы', 'Архив и возврат', 'Удалять группу',
+  t('Менять состав'), t('Задавать правила'), t('Менять шаблоны'), t('Настраивать группу'),
+  t('Выдавать права'), t('Создавать подгруппы'), t('Архив и возврат'), t('Удалять группу'),
 ];
 export function missingActions(enabled) {
   // The final operation is independently granted.

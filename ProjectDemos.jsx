@@ -16,7 +16,8 @@ function Message({ children, own, time }) {
 }
 
 export function Prompter() {
-  const [mode, setMode] = useState(0);
+  const [mode, setMode] = useState(1);
+  const [userText, setUserText] = useState(null);
   const [choice, setChoice] = useState(-1);
   const timer = useRef(null);
   const held = useRef(false);
@@ -28,7 +29,8 @@ export function Prompter() {
   const edits = [t('Предлагаю созвониться в 15:30.'), t('Давай в 15:30, я пришлю ссылку.')];
   const typing = mode === 1;
   const analysis = mode === 2;
-  const text = typing ? edits[choice] || draft : analysis ? '' : answers[choice] || '';
+  const protectedDraft = typing && userText !== null && userText !== draft;
+  const text = typing ? protectedDraft ? userText : edits[choice] || draft : analysis ? '' : answers[choice] || '';
   const next = () => setChoice((choice + 1) % answers.length);
   const activate = () => {
     if (analysis) setChoice(0);
@@ -36,7 +38,10 @@ export function Prompter() {
     else next();
   };
   const hint = analysis ? t('Разбор открывается отдельно. Собеседник его не видит.')
-    : typing ? t('Попробуйте переписать фразу или продолжить её. Исходный текст можно вернуть.')
+    : protectedDraft && choice>=0 ? t('Пока готовился ответ, текст изменился. Подсказка показана отдельно, ваш ввод сохранён.')
+    : protectedDraft ? t('Теперь нажмите ✦. Проверьте, что ваша правка останется в поле.')
+    : typing && choice>=0 ? t('Ответ в строке ввода. Отправить его можно только вручную.')
+    : typing ? t('Измените черновик и нажмите ✦. Сообщения никуда не отправляются.')
     : choice < 0 ? t('Нажмите ✦ для ответа или удерживайте для разбора переписки.')
     : t('Ответ в строке ввода. Отправить его можно только вручную.');
   return <>
@@ -49,13 +54,19 @@ export function Prompter() {
         <Message time="12:05" own>{t("После 15:00 я свободен")}</Message>
         <Message time="12:05">{t("В 15:30?")}</Message>
       </div>
+      {protectedDraft && choice>=0 && <div className="demo-preview" role="status">
+        <span>{t('Подсказка')}</span>{edits[choice]}
+      </div>}
       <div className="demo-toolbar">
         {analysis ? <button type="button" onClick={() => setChoice(choice < 0 ? 0 : -1)}>
           {choice < 0 ? t('О чём договорились?') : t('Скрыть разбор')}
-        </button> : typing ? <>
+        </button> : protectedDraft ? <>
+          <button type="button" onClick={activate}>{choice<0 ? t('Показать ответ') : t('Ещё вариант')}</button>
+          <button type="button" onClick={()=>{ setUserText(null);setChoice(-1); }}>{t('Начать заново')}</button>
+        </> : typing ? <>
           <button type="button" onClick={() => setChoice(0)}>{t('Переписать')}</button>
           <button type="button" onClick={() => setChoice(1)}>{t('Дополнить')}</button>
-          {choice >= 0 && <button type="button" onClick={() => setChoice(-1)}>{t('Вернуть')}</button>}
+          {choice>=0 && <button type="button" onClick={() => setChoice(-1)}>{t('Вернуть')}</button>}
         </> : choice < 0 ? <span>{t('Быстрый ответ')}</span> : <>
           <span>{choice + 1}/3</span>
           <button type="button" onClick={next}>{t('Ещё вариант')}</button>
@@ -73,7 +84,9 @@ export function Prompter() {
           }}
           onPointerCancel={stop} onPointerUp={stop} onLostPointerCapture={stop}
           onClick={e => { if (!held.current || e.detail === 0) activate(); held.current = false; }}>✦</button>
-        <span key={text} aria-live="polite">{text || t('Сообщение')}</span>
+        {typing ? <input aria-label={t('Ваш черновик')} autoComplete="off" maxLength={240} value={text}
+          onChange={event=>{ setUserText(event.target.value); setChoice(-1); }}/>
+          : <span key={text} aria-live="polite">{text || t('Сообщение')}</span>}
       </div>
     </div>
     <p className="lab-caption demo-info" role="status">{analysis && choice >= 0

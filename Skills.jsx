@@ -32,7 +32,7 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
           onClick={() => navigate({ section:'work', work:project.id, shot:0, detail:project.example })}>
           <img src={still(project.id)} alt=""/>{project.label}<Arrow direction="up"/>
         </button>)}
-        {extension && <button type="button" onClick={() => navigate({section:'about', topic:1, detail:'avitolog'})}>{t("Авитолог")}<Arrow direction="up"/></button>}
+        {extension && <button type="button" id="used-extension" onClick={() => navigate({section:'about', topic:1, detail:'avitolog'})}>{t("Авитолог")}<Arrow direction="up"/></button>}
         {name === 'Python' && <>
           <button type="button" id="used-prompter" onClick={() => navigate({section:'about', topic:1, detail:'prompter'})}>
             <span className="used-spark" aria-hidden="true">✦</span>{t("Суфлёр")}<Arrow direction="up"/>
@@ -44,7 +44,7 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
         {id === 'android' &&
           <button type="button" id="used-audiosynchronizer" onClick={() => navigate({section:'education', detail:'audiosynchronizer'})}>AudioSynchronizer<Arrow direction="up"/></button>}
         {id === 'research' &&
-          <button type="button" onClick={() => navigate(index === 2 ? {section:'about', topic:1, detail:'avitolog'}
+          <button type="button" id="used-research" onClick={() => navigate(index === 2 ? {section:'about', topic:1, detail:'avitolog'}
             : {section:'education', detail:index ? 'research' : 'crm'})}>
             {index === 2 ? t('Авитолог') : t('Учебные проекты')}<Arrow direction="up"/>
           </button>}
@@ -53,7 +53,7 @@ function SkillDetail({ group, index, step, navigate, pulse }) {
             <Icon name="screens"/>Edge Switch<Arrow direction="up"/>
           </button>}
         {id === 'windows' && name !== 'C#' &&
-          <button type="button" onClick={() => navigate({section:'about', topic:1, detail:'snowden'})}>Snowden System V3<Arrow direction="up"/></button>}
+          <button type="button" id="used-snowden" onClick={() => navigate({section:'about', topic:1, detail:'snowden'})}>Snowden System V3<Arrow direction="up"/></button>}
       </div>}
     </div>
   </div>;

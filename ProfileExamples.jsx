@@ -2,10 +2,11 @@ import { english, t } from './locale.js';
 import React, { useState } from 'react';
 import { Options, LabTitle, Rows, Result, Switch } from './Controls.jsx';
 import { Prompter, EdgeSwitch } from './ProjectDemos.jsx';
-import { onMoveIn } from './scenarios.js';
+import { proof } from './evidence.js';
+import { onMoveIn, applyStatusReply } from './scenarios.js';
 
-const number = new Intl.NumberFormat('ru-RU');
-const money = value => number.format(value) + ' ₽';
+const number = new Intl.NumberFormat(english ? 'en-US' : 'ru-RU');
+const money = value => english ? '₽' + number.format(value) : number.format(value) + ' ₽';
 
 function Marketing() {
   const [used,setUsed] = useState(false);
@@ -22,7 +23,7 @@ function Marketing() {
     <Result caution={stop}>{used ? t('Цель уже достигнута. Напоминание отменяется.') :
       !allowed ? t('Нет разрешения на SMS. Клиент не попадёт в эту рассылку.') :
       support ? t('Сначала нужна помощь с обращением. Контакт по сценарию отменяется.') :
-      t('Условия выполнены. Случайно делим участников пополам. Группа A получает обычную помощь, B ещё и одно SMS.')}</Result>
+      t('По плану теста группа A получила бы обычную помощь, а группа B ещё и одно SMS.')}</Result>
     <p className="lab-caption">{t("Сравниваем долю первых использований к седьмому дню. Отдельно следим за жалобами и отказами от SMS.")}</p>
   </>;
 }
@@ -71,24 +72,41 @@ function Research() {
 
 function Avitolog() {
   const [fee,set] = useState(1);
+  const [picked,pick] = useState(null);
+  const budget = 125000;
   const deposit = 100;
   const percent = [0,50,100][fee];
   const a = onMoveIn(52000,deposit,percent);
   const b = onMoveIn(60000,100,0);
+  const minimum = onMoveIn(48000,100,0);
+  const prices = [a,b,minimum];
+  const over = picked !== null && prices[picked] > budget;
+  const labels = [t('Первая'),t('Вторая'),t('Третья')];
   return <>
-    <LabTitle>{t("Две квартиры, разные условия")}</LabTitle>
-    <p className="lab-caption">{t("У первой квартиры в объявлении не указана комиссия. Уточняем её у агента.")}</p>
+    <LabTitle>{t('На въезд есть 125 000 ₽')}</LabTitle>
+    <p className="lab-caption">{t('Комиссия за первую квартиру')}</p>
     <Options title={t("Комиссия за первую квартиру")} choices={[t('Без комиссии'),'50%','100%']} value={fee} set={set}/>
     <table className="rent-table">
-      <thead><tr><th>{t("Расчёт")}</th><th>{t("Первая")}</th><th>{t("Вторая")}</th></tr></thead>
+      <thead><tr><th>{t("Расчёт")}</th>{labels.map(label=><th key={label} scope="col">{label}</th>)}</tr></thead>
       <tbody>
-        <tr><th>{t("Аренда")}</th><td>{money(52000)}</td><td>{money(60000)}</td></tr>
-        <tr><th>{t("Залог")}</th><td>{money(52000)}</td><td>{money(60000)}</td></tr>
-        <tr><th>{t("Комиссия")}</th><td>{money(52000 * percent / 100)}</td><td>0 ₽</td></tr>
-        <tr><th>{t("На въезде")}</th><td data-best={a < b}>{money(a)}</td><td data-best={b < a}>{money(b)}</td></tr>
+        <tr><th>{english ? "Rent" : "Аренда"}</th><td>{money(52000)}</td><td>{money(60000)}</td><td>{money(48000)}</td></tr>
+        <tr><th>{t("Залог")}</th><td>{money(52000)}</td><td>{money(60000)}</td><td>{money(48000)}</td></tr>
+        <tr><th>{t("Комиссия")}</th><td>{money(52000 * percent / 100)}</td><td>{money(0)}</td><td>{t('Неизвестна')}</td></tr>
+        <tr><th>{t("При въезде")}</th><td data-best={a < b}>{money(a)}</td><td data-best={b < a}>{money(b)}</td><td>{t('от ')}{money(minimum)}</td></tr>
       </tbody>
     </table>
-    <Result>{a < b ? t('На въезде в первую квартиру понадобится на ') : t('Вторая квартира дороже в месяц, но на въезде потребуется на ')}{money(Math.abs(a-b))} {t("меньше.")}</Result>
+    <div className="rent-actions" role="group" aria-label={t('Моё решение')}>
+      {labels.map((label,i)=><button type="button" key={label} aria-pressed={picked===i}
+        onClick={()=>pick(i)}>{i===2?t('Спросить № 3'):t('Выбрать № ')+(i+1)}</button>)}
+    </div>
+    <Result caution={over || picked===2}>
+      {picked===2 ? t('№ 3. Спросите владельца о комиссии. В бюджет поместится до 29 000 ₽.') :
+       over ? t('№ 1 выходит за бюджет на ')+money(a-budget)+t('. Можно выбрать № 2 или уточнить комиссию.') :
+       picked!==null ? t('Ваш выбор — № ')+(picked+1)+t('. После въезда останется ')+money(budget-prices[picked])+'.' :
+       a<b ? t('№ 1 и № 2 укладываются в бюджет. Для № 1 нужно на ')+money(b-a)+t(' меньше.') :
+       t('В бюджет точно укладывается № 2. Для № 3 нужно уточнить комиссию.')}
+    </Result>
+    <button className="lab-reset" type="button" onClick={()=>{pick(null);set(1);}}>{t('Начать заново')}</button>
   </>;
 }
 
@@ -117,7 +135,12 @@ function Snowden() {
     ['Go', t('Логика клиента'), t('Управляет подключением и состоянием сетевого ядра на Windows.')],
     ['sing-box', t('Сетевое ядро'), t('Обрабатывает сетевой трафик в соответствии с настройками клиента.')],
   ];
-  const [active, select] = useState(2);
+  const [active, select] = useState(0);
+  const [late, receive] = useState(false);
+  // A local illustration of the race covered by the linked test.
+  const initialRequest = {revision:0, value:'stopped'};
+  const latestEvent = {revision:1, value:'running'};
+  const status = late ? applyStatusReply(latestEvent, initialRequest) : latestEvent;
   const [reply, setReply] = useState(0);
   const outcomes = english ? [
     'The same process replied in time. Confirm the switch.',
@@ -134,10 +157,21 @@ function Snowden() {
         onClick={() => select(i)}><i aria-hidden="true"/><strong>{name}</strong><span>{label}</span></button>)}
     </div>
     <div className="reply-check">
+      {active===0 ? <>
+        <div className="status-race"><strong>{status.value}</strong>
+          <a href={proof.race.url} target="_blank" rel="noreferrer">{t('Тест Vitest')} ↗</a>
+        </div>
+        <p role="status">{late ? t('Ответ stopped устарел. Статус остаётся running, повторной подписки нет.') :
+          t('Событие running уже пришло. Первый запрос ещё не завершён.')}</p>
+        <button className="lab-action" type="button" onClick={()=>receive(!late)}>
+          {late ? t('Начать заново') : t('Получить ответ stopped')}
+        </button>
+      </> : <>
       <Options title={english?'Network process reply':'Ответ сетевого процесса'}
         choices={english?['On time','Restarted','Late']:['Вовремя','Перезапуск','Опоздал']}
         value={active===2?reply:-1} set={i=>{select(2);setReply(i);}}/>
       <p key={active+'-'+reply} role="status">{active===2?outcomes[reply]:layers[active][2]}</p>
+      </>}
     </div>
   </div>;
 }

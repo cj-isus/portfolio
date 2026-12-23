@@ -50,6 +50,14 @@
   .proof-actions a { padding-inline:.7em; min-height:30px; }
   .showcase[data-work=access] .work-copy .work-title p { margin-top:2.5cqh; }
 }
+.showcase[data-work=access] .work-copy .work-title .compact-role { display:none; }
+@container feature (width < 590px) and (174px <= height < 234px) {
+  .showcase[data-work=access] .work-copy .work-title p:first-of-type { display:none; }
+  .showcase[data-work=access] .work-copy .work-title .compact-role {
+    display:block; font-size:clamp(.74rem,3.38cqw,.88rem); line-height:1.28; width:53%; margin:5px 0 0;
+  }
+  .showcase[data-work=access] .work-title h2 { font-size:min(7.7cqw,15cqh); }
+}
 @container feature (width < 590px) and (height < 203px) {
   .showcase[data-work=access] .work-copy .work-title p { display:none; }
   .proof-actions a { min-height:26px; }

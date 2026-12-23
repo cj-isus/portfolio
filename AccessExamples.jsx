@@ -61,28 +61,6 @@ export function RolesExample() {
   </>;
 }
 
-export function MembersExample() {
-  const [rule,setRule] = useState(false);
-  const [manual,setManual] = useState(true);
-  const stays = rule || manual;
-  return <>
-    <LabTitle>{t("После перевода в другой отдел")}</LabTitle>
-    <div className="lab-switches">
-      <Switch label={t("Подходит под правило отдела")} value={rule} set={setRule}/>
-      <Switch label={t("Добавлен вручную")} value={manual} set={setManual}/>
-    </div>
-    <Rows rows={[
-      [t('Участник в списке'),stays ? t('Останется') : t('Выйдет')],
-      [t('Групповой чат'),stays ? t('Доступен') : t('Закрыт')],
-      [t('Вложения чата'),stays ? t('Доступны') : t('Закрыты')],
-      [t('Событие для подписчиков'),stays ? t('Нет изменений') : t('Выход из группы')],
-    ]}/>
-    <Result caution={!stays}>{!stays ? t('Оснований для участия больше нет. После применения правил доступ к чату закроется.')
-      : rule && manual ? t('Подходят оба условия. В составе сотрудник появится один раз.')
-      : manual ? t('Сотрудник остался в группе благодаря ручному добавлению.') : t('Для участия достаточно одного действующего правила.')}</Result>
-  </>;
-}
-
 export function ChatExample() {
   const [left,setLeft] = useState(1);
   return <>

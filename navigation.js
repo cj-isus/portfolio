@@ -77,7 +77,8 @@ export function usePortfolio(gallery) {
       flushSync(() => setRoute(next));
       if (focus && !next.detail && !next.video) {
         const target = document.getElementById(next.restoreFocus)
-          ?? (previous.detail && document.querySelector('[data-open-detail]'))
+          ?? (next.section === 'skills' ? document.getElementById('skill-' + next.group + '-' + next.skill) : null)
+          ?? (previous.detail ? document.querySelector('[data-open-detail]') : null)
           ?? document.getElementById('page-heading') ?? document.getElementById('name');
         target?.focus({ preventScroll: true });
       }
@@ -114,6 +115,10 @@ export function usePortfolio(gallery) {
       return;
     }
     const origin = { ...prev, restoreFocus: trigger || document.activeElement?.id };
+    // Close a shortcut directly back to the control that opened it.
+    if (next.detail && (prev.section === 'skills' || trigger === 'try-groups')) {
+      next.detailLayer = true;
+    }
     if (pageHash(prev) === pageHash(next) && (next.detail || next.video)) {
       next.detailLayer = true;
       next.source = prev.source;
@@ -184,7 +189,7 @@ export function usePortfolio(gallery) {
       let next = saved && hashFor(saved) === location.hash ? saved : readRoute(gallery);
       // A project may have changed without adding a new history entry.
       // Return to that specific tile, including on the browser's Back gesture.
-      if (saved && next.section === 'home' && previous.section === 'work' && previous.source === 'home') {
+      if (saved && next.section === 'home' && previous.section === 'work' && previous.source === 'home' && next.restoreFocus !== 'try-groups') {
         next = { ...next, work: previous.work, restoreFocus: 'entry-' + previous.work };
       }
       history.replaceState({ showcase: next }, '', hashFor(next));

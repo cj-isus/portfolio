@@ -67,12 +67,13 @@ export function Home({ route, change, navigate }) {
             <div className="work-title" key={work}>
               <h2>{current.name}</h2>
               <p>{current.intro}</p>
+              {work === 'access' && <p className="compact-role">{t("Делал редактор правил групп в МТС.")}</p>}
             </div>
           </div>
           {work === 'access' ? <div className="proof-actions">
             <Magnetic id="try-groups" type="button" className="primary" aria-haspopup="dialog"
               onClick={() => navigate({section:'work',work,shot:3,detail:'groups'},'try-groups')}>
-              {t('Проверить права')} <Arrow direction="up"/>
+              {t('Права двух групп')} <Arrow direction="up"/>
             </Magnetic>
             <a href={proof.race.url} target="_blank" rel="noreferrer"
               title={t('Snowden · Vitest · запоздалый ответ')}>

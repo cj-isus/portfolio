@@ -15,8 +15,9 @@ import thesisDesk from './assets/education/thesis-desk.webp';
 import { sources } from './evidence.js';
 import './notes.css';
 
-const previewFirst = new Set(['groups','search','events']);
+const previewFirst = new Set(['groups','members','filters','batch','draft','send','subscriptions','search','events']);
 const actions = {
+  filters:t("Сменить филиал"), batch:t("Сверить список"),
   events:t('Проверить события'), groups:t('Проверить две группы'), search:t('Открыть поиск'),
   page:t('Проверить доступ'), columns:t('Изменить права на столбец'), roles:t('Настроить права'), members:t('Изменить состав'),
   draft:t('Открыть две вкладки'), versions:t('Посмотреть восстановление'), rules:t('Проверить правило'),
@@ -46,7 +47,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
   const tabs = useRef(null);
   const scrolling = useRef(null);
   const closing = useRef(false);
-  const [example, showExample] = useState(() => previewFirst.has(route.detail));
+  const [example, showExample] = useState(() => previewFirst.has(route.detail) || (route.source === 'skills' && route.detail !== 'audiosynchronizer'));
   const collection = collectionFor(route);
   const list = chaptersFor(route);
   const entry = chapterFor(route);
@@ -103,7 +104,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
       nextIndex(index, key === 'ArrowLeft' ? -1 : 1, list.length));
   }
 
-  return <dialog ref={panel} className="case-notes" style={{'--tone':tone}}
+  return <dialog ref={panel} className="case-notes" data-scenario={project ? entry.id : undefined} style={{'--tone':tone}}
     aria-labelledby="notes-title" onKeyDown={keys}
     onCancel={event => {if (event.target === panel.current) {event.preventDefault(); dismiss();}}}
     onClick={event => {
@@ -126,6 +127,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
       aria-labelledby={list.length > 1 ? 'guide-' + entry.id : 'notes-title'}>
       <div className="notes-columns" key={entry.id} data-example={example}>
         <article className="notes-text">
+          {project && <p className="lesson">{t("МТС · Пример на вымышленных данных")}</p>}
           {entry.course && <p className="lesson">{entry.course}</p>}
           <h3>{entry.title}</h3>
           {entry.body.map(p => <p key={p}>{p}</p>)}
@@ -134,9 +136,13 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
             {sources[entry.id]?.map(({url,label}) =>
               <a key={url} href={url} target="_blank" rel="noreferrer">{label} <Arrow direction="up"/></a>)}
             {entry.repo && <a href={entry.repo} target="_blank" rel="noreferrer">GitHub <Arrow direction="up"/></a>}
+            {entry.id === 'avitolog' && <a href="https://cj-isus.github.io/avitolog/prototype/" target="_blank" rel="noreferrer">{t('Ранний прототип · Покупки')} <Arrow direction="up"/></a>}
             {entry.id === 'mayak' && <a target="_blank" rel="noreferrer" href="https://www.rustore.ru/catalog/app/app.mayak.transfer">RuStore <Arrow direction="up"/></a>}
             {entry.id === 'prompter' && <a href={entry.repo + '/releases/latest/download/sufler.plugin'}>{t('Скачать для Android')} <Icon name="download"/></a>}
           </div>}
+          {entry.id==='groups' && <button className="story-jump" type="button" onClick={()=>select(list.findIndex(item=>item.id==='members'))}>
+            {t("Что меняется при переводе в другой отдел?")}<Arrow/>
+          </button>}
           <RelatedChapter link={relatedChapters[entry.id]} navigate={navigate}/>
         </article>
         {thesis ? <section className="lab thesis-photo" aria-label={t("Фотография выпускной работы")}>
@@ -154,7 +160,7 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
         scrolling.current.focus({preventScroll:true});
       }}>
         <Icon name={example ? 'left' : 'right'}/>
-        {example ? t('Вернуться к описанию') : (entry.action || actions[entry.id])}
+        {example ? (project ? t("Мой вклад и решение") : t('Вернуться к описанию')) : (entry.action || actions[entry.id])}
       </button>
     </div>
   </dialog>;

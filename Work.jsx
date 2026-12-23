@@ -205,9 +205,10 @@ export function Work({ route, back, change, openSkill, openDetail, openVideo, cl
   useArrows(step);
   const swipe = useSwipe(step);
   const prompt = {
-    draft:t('Две вкладки'), versions:t('Вернуть версию'), send:t('Сбой связи'), voice:t('Проверить очередь'),
+    filters:t("Сменить филиал"), batch:t("Сверить список"),
+    draft:t('Две вкладки'), versions:t('Вернуть версию'), send:t('Сбой связи'), voice:t("Послушать запись"),
     subscriptions:t('Сравнить подписки'), changes:t('Пересчитать группу'), delivery:t('Проверить доставку'),
-    groups:t('Проверить две группы'), roles:t('Проверить роли'), members:t('Изменить состав'),
+    groups:t('Две группы'), roles:t('Проверить роли'), members:t('Изменить состав'),
   }[chapter];
   return <div className="work" data-case={work}>
     <header className="case-head">

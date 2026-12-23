@@ -85,7 +85,7 @@ export function Portrait({ navigate, profile = false }) {
       <div className="portrait-type">
         <h1 id="name" tabIndex={-1}><em>{t("Иван")}</em>{' '}<br/>{t("Родыгин")}</h1>
         <p>{t("Frontend-разработчик в МТС")}</p>
-        <span>React · TypeScript · WebSocket</span>
+        <span>React · TypeScript · Python · FastAPI</span>
       </div>
       <ContactLinks/>
     </section>

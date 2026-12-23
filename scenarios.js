@@ -19,11 +19,17 @@ export function missingActions(enabled) {
   return groupActions.slice(0, -1).filter((_,i) => !enabled[i]);
 }
 
-export function channels(all, selected) {
+export function channels(all, selected, eligible=true) {
   const sources = Number(all) + Number(selected);
+  if (!eligible) return {sources,inbox:0,email:0,browser:0};
   return {sources, inbox:Number(sources > 0), email:Number(all || selected), browser:Number(selected)};
 }
 
 export function onMoveIn(rent, deposit, fee) {
   return Math.round(rent * (1 + deposit / 100 + fee / 100));
+}
+
+// The reply carries the revision from when the request started.
+export function applyStatusReply(current, reply) {
+  return current.revision === reply.revision ? reply : current;
 }

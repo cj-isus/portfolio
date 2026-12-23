@@ -127,7 +127,7 @@
   border-radius:28px; min-height:45px; font-size:.967em; padding:.56em .95em;
   background:var(--mark); color:#0e161c; font-weight:570; transition:transform .26s var(--ease), filter .22s;
 }
-.lab-action:hover { filter:brightness(1.07); transform:translateY(-1px); }
+.lab-action:hover { filter:brightness(1.07); }
 .lab-action:active { transform:scale(.982); }
 .lab-action svg { width:1.25em; height:1.25em; transition:transform .25s var(--ease); }
 .lab-action:hover svg { transform:translateX(3px); }

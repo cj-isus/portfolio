@@ -5,7 +5,15 @@ import { readFile } from 'node:fs/promises';
 // build overrides the inline threshold to embed everything in a single HTML.
 export default defineConfig({
   base:'./',
-  build:{assetsInlineLimit:4096,cssCodeSplit:false},
+  // The retired case videos remain in the local archive, outside both deliverables.
+  publicDir:false,
+  build:{
+    assetsInlineLimit:4096,
+    cssCodeSplit:false,
+    rolldownOptions:{output:{codeSplitting:{
+      groups:[{name:'react',test:/[\\/]node_modules[\\/](?:react|react-dom|scheduler)[\\/]/}],
+    }}},
+  },
   plugins:[{
     name:'technology-mark-notices',
     async transformIndexHtml(html) {

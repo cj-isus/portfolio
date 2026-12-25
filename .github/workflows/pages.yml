@@ -21,6 +21,7 @@ jobs:
           node-version: 22
           package-manager-cache: false
       - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: npm test
       - run: npm run build
       - name: Publish both resume URLs
         run: |
@@ -31,11 +32,10 @@ jobs:
           test -s dist/index.html
           test -s dist/resume.pdf
           test -s dist/resume-en.pdf
-          test -s dist/films/builder.mp4
-          test -s dist/films/messenger.mp4
-          test -s dist/films/notifications.mp4
-          test -s dist/films/groups.mp4
-          test -s dist/films/access.mp4
+          test ! -d dist/films
+          for view in Messenger Groups PageStudio Notifications; do
+            test -n "$(find dist/assets -type f -name "$view-*.js" -size +0c -print -quit)"
+          done
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

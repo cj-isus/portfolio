@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { t } from './locale.js';
 import React, { useEffect, useRef } from 'react';
 import { Icon } from './Icon.jsx';
@@ -101,12 +102,12 @@ export function dismissBackdrop(event) {
 }
 
 export function PictureDialog({ viewer, src, alt, closeLabel=t('Закрыть фото') }) {
-  return <dialog ref={viewer} className="portrait-dialog" aria-label={alt} onClick={dismissBackdrop}>
+  return createPortal(<dialog ref={viewer} className="portrait-dialog" aria-label={alt} onClick={dismissBackdrop}>
     <img src={src} alt={alt} onClick={() => viewer.current.close()}/>
     <button type="button" className="circle" aria-label={closeLabel} onClick={() => viewer.current.close()}>
       <Icon name="close"/>
     </button>
-  </dialog>;
+  </dialog>,document.body);
 }
 
 export function Photo({ src, alt, className, label }) {

@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import { t } from './locale.js';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
@@ -24,8 +25,13 @@ const shots = [
   { id: 'closeup', src: closeup, alt: t('Замах перед ударом') },
 ];
 
-function Gallery() {
-  const [front, setFront] = useState(0);
+import { Arrows } from './Kit.jsx';
+import { PaginationDots } from './Motion.jsx';
+import { useArrows } from './ui.jsx';
+const frames=shots.map(({alt})=>({label:alt}));
+function Gallery({stack, gallery}) {
+
+  const [front, setFront] = useState(stack?1:0);
   const [opened, setOpened] = useState(false);
   const cards = useRef([]);
   const viewer = useRef(null);
@@ -93,21 +99,26 @@ function Gallery() {
     if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(start.clientY - end.clientY) * 1.4) step(Math.sign(dx));
   }
 
-  return <div className="volley-gallery" role="group" aria-label={t("Волейбол, шесть фотографий и видео")}>
+  useArrows(d=>{if(stack && !opened)step(d)});
+  return <>
+    {stack&&<div className="between sport-bar"><button className="link" id="volley-link" onClick={gallery}><Icon name="cam"/>{t('Волейбол')} <span className="tiny mut">0{front+1} / 07</span></button><Arrows step={step}/></div>}
+    <div onTouchStart={e => { if(stack)touch.current=e.touches[0]; }} onTouchEnd={stack?swipe:undefined} className={stack?"sport-stack":"volley-gallery"} role="group" aria-label={t("Волейбол, шесть фотографий и видео")}>
     {shots.map((shot, i) => <button type="button" key={shot.id}
       ref={el => { cards.current[i] = el; }}
-      className={'volley-print volley-' + shot.id} data-front={front === i}
+      className={'volley-print volley-' + shot.id} data-front={front === i} data-pos={stack?(i-front+10)%7-3:undefined} tabIndex={stack&&i!==front?-1:0}
       aria-label={(shot.video ? t('Смотреть видео') : t('Увеличить фото')) + ' — ' + shot.alt}
       aria-haspopup="dialog"
-      onPointerEnter={e => { if (e.pointerType === 'mouse' && !opened) setFront(i); }}
+      onPointerEnter={e => { if (!stack && e.pointerType === 'mouse' && !opened) setFront(i); }}
       onFocus={e => { if (e.currentTarget.matches(':focus-visible') && !opened) setFront(i); }}
-      onClick={() => { setFront(i); setOpened(true); }}>
+      onClick={() => { setFront(i); if(!stack || front===i)setOpened(true); }}>
       {shot.video ? <>
         <video src={shot.src} playsInline preload="auto" muted aria-hidden="true"/>
         <span aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4 20 12 7 20Z"/></svg></span>
       </> : <img src={shot.src} alt="" draggable="false"/>}
     </button>)}
-    <dialog className="volley-viewer" ref={viewer} aria-label={t("Волейбол")}
+    </div>
+    {stack&&<PaginationDots items={frames} selected={front} select={setFront}/>}
+    {createPortal(<dialog className="volley-viewer" ref={viewer} aria-label={t("Волейбол")}
       onCancel={e => { e.preventDefault(); close(); }}
       onClose={() => { setOpened(false); cards.current[front]?.focus({ preventScroll: true }); }}
       onClick={e => { if (e.target === e.currentTarget) close(); }}
@@ -133,13 +144,13 @@ function Gallery() {
           <button type="button" aria-label={t("Следующий кадр")} onClick={() => step(1)}><Icon name="right"/></button>
         </div>
       </>}
-    </dialog>
-  </div>;
+    </dialog>,document.body)}
+  </>;
 }
 
-export function Volleyball() {
-  return <div className="volley">
-    <Gallery/>
+export function Volleyball({stack=false,gallery}) {
+  return <div className={stack?'sports':'volley'}>
+    <Gallery stack={stack} gallery={gallery}/>
     <nav className="volley-links" aria-label={t("Волейбольные турниры")}>
       {tournaments.map(([label, href]) =>
         <a key={label} href={href} target="_blank" rel="noreferrer">{label} <Icon name="up"/></a>

@@ -1,0 +1,83 @@
+.case-notes[data-personal="avitolog"] .lab:has(.buyer){
+  container-type:inline-size;
+  background:linear-gradient(140deg,#1d241e,#171b1c 58%);
+  padding:clamp(.95rem,1.8vw,1.65rem);
+  gap:.65rem;
+}
+.buyer{display:grid;min-width:0;gap:clamp(.55rem,1.25dvh,.9rem);font-variant-numeric:tabular-nums;color:#f0f3ef;font-size:clamp(.81rem,3.35cqw,.95rem);line-height:1.28}
+.buyer small,.buyer label{color:#b4bdb7;font-size:.87em}
+.buyer-top,.buyer-who{display:flex;justify-content:space-between;align-items:center;gap:.45rem}
+.buyer h4{font-size:clamp(1.03rem,5.1cqw,1.35rem);margin-bottom:.22em;text-wrap:balance}
+.buyer label{display:grid;gap:.22rem}
+.buyer select{background:#242c28;color:#f2f4ed;font:inherit;border:1px solid #d5efdc3b;padding:.48em .46em;border-radius:.56em;cursor:pointer;line-height:1.35}
+.buyer select:hover{border-color:var(--mark)}
+.buyer-top select{color:var(--mark);font-size:1.15em;font-weight:560}
+.buyer table{width:100%;border-spacing:0;font-size:.94em;line-height:1.24;text-align:left}
+.buyer th,.buyer td{padding:.51em .46em;white-space:nowrap;border-bottom:1px solid #f1fff012}
+.buyer td:last-child,.buyer th:last-child{text-align:right;white-space:normal}
+.buyer td:first-of-type{text-align:left}
+.buyer th{font-weight:550}
+.buyer th+th,.buyer thead th{color:#aab8b2;font-weight:420;font-size:.9em}
+.buyer tr[data-chosen=true]>*{background:rgb(var(--tone) / .094);color:var(--mark);border-color:transparent;font-weight:520}
+.buyer tr[data-chosen=true] th{border-radius:.5em 0 0 .5em}
+.buyer tr[data-chosen=true] td:last-child{border-radius:0 .5em .5em 0}
+.buyer td:nth-child(3){font-weight:540}
+.buyer-thread{display:grid;gap:.6em}
+.buyer-who{font-size:.92em;min-height:2em}
+.buyer-who b{font-weight:530;white-space:nowrap}
+.buyer-who select{max-width:65%;min-width:0}
+.buyer-lines{display:grid;gap:.34em;justify-items:end;font-size:.94em;min-height:2.6em}
+.buyer-lines p{max-width:90%;padding:.46em .83em;background:rgb(var(--tone) / .15);color:#eafbd9;border-radius:.96em .96em .24em .96em;letter-spacing:-.006em;text-wrap:pretty;margin:0}
+.buyer-lines p[data-seller=true]{justify-self:start;background:#313739;color:#fff;border-radius:.96em .96em .96em .24em}
+.buyer-conclusion{display:flex;align-items:center;gap:.5em;color:#ffca9b;font-weight:530;letter-spacing:-.015em}
+.buyer-conclusion svg{flex:none;width:1.33em;height:1.33em}
+.buyer-conclusion[data-good=true]{color:var(--mark)}
+.buyer-foot{font-size:.82em}
+@media (prefers-reduced-motion:no-preference){
+ .buyer-lines p{animation:buyer-line .24s var(--ease) both}
+ .buyer-lines p:nth-child(2){animation-delay:.08s}
+ .buyer-lines p:nth-child(3){animation-delay:.16s}
+ .buyer-lines p:nth-child(4){animation-delay:.24s}
+}
+@keyframes buyer-line{from{transform:translateY(.32em);opacity:0}}
+@container (width < 340px){
+ .buyer :is(td,th){padding-inline:.25em}
+ .buyer table{font-size:.92em}
+ .buyer-top small{display:block;max-width:12em}
+ .buyer select{padding-inline:.2em}
+ .buyer-who select{max-width:61%}
+ .buyer .lab-options button{padding-inline:.25em}
+}
+@media (max-height:820px){
+ .case-notes[data-personal="avitolog"] .lab:has(.buyer){padding-block:.98rem;gap:.55rem}
+ .buyer{gap:.52rem;font-size:clamp(.8rem,3.04cqw,.89rem)}
+ .buyer :is(th,td){padding-block:.39em}
+ .buyer-lines p{padding-block:.38em}
+ .buyer .lab-options button{min-height:2.35em;padding-block:.42em}
+}
+@media (min-width:655px) and (max-height:620px){
+ .case-notes[data-personal] .lab:has(.buyer){max-width:none;padding:.78rem 1rem}
+ .case-notes[data-personal] .lab:has(.buyer) .lab-disclosure{display:none}
+ .buyer{
+   display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+   grid-template-areas:'top thread' 'steps thread' 'list thread' 'foot verdict';
+   align-items:center;gap:.44rem 1.24rem;font-size:.84rem
+ }
+ .buyer-top{grid-area:top}
+ .buyer .lab-options{grid-area:steps}
+ .buyer table{grid-area:list}
+ .buyer-thread{grid-area:thread;align-self:start;gap:.52rem}
+ .buyer-foot{grid-area:foot}
+ .buyer-conclusion{grid-area:verdict}
+ .buyer h4{font-size:1.1rem}
+ .buyer .lab-options button{padding-inline:.24rem}
+ .buyer .buyer-lines p{max-width:96%}
+}
+@media(max-width:539px) and (max-height:710px) {
+ .case-notes[data-personal] .lab:has(.buyer){padding:.77rem}
+ .case-notes[data-personal] .lab:has(.buyer) .lab-disclosure{display:none}
+ .buyer{font-size:.77rem;gap:.4rem}
+ .buyer h4{font-size:1.02rem}
+ .buyer .buyer-lines p{max-width:97%;padding:.32em .64em}
+ .buyer .buyer-who select{font-size:1.01em}
+}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { reduce } from './navigation.js';
+import './art.css';
 
 const images = import.meta.glob('./assets/art/*.webp', { eager: true, import: 'default', query: '?url' });
 const films = import.meta.glob('./assets/art/*.webm', { eager: true, import: 'default', query: '?url' });

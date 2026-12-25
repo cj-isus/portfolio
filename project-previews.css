@@ -1,0 +1,99 @@
+.desk .fan-card{
+  background:radial-gradient(ellipse at 42% 34%,color-mix(in srgb,var(--hue) 22%,transparent),transparent 79%),linear-gradient(145deg,#222329,#161618 80%);
+  border-color:color-mix(in srgb,var(--hue) 44%,#101013);
+}
+.fan-card .card-preview{position:absolute;inset:12% 4% 28%;display:grid;place-items:center;pointer-events:none;color:var(--hue);transition:transform .42s var(--ease)}
+.card-preview>svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3cqw 4cqw #08060845)}
+.card-preview text{font-family:inherit;letter-spacing:-.02em}
+.fan-card .card-caption{align-items:center;gap:2cqw;min-height:18cqw}
+.fan-card .card-caption>span:first-child{min-width:0}
+.fan-card .card-caption strong{font-size:9.55cqw;line-height:1.13;letter-spacing:-.041em;white-space:normal;text-wrap:balance}
+.fan-card[data-project="windows"] strong{font-size:8.1cqw}
+.fan-card[data-project="prompter"] strong,.fan-card[data-project="snowden"] strong{font-size:7.8cqw}
+.fan-card[data-project="audiosynchronizer"] strong{font-size:7.61cqw;white-space:nowrap;letter-spacing:-.046em}
+.fan-card .card-caption small{font-size:4.7cqw;line-height:1.15;margin-top:1.7cqw}
+.fan-card .card-caption .circle{flex:none;width:11.5cqw;height:11.5cqw}
+.fan-card .card-caption .circle svg{width:6.3cqw;height:6.3cqw}
+.fan-card .card-meta svg{width:6cqw;height:6cqw}
+.fan-card .card-meta .row{gap:2cqw}
+.fan-card[data-side="1"] .card-caption{margin-inline-start:-3cqw}
+.fan-card:is([data-project="prompter"],[data-project="snowden"]) .card-preview{inset-block:11% 30%}
+.fan-card:is([data-project="prompter"],[data-project="snowden"]) .card-caption strong{max-width:72cqw}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .fan-card[aria-pressed=true]:hover .card-preview{transform:translateY(-1.3cqw) scale(1.025)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .fan-card[aria-pressed=true] .pp-change{animation:pp-appear .49s .12s var(--ease) backwards}
+ .fan-card[aria-pressed=true] .pp-vpn{animation:pp-appear .51s var(--ease) backwards}
+ .fan-card[aria-pressed=true] .pp-wave{animation:pp-level .81s var(--delay) ease-in-out 2;transform-box:fill-box;transform-origin:center}
+ .fan-card[aria-pressed=true] .pp-cursor{animation:pp-switch 1.63s .1s ease-in-out backwards}
+ .fan-card[aria-pressed=true] .pp-touch{animation:pp-flash .42s .42s ease-in-out 2}
+ .fan-card[aria-pressed=true] .pp-window{animation:pp-layout .62s .09s var(--ease) backwards}
+ .fan-card[aria-pressed=true] .pp-window-1{animation-delay:.19s}
+}
+@keyframes pp-appear{from{opacity:0;transform:translateY(7px)}}
+@keyframes pp-switch{
+ 0%{transform:translate(-175px,-24px)}
+ 23%,46%{transform:translate(-109px,-24px)}
+ 35%{transform:translate(-131px,-24px)}
+ 54%{transform:translate(-109px,-24px);opacity:0}
+ 55%{transform:translate(-70px,-24px);opacity:0}
+ 63%,100%{opacity:1}
+}
+@keyframes pp-flash{50%{stroke-width:6;stroke:white}}
+@keyframes pp-layout{from{transform:translate(-133px,10px)}}
+@keyframes pp-level{50%{transform:scaleY(.5)}}
+@container (max-width:207px){
+ .fan-card .card-caption .circle{display:none}
+ .fan-card .card-caption strong{font-size:10.35cqw}
+ .fan-card[data-project="windows"] strong,.fan-card[data-project="snowden"] strong{font-size:8.6cqw}
+ .fan-card[data-project="audiosynchronizer"] strong{font-size:8.38cqw}
+ .fan-card[data-project="prompter"] strong{font-size:8cqw}
+ .fan-card .card-caption small{font-size:5.7cqw}
+}
+.fan-card[data-project="windows"] .card-caption strong{font-size:7.7cqw;max-width:73cqw}
+.fan-card[data-project="windows"] .card-preview{inset-block:10% 29%}
+@media (max-width:1030px), (max-height:620px){
+ .case-notes[data-personal] .notes-tabs.project-picker[data-count="7"]{
+   display:grid;grid-template-columns:2.5rem minmax(0,1fr) 2.5rem;align-items:center;
+   gap:.25rem;overflow:visible;min-width:0;padding:0 0 .4rem;
+ }
+ .case-notes[data-personal] .notes-tabs.project-picker[data-count="7"] button{
+   display:grid;place-items:center;padding:0;width:2.5rem;height:2.5rem;
+   color:var(--mark);border-radius:.7rem;background:rgb(var(--tone) / .064)
+ }
+ .case-notes .project-picker button:after {display:none}
+ .project-picker label{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+ .project-picker select{
+   width:100%;appearance:none;min-height:2.5rem;background-color:#20232b;border-radius:.7rem;
+   color:var(--mark);padding:0 1.65rem 0 .48rem;font-size:clamp(.78rem,3.8vw,1.05rem);
+   text-align:center;text-align-last:center;font-weight:560;letter-spacing:-.028em;
+ }
+ .project-picker label svg{position:absolute;right:.43rem;pointer-events:none;color:var(--mark);width:1rem;height:1rem;rotate:90deg}
+}
+@media (max-width:390px){
+ .case-notes[data-personal] .notes-tabs.project-picker[data-count="7"]{margin-inline:10px;grid-template-columns:2.15rem minmax(0,1fr) 2.15rem}
+ .case-notes[data-personal] .notes-tabs.project-picker[data-count="7"] button{width:2.15rem}
+ .project-picker select{font-size:clamp(.74rem,3.6vw,.91rem);padding-left:.24rem;padding-right:1.28rem}
+ .project-picker label svg{right:.21rem}
+}
+@media (min-width:540px) and (max-height:620px){
+ .case-notes[data-personal] .notes-tabs.project-picker[data-count="7"]{padding:0;margin-inline:.6rem;align-self:center;border:none}
+ .project-picker select{font-size:clamp(.79rem,2.1vw,.94rem)}
+ .case-notes[data-personal] .lab:has(.buyer){display:flex;max-width:36rem;margin-inline:auto}
+}
+@media (min-width:1031px) and (min-height:621px){
+ .case-notes[data-personal] .notes-tabs[data-count="7"]{gap:clamp(.76rem,1.45vw,1.45rem);justify-content:space-between}
+ .case-notes[data-personal] .notes-tabs[data-count="7"] button{white-space:nowrap;font-size:clamp(.86rem,1.23vw,1.017rem)}
+}
+.case-notes .notes-tabs.project-picker[data-count="7"]>button:nth-child(n){grid-column:auto}
+.compact .branch-list .branch b{min-width:0;line-height:1.16;white-space:normal}
+.compact .map-bottom .rise h3{flex-wrap:wrap;row-gap:.2rem;line-height:1.16}
+.compact .map-bottom .rise>div{min-width:0}
+.compact .proof-row button.row>span:last-child{min-width:0}
+@media (max-width:360px) {
+ .compact .proof-row b{font-size:.77rem}
+ .compact .proof-row button.row{gap:.42rem}
+ .compact .proof-row .link{font-size:.74rem;gap:.12rem}
+ .compact .map-view .own-side .branch{padding-inline:.26rem;font-size:.67rem}
+}

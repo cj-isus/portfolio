@@ -74,9 +74,16 @@
   --home:translate(20%,48%); --touch:translate(42.4%,45%); --end:translate(74%,35%);
   transform-box:view-box; transform:var(--home); filter:drop-shadow(0 2px 3px #0008);
 }
-[data-pose=remote] .pc-pointer, [data-pose=local] .pc-pointer { animation: cross-edge .92s var(--ease) both; }
+[data-pose=remote] .pc-pointer { animation: double-edge 1.34s var(--ease) both; }
+[data-pose=local] .pc-pointer { animation: cross-edge .92s var(--ease) both; }
 :is([data-pose=drag],[data-pose=alt]) .pc-pointer { animation: drag-edge .74s var(--ease) both; }
 [data-pose=return] .pc-pointer { animation: return-edge .5s var(--ease) both; }
+@keyframes double-edge {
+  0% { transform:var(--home); }
+  24%,31%,56%,60% { transform:var(--touch); }
+  43% { transform:translate(35%,46%); }
+  100% { transform:var(--end); }
+}
 @keyframes cross-edge {
   0% { transform:var(--home); }
   44%,52% { transform:var(--touch); }
@@ -259,6 +266,97 @@
 }
 .rent-actions button:hover { background:rgb(var(--tone) / .22); }
 .rent-actions button[aria-pressed=true] { color:#11121b; background:var(--mark); }
+
+/* Optical and acoustic packets share the same six positions in this example. */
+.transfer-map { display:grid; gap:.68em; font-variant-numeric:tabular-nums; }
+.transfer-row {
+  display:grid; align-items:center; grid-template-columns:3.2em repeat(6,minmax(0,1fr));
+  gap:clamp(3px,.54vw,9px); --channel:101 227 221;
+}
+.transfer-row:nth-child(2) { --channel:175 178 255; }
+.transfer-row:last-child { padding-top:.89em; border-top:1px solid #ffffff24; }
+.transfer-row strong { color:#d5dde9; font-size:.94em; font-weight:550; }
+.transfer-row span {
+  display:grid; place-items:center; height:clamp(32px,5.25dvh,48px);
+  color:#aab3c2; background:#0f151c70; border:1px dashed #ffffff2f;
+  border-radius:.64em; font-size:1.04em; font-weight:550; font-variant-numeric:tabular-nums;
+}
+.transfer-row [data-lit=true] {
+  border:1px solid rgb(var(--channel) / .32); color:rgb(var(--channel));
+  background:rgb(var(--channel) / .115);
+}
+.transfer-row:last-child [data-lit=true] {
+  color:#0e2021; border:none; background:var(--mark);
+  animation:receive-block .29s var(--ease) backwards;
+  animation-delay:calc(var(--block)*35ms);
+}
+@keyframes receive-block { from { opacity:0; transform:translateY(-5px); } }
+
+/* The window rectangles use percentages of the two-display area. */
+.monitor-map {
+  position:relative; isolation:isolate; container-type:inline-size;
+  display:flex; justify-content:space-between; aspect-ratio:2.52; margin-bottom:5%;
+}
+.monitor-map > div {
+  position:relative; width:48.6%; background:radial-gradient(ellipse at 86% 100%,#263353,#0c101a);
+  border:1px solid #9faab579; border-radius:.7em; box-shadow:inset 0 0 0 3px #0f141f;
+}
+.monitor-map > div::before,.monitor-map > div::after {
+  content:""; position:absolute; left:50%; translate:-50% 0; background:#82899a; top:100%;
+  width:7%; height:9%;
+}
+.monitor-map > div::after { top:108%; width:36%; height:2%; border-radius:8px; }
+.monitor-map > span {
+  --window:153 182 255;
+  position:absolute; top:8%; left:3%; width:39%; height:72%; overflow:hidden;
+  border:1px solid rgb(var(--window) / .48); border-radius:1.6cqw;
+  font-size:clamp(10px,3.54cqw,15px); line-height:1.15;
+  padding:1.8cqw; background:linear-gradient(126deg,rgb(var(--window) / .21),transparent),#171e2e;
+  box-shadow:0 6px 12px #08081080; color:#f6f7fc; text-overflow:ellipsis; white-space:nowrap;
+  transition:inset .55s var(--ease),width .55s var(--ease),height .55s var(--ease);
+}
+.monitor-map > span::after {
+  content:""; display:block; margin-top:1.5cqw; width:56%; height:.58cqw; border-radius:1cqw;
+  background:rgb(var(--window) / .48); box-shadow:0 1.65cqw rgb(var(--window) / .21);
+}
+.monitor-map > span:nth-of-type(2) { --window:155 226 212; left:7%; top:28%; height:63%; }
+.monitor-map > span:nth-of-type(3) { --window:246 181 135; left:55%; top:19%; height:64%; }
+.monitor-map[data-tiled=true] > span { width:44%; left:2.3%; height:87%; top:6.5%; }
+.monitor-map[data-tiled=true] > span:nth-of-type(n+2) { left:53.7%; height:41%; }
+.monitor-map[data-tiled=true] > span:nth-of-type(3) { top:52.5%; }
+.monitor-map > span[data-empty=true] { background:#15192461; border:1px dashed #bbc4d061; color:#bbc4d0; box-shadow:none; }
+.monitor-map > span[data-empty=true]::after { display:none; }
+.monitor-map > span b {
+  position:absolute; right:1.2cqw; bottom:1.2cqw; padding:.1em .45em;
+  font-size:.91em; font-weight:600; color:#15171c; background:rgb(var(--window));
+  border-radius:.38em; animation:receive-block .24s .37s var(--ease) backwards;
+}
+@media (prefers-reduced-motion:reduce) {
+  .monitor-map > span { transition:none; }
+  .monitor-map > span b,.transfer-row:last-child [data-lit=true] { animation:none; }
+}
+@media (max-width:800px), (max-height:620px) {
+  .case-notes[data-personal] .notes-tabs[data-count="7"] {
+    display:flex; gap:18px; min-width:0; overflow-x:auto; scrollbar-width:none; scroll-padding-inline:6px;
+    justify-content:flex-start; overscroll-behavior-inline:contain;
+  }
+  .case-notes[data-personal] .notes-tabs[data-count="7"] button {
+    flex:none; padding-block:10px 12px; font-size:.875rem; white-space:nowrap;
+  }
+  .case-notes[data-personal] .notes-tabs button::after { bottom:0; }
+  .monitor-map { aspect-ratio:2.25; }
+  .transfer-row { gap:5px; }
+}
+.case-notes[data-personal] .reply-check { display:grid; gap:.75em; }
+.case-notes[data-personal] .reply-check p { min-height:0; }
+.case-notes[data-personal] .status-race strong { font-family:inherit; line-height:1.26; }
+@media (width >= 801px) and (height > 620px) {
+  .case-notes[data-personal] .notes-columns { padding-block:clamp(16px,3.1dvh,34px); }
+  .case-notes[data-personal] .notes-text h3 { font-size:clamp(1.76rem,min(2.84vw,4.7vh),2.48rem); }
+  .case-notes[data-personal] .notes-text p { line-height:1.425; }
+  .case-notes[data-personal] .plugin-links { row-gap:0; }
+  .case-notes[data-personal] .lab { gap:clamp(10px,1.52vh,18px); }
+}
 .lab:has(.rent-table) { gap:clamp(7px,1.3vh,14px); }
 @media (max-width:480px) {
   .rent-table { font-size:clamp(.65rem,3.05vw,.88rem); }

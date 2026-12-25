@@ -3,8 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test scenarios.test.mjs",
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "standalone": "node bundle.mjs",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/onest": "5.2.0",

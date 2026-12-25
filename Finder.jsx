@@ -1,16 +1,19 @@
-import { t } from './locale.js';
+import { t, english } from './locale.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { experience, skillItems, skills } from './content.js';
-import { examples } from './examples/Examples.jsx';
 import { nextIndex } from './navigation.js';
 import { chapters } from './chapters.js';
 import { still } from './Art.jsx';
 import { dismissBackdrop } from './ui.jsx';
 
 const pages = [
+  [english?'Project map':'Карта проектов', 'map', {section:'map'}, 'map'],
+  [english?'MTS experience':'Опыт в МТС', 'layers', {section:'experience',work:'access'}, 'MTS'],
+
   [t('Профиль и контакты'), 'about', { section:'about', topic:0 }, t('иван родыгин почта телеграм telegram github linkedin о себе')],
   [t('Личные проекты'), 'code', { section:'about', topic:1 }, t('Личные проекты')],
+  [t('Код и тесты'), 'code', { section:'about', topic:1, code:true }, 'GitHub Vitest Playwright JUnit Dexie ' + t('Личные проекты')],
   [t('Вне работы'), 'layers', { section:'about', topic:2 }, t('хобби спорт теннис плавание тяжелая атлетика алиса')],
   [t('Волейбол'), 'sport', { section:'volleyball' }, t('лига чемпионов лчб мсси pinkov фото галерея')],
   [t('Образование'), 'education', { section:'education' }, t('вшэ фкн леонова яндекс прикладная информатика диплом ии маркетинг вак статья')],
@@ -20,10 +23,12 @@ const normalize = str => str.toLowerCase().replaceAll('ё', 'е').trim();
 const index = [
   ...experience.map(project => ({
     label: project.name, hint: project.id === 'telemetry' ? t('КТРВ') : t('МТС'),
-    keywords: [project.label, project.tools?.join(' '), project.detail, project.intro].join(' '),
-    route: { section:'work', work:project.id, shot:0 },
+    keywords: [project.label, project.tools?.join(' '), project.detail, project.intro, project.contributions?.map(x=>x.title).join(' ')].join(' '),
+    route: { section:project.id==='telemetry'?'work':'experience', work:project.id, shot:0 },
   })),
   ...pages.map(([label, icon, route, keywords]) => ({label, icon, route, keywords, hint:t('Раздел')})),
+  {label:t('Одновременная запись в Dexie'), icon:'code', hint:t('Авитолог'),
+    keywords:'Avitolog Dexie IndexedDB ' + t('Тест лимита'), route:{section:'about', topic:1, code:true, detail:'avitolog'}},
   ...Object.entries(chapters).flatMap(([group, entries]) => entries.map(item => {
     const personal = group === 'projects', study = group === 'education';
     const project = experience.find(entry => entry.id === group);
@@ -33,17 +38,13 @@ const index = [
       hint: personal ? (item.school === 'hse' ? t('ВШЭ · Проекты') : item.school ? t('ВКР · Проекты') : t('Проекты'))
         : study ? t('ВШЭ') : project.label,
       icon: personal ? 'code' : study ? 'education' : undefined,
-      keywords: [item.label, item.title, item.terms, item.summary, item.tools, item.challenge, item.course, project?.label].join(' '),
+      keywords: [item.label, item.title, item.terms, item.purpose, item.summary, item.tools, item.challenge, item.implementation, item.course, project?.label].join(' '),
       route: {...route, detail:item.id},
     };
   })),
   ...skillItems.map(({ name, note, group, skill }) => ({
     label: name, hint: skills[group].name, icon: 'skills', keywords: note, route: { section:'skills', group, skill },
   })),
-  ...experience.flatMap(project => (examples[project.id] || []).slice(1).map((shot, i) => ({
-    label:shot.label, hint:project.label, keywords:[shot.caption,shot.detail].join(' '),
-    route: { section:'work', work:project.id, shot:i+1 },
-  }))),
 ].map(item => ({...item, search:normalize([item.label, item.hint, item.keywords].join(' '))}));
 
 const isMac = /mac|iPhone|iPad/i.test(navigator.platform);

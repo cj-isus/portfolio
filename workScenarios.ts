@@ -32,3 +32,11 @@ export function saveDraft(current: {version:number, title:string}, base: number,
   if (current.version !== base) return {draft:current, conflict:true};
   return {draft:{version:base+1,title}, conflict:false};
 }
+
+// The author's draft and the current shared page have independent versions.
+export function publishDraft(current: number, base: number, reviewed: number | null) {
+  const expected = reviewed ?? base;
+  return current === expected
+    ? {version:current + 1, conflict:false}
+    : {version:current, conflict:true};
+}

@@ -3,7 +3,8 @@ import React, { useState } from 'react';
 import { Options, LabTitle, Rows, Result, Switch } from './Controls.jsx';
 import { Prompter, EdgeSwitch } from './ProjectDemos.jsx';
 import { proof } from './evidence.js';
-import { onMoveIn, applyStatusReply } from './scenarios.js';
+import { Buyer } from './Buyer.jsx';
+import { applyStatusReply, matchLayout } from './scenarios.js';
 
 const number = new Intl.NumberFormat(english ? 'en-US' : 'ru-RU');
 const money = value => english ? '₽' + number.format(value) : number.format(value) + ' ₽';
@@ -70,46 +71,6 @@ function Research() {
   </>;
 }
 
-function Avitolog() {
-  const [fee,set] = useState(1);
-  const [picked,pick] = useState(null);
-  const budget = 125000;
-  const deposit = 100;
-  const percent = [0,50,100][fee];
-  const a = onMoveIn(52000,deposit,percent);
-  const b = onMoveIn(60000,100,0);
-  const minimum = onMoveIn(48000,100,0);
-  const prices = [a,b,minimum];
-  const over = picked !== null && prices[picked] > budget;
-  const labels = [t('Первая'),t('Вторая'),t('Третья')];
-  return <>
-    <LabTitle>{t('На въезд есть 125 000 ₽')}</LabTitle>
-    <p className="lab-caption">{t('Комиссия за первую квартиру')}</p>
-    <Options title={t("Комиссия за первую квартиру")} choices={[t('Без комиссии'),'50%','100%']} value={fee} set={set}/>
-    <table className="rent-table">
-      <thead><tr><th>{t("Расчёт")}</th>{labels.map(label=><th key={label} scope="col">{label}</th>)}</tr></thead>
-      <tbody>
-        <tr><th>{english ? "Rent" : "Аренда"}</th><td>{money(52000)}</td><td>{money(60000)}</td><td>{money(48000)}</td></tr>
-        <tr><th>{t("Залог")}</th><td>{money(52000)}</td><td>{money(60000)}</td><td>{money(48000)}</td></tr>
-        <tr><th>{t("Комиссия")}</th><td>{money(52000 * percent / 100)}</td><td>{money(0)}</td><td>{t('Неизвестна')}</td></tr>
-        <tr><th>{t("При въезде")}</th><td data-best={a < b}>{money(a)}</td><td data-best={b < a}>{money(b)}</td><td>{t('от ')}{money(minimum)}</td></tr>
-      </tbody>
-    </table>
-    <div className="rent-actions" role="group" aria-label={t('Моё решение')}>
-      {labels.map((label,i)=><button type="button" key={label} aria-pressed={picked===i}
-        onClick={()=>pick(i)}>{i===2?t('Спросить № 3'):t('Выбрать № ')+(i+1)}</button>)}
-    </div>
-    <Result caution={over || picked===2}>
-      {picked===2 ? t('№ 3. Спросите владельца о комиссии. В бюджет поместится до 29 000 ₽.') :
-       over ? t('№ 1 выходит за бюджет на ')+money(a-budget)+t('. Можно выбрать № 2 или уточнить комиссию.') :
-       picked!==null ? t('Ваш выбор — № ')+(picked+1)+t('. После въезда останется ')+money(budget-prices[picked])+'.' :
-       a<b ? t('№ 1 и № 2 укладываются в бюджет. Для № 1 нужно на ')+money(b-a)+t(' меньше.') :
-       t('В бюджет точно укладывается № 2. Для № 3 нужно уточнить комиссию.')}
-    </Result>
-    <button className="lab-reset" type="button" onClick={()=>{pick(null);set(1);}}>{t('Начать заново')}</button>
-  </>;
-}
-
 function Validation() {
   const [flag,set] = useState(0);
   const original = t('Кто помогает семье со связью? Обсудите один следующий шаг и проверьте возможности семейной группы МТС.');
@@ -141,15 +102,11 @@ function Snowden() {
   const initialRequest = {revision:0, value:'stopped'};
   const latestEvent = {revision:1, value:'running'};
   const status = late ? applyStatusReply(latestEvent, initialRequest) : latestEvent;
-  const [reply, setReply] = useState(0);
-  const outcomes = english ? [
-    'The same process replied in time. Confirm the switch.',
-    'The previous process replied after a restart. Discard its reply.',
-    'The deadline expired. The switch is unconfirmed.',
-  ] : [
-    'Текущий процесс ответил вовремя. Смену канала можно подтвердить.',
-    'Ответ пришёл от старого процесса после перезапуска. Отбрасываю его.',
-    'Время ожидания истекло. Подтверждения смены канала нет.',
+  const [command,chooseCommand] = useState(0);
+  const outcomes = [
+    t("Пока идёт подключение, повторное нажатие не запускает вторую команду."),
+    t("Остановка прерывает запуск. Запоздалое подтверждение запуска не меняет статус обратно."),
+    t("После ошибки кнопка подключения снова доступна. Можно повторить попытку."),
   ];
   return <div className="architecture">
     <div className="stack-layers" role="group" aria-label={t("Слои клиента")}>
@@ -158,20 +115,22 @@ function Snowden() {
     </div>
     <div className="reply-check">
       {active===0 ? <>
-        <div className="status-race"><strong>{status.value}</strong>
+        <div className="status-race"><strong>{status.value==='running'?t("Подключено"):t("Отключено")}</strong>
           <a href={proof.race.url} target="_blank" rel="noreferrer">{t('Тест Vitest')} ↗</a>
         </div>
-        <p role="status">{late ? t('Ответ stopped устарел. Статус остаётся running, повторной подписки нет.') :
-          t('Событие running уже пришло. Первый запрос ещё не завершён.')}</p>
+        <p role="status">{late ? t("Пришёл старый ответ «Отключено». Клиент сохранил более свежее событие и оставил статус «Подключено».") :
+          t("Сервис сообщил о подключении. Запрос, отправленный до этого события, ещё в пути.")}</p>
         <button className="lab-action" type="button" onClick={()=>receive(!late)}>
-          {late ? t('Начать заново') : t('Получить ответ stopped')}
+          {late ? t('Начать заново') : t("Получить старый ответ")}
         </button>
-      </> : <>
-      <Options title={english?'Network process reply':'Ответ сетевого процесса'}
-        choices={english?['On time','Restarted','Late']:['Вовремя','Перезапуск','Опоздал']}
-        value={active===2?reply:-1} set={i=>{select(2);setReply(i);}}/>
-      <p key={active+'-'+reply} role="status">{active===2?outcomes[reply]:layers[active][2]}</p>
-      </>}
+      </> : active===1 ? <>
+        <p>{layers[active][2]}</p>
+        <Options title={t("Команды клиента")}
+          choices={[ t("Два запуска"),t("Остановка"),t("Ошибка")]}
+          value={command} set={chooseCommand}/>
+        <p key={command} role="status">{outcomes[command]}</p>
+        <a href={proof.commands.url} target="_blank" rel="noreferrer">{proof.commands.label} ↗</a>
+      </> : <p key={active} role="status">{layers[active][2]}</p>}
     </div>
   </div>;
 }
@@ -183,7 +142,7 @@ function Mayak() {
   const both = new Set([...(mode===1?[]:qr), ...(mode===0?[]:audio)]);
   const cells = (label,values) => <div className="transfer-row" key={label}>
     <strong>{label}</strong>
-    {[1,2,3,4,5,6].map(n=><span key={n} data-lit={values.includes(n)}>{values.includes(n)?n:'–'}</span>)}
+    {[1,2,3,4,5,6].map(n=><span key={n} style={{'--block':n}} data-lit={values.includes(n)}>{values.includes(n)?n:'–'}</span>)}
   </div>;
   const sound = english?'Audio':'Звук';
   return <>
@@ -202,23 +161,41 @@ function Mayak() {
 
 function Workspace() {
   const [placed,set] = useState(false);
+  const [mode,choose] = useState(0);
+  const editor = {id:1, title:'VS Code', app:'Code', kind:'editor'};
+  const docs = {id:2, title:t('Документация'), app:'Browser', kind:'tab'};
+  const site = {id:3, title:t('Сайт'), app:'Browser', kind:'tab'};
+  const current = {...site, title:mode===1 ? site.title+' · dev' : site.title};
+  const slots = [editor,docs,site];
+  // The new browser order is reversed. Never match by array index.
+  const windows = mode===2 ? [docs,editor] : [current,editor,docs];
+  const matches = matchLayout(slots,windows);
   return <>
-    <LabTitle>{english?'Two displays, three windows':'Два монитора, три окна'}</LabTitle>
-    <div className="monitor-map" data-tiled={placed}>
+    <LabTitle>{t('Два монитора после перезапуска')}</LabTitle>
+    <Options title={t('Окно с сайтом')} choices={[t('Все окна'),t('Новый заголовок'),t('Сайт закрыт')]}
+      value={mode} set={i=>{choose(i);set(false);}}/>
+    <div className="monitor-map" data-tiled={placed} role="group" aria-label={t("Расположение окон")}>
       <div/><div/>
-      <span>VS Code</span><span>{english?'Docs':'Документация'}</span><span>{english?'Preview':'Сайт'}</span>
+      {slots.map((item,i)=>{
+        const match = matches[i];
+        const w = windows.find(window=>window.id===(placed ? match?.id : item.id));
+        return <span key={item.id} data-empty={!w} hidden={!placed && !w}>
+          {w?.title || t('Свободно')}
+          {placed && match && <b aria-label={t("Баллы за совпадение")+' '+match.score}>{match.score}</b>}
+        </span>;
+      })}
     </div>
     <button className="lab-action" type="button" onClick={()=>set(!placed)}>
-      {placed ? english?'Reset example':'Вернуть как было' : english?'Restore work profile':'Применить профиль «Работа»'}
+      {placed ? t('Вернуть как было') : t('Применить профиль «Работа»')}
     </button>
-    <p className="lab-caption" role="status">{placed
-      ? english?'The editor is on the left. The two browser windows are on the right, matched by title.':'Редактор слева. Справа два окна браузера, каждое на своём месте благодаря разным заголовкам.'
-      : english?'The windows overlap after a restart. Apply the saved layout.':'После перезапуска окна перекрывают друг друга. Восстановите сохранённую раскладку.'}</p>
+    <p className="lab-caption" role="status">{!placed ? t("Примените профиль «Работа». Цифры на окнах покажут, насколько точно они совпали с сохранёнными.") :
+      mode===2 ? t('Документация уже заняла своё место. Второй раз это окно использовать нельзя.') :
+      mode===1 ? t("Новое название совпало частично. За него окно получило 45 баллов, ещё 60 за процесс и 20 за класс.") :
+      t("У двух окон браузера совпадают процесс и класс. Различить их помогли точные заголовки, по 100 баллов за каждый.")}</p>
   </>;
 }
 
-
-const components = {mayak:Mayak, windows:Workspace, snowden:Snowden, validator:Validation, crm:Marketing, digital:Digital, research:Research, prompter:Prompter, 'edge-switch':EdgeSwitch, avitolog:Avitolog};
+const components = {mayak:Mayak, windows:Workspace, snowden:Snowden, validator:Validation, crm:Marketing, digital:Digital, research:Research, prompter:Prompter, 'edge-switch':EdgeSwitch, avitolog:Buyer};
 export function ProfileExample({id}) {
   const Component = components[id];
   return <Component/>;

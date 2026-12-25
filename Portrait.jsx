@@ -1,4 +1,6 @@
 import { t } from './locale.js';
+import mts from './assets/mts-brand.webp';
+import { english } from './locale.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
 import { github } from './content.js';
@@ -14,7 +16,7 @@ const socialPaths = {
   Telegram: 'M21.98 3.58a1.18 1.18 0 0 0-1.3-.26L2.79 10.24c-1.21.48-1.2 1.15-.21 1.45l4.6 1.44 10.65-6.72c.51-.31.98-.14.59.19l-8.62 7.79-.32 4.71c.47 0 .67-.21.93-.46l2.24-2.18 4.66 3.45c.86.47 1.48.23 1.69-.8l3.05-14.4c.14-.59.11-.86-.07-1.13Z'
 };
 
-function ContactLinks() {
+export function ContactLinks() {
   const [feedback, setFeedback] = useState('');
   const mail = useRef(null);
   useEffect(() => {
@@ -82,9 +84,9 @@ export function Portrait({ navigate, profile = false }) {
         <img src={portrait} width="1122" height="1402" alt="" fetchPriority="high"/>
         <span className="profile-link">{profile ? <Icon name="zoom"/> : <>{t("О себе")} <Icon name="up"/></>}</span>
       </button>
-      <div className="portrait-type">
+      <span className="city">{english?'Moscow':'Москва'}</span><div className="portrait-type">
         <h1 id="name" tabIndex={-1}><em>{t("Иван")}</em>{' '}<br/>{t("Родыгин")}</h1>
-        <p>{t("Frontend-разработчик в МТС")}</p>
+        <p><img src={mts} alt=""/>{t("Frontend-разработчик в МТС")}</p>
         <span>React · TypeScript · Python · FastAPI</span>
       </div>
       <ContactLinks/>

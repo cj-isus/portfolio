@@ -1,4 +1,5 @@
 import { t } from './locale.js';
+import { resolveDraft } from './scenarios.js';
 import React, { useState, useRef, useEffect } from 'react';
 import { Icon } from './Icon.jsx';
 import { LabTitle, Options } from './Controls.jsx';
@@ -17,35 +18,69 @@ function Message({ children, own, time }) {
 
 export function Prompter() {
   const [mode, setMode] = useState(1);
-  const [userText, setUserText] = useState(null);
+  const draft = t('Давай в 15:30');
+  const [input, setInput] = useState(draft);
+  const [pending, setPending] = useState(null);
+  const [preview, setPreview] = useState('');
+  const [undo, setUndo] = useState(null);
+  const field = useRef(null);
   const [choice, setChoice] = useState(-1);
   const timer = useRef(null);
   const held = useRef(false);
   const stop = () => clearTimeout(timer.current);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const select = i => { setMode(i); setChoice(-1); };
-  const draft = t('Давай в 15:30');
+  const select = i => { setMode(i); setChoice(-1); setPending(null); setPreview(''); };
   const answers = [t('Да, давай в 15:30'), t('В 15:30 мне удобно'), t('Хорошо, до 15:30!')];
   const edits = [t('Предлагаю созвониться в 15:30.'), t('Давай в 15:30, я пришлю ссылку.')];
   const typing = mode === 1;
   const analysis = mode === 2;
-  const protectedDraft = typing && userText !== null && userText !== draft;
-  const text = typing ? protectedDraft ? userText : edits[choice] || draft : analysis ? '' : answers[choice] || '';
+  const text = typing ? input : analysis ? '' : answers[choice] || '';
   const next = () => setChoice((choice + 1) % answers.length);
+  // A manual response step makes the race reproducible without a timer or a chat service.
+  function begin(action) {
+    setPending({text:input, start:field.current.selectionStart, end:field.current.selectionEnd, action});
+    setPreview('');
+    field.current.focus({preventScroll:true});
+  }
+  function finish() {
+    const reply = edits[pending.action];
+    const result = resolveDraft(pending.text, input, reply);
+    setPending(null);
+    if (result.preview) {
+      setPreview(result.preview);
+    } else {
+      setInput(result.input);
+      setUndo(pending);
+    }
+  }
+  function edit(value) {
+    setInput(value);
+    setUndo(null);
+    setPreview('');
+  }
+  function restore() {
+    edit(undo.text);
+    const {start,end}=undo;
+    requestAnimationFrame(()=>{
+      field.current?.focus({preventScroll:true});
+      field.current?.setSelectionRange(start,end);
+    });
+  }
   const activate = () => {
     if (analysis) setChoice(0);
-    else if (typing) setChoice(choice === 0 ? 1 : 0);
-    else next();
+    else if (!typing) next();
+    else if (pending) finish();
+    else begin(0);
   };
   const hint = analysis ? t('Разбор открывается отдельно. Собеседник его не видит.')
-    : protectedDraft && choice>=0 ? t('Пока готовился ответ, текст изменился. Подсказка показана отдельно, ваш ввод сохранён.')
-    : protectedDraft ? t('Теперь нажмите ✦. Проверьте, что ваша правка останется в поле.')
-    : typing && choice>=0 ? t('Ответ в строке ввода. Отправить его можно только вручную.')
-    : typing ? t('Измените черновик и нажмите ✦. Сообщения никуда не отправляются.')
+    : typing && pending ? t("Можете дописать сообщение. Затем нажмите «Получить ответ» и проверьте, что останется в поле.")
+    : typing && preview ? t("Черновик изменился. Подсказка осталась над полем ввода, ваша правка сохранилась.")
+    : typing && undo ? t("Подсказка вставлена. Нажмите «Вернуть», чтобы восстановить текст и выделение.")
+    : typing ? t("Нажмите «Переписать». Ответы в примере заготовлены, текст остаётся в браузере.")
     : choice < 0 ? t('Нажмите ✦ для ответа или удерживайте для разбора переписки.')
     : t('Ответ в строке ввода. Отправить его можно только вручную.');
   return <>
-    <LabTitle>{t("Пример переписки")}</LabTitle>
+    <LabTitle>{t("Переписка в AyuGram")}</LabTitle>
     <Options title={t("Что происходит в чате")} choices={[t('Ответ'),t('Черновик'),t('Разбор')]}
       value={mode} set={select}/>
     <div className="demo-chat sufler">
@@ -54,19 +89,20 @@ export function Prompter() {
         <Message time="12:05" own>{t("После 15:00 я свободен")}</Message>
         <Message time="12:05">{t("В 15:30?")}</Message>
       </div>
-      {protectedDraft && choice>=0 && <div className="demo-preview" role="status">
-        <span>{t('Подсказка')}</span>{edits[choice]}
+      {typing && preview && <div className="demo-preview" role="status">
+        <span>{t('Подсказка')}</span>{preview}
       </div>}
       <div className="demo-toolbar">
         {analysis ? <button type="button" onClick={() => setChoice(choice < 0 ? 0 : -1)}>
           {choice < 0 ? t('О чём договорились?') : t('Скрыть разбор')}
-        </button> : protectedDraft ? <>
-          <button type="button" onClick={activate}>{choice<0 ? t('Показать ответ') : t('Ещё вариант')}</button>
-          <button type="button" onClick={()=>{ setUserText(null);setChoice(-1); }}>{t('Начать заново')}</button>
+        </button> : typing && pending ? <>
+          <button type="button" onClick={finish}>{t("Получить ответ")}</button>
+          <button type="button" onClick={()=>setPending(null)}>{t("Отменить")}</button>
         </> : typing ? <>
-          <button type="button" onClick={() => setChoice(0)}>{t('Переписать')}</button>
-          <button type="button" onClick={() => setChoice(1)}>{t('Дополнить')}</button>
-          {choice>=0 && <button type="button" onClick={() => setChoice(-1)}>{t('Вернуть')}</button>}
+          <button type="button" onClick={() => begin(0)}>{t('Переписать')}</button>
+          <button type="button" onClick={() => begin(1)}>{t('Дополнить')}</button>
+          {undo ? <button type="button" onClick={restore}>{t("Вернуть")}</button> :
+            (input!==draft || preview) && <button type="button" onClick={()=>edit(draft)}>{t("Сбросить")}</button>}
         </> : choice < 0 ? <span>{t('Быстрый ответ')}</span> : <>
           <span>{choice + 1}/3</span>
           <button type="button" onClick={next}>{t('Ещё вариант')}</button>
@@ -84,8 +120,8 @@ export function Prompter() {
           }}
           onPointerCancel={stop} onPointerUp={stop} onLostPointerCapture={stop}
           onClick={e => { if (!held.current || e.detail === 0) activate(); held.current = false; }}>✦</button>
-        {typing ? <input aria-label={t('Ваш черновик')} autoComplete="off" maxLength={240} value={text}
-          onChange={event=>{ setUserText(event.target.value); setChoice(-1); }}/>
+        {typing ? <input ref={field} aria-label={t('Ваш черновик')} autoComplete="off" maxLength={240} value={text}
+          onChange={event=>edit(event.target.value)}/>
           : <span key={text} aria-live="polite">{text || t('Сообщение')}</span>}
       </div>
     </div>
@@ -196,7 +232,7 @@ export function EdgeSwitch() {
     </button>
     <p className="lab-caption demo-info" role="status" aria-atomic="true">
       {returned ? t('Управление снова на ноутбуке. Курсор вернулся в прежнее окно.') : attempt ? result :
-        t('Сейчас мышь и клавиатура подключены к ноутбуку. Переключение настроено на касание правого края.')}
+        t("Курсор дважды коснётся внешнего края экрана. Между касаниями он должен отойти от края.")}
     </p>
   </>;
 }

@@ -33,3 +33,30 @@ export function onMoveIn(rent, deposit, fee) {
 export function applyStatusReply(current, reply) {
   return current.revision === reply.revision ? reply : current;
 }
+
+// The scoring and threshold follow the pinned window manager source. The handles are synthetic.
+export function matchLayout(slots, windows) {
+  const available = new Set(windows);
+  return slots.map(slot=>{
+    let score = 0;
+    let match = null;
+    for (const w of available) {
+      let value = 0;
+      if (slot.title && w.title) {
+        if (slot.title === w.title) value += 100;
+        else if (slot.title.includes(w.title) || w.title.includes(slot.title)) value += 45;
+      }
+      if (slot.app && slot.app !== 'unknown' && slot.app === w.app) value += 60;
+      if (slot.kind && slot.kind === w.kind) value += 20;
+      if (value > score) { score = value; match = w; }
+    }
+    if (score < 55) return null;
+    available.delete(match);
+    return {id:match.id, score};
+  });
+}
+
+// A canned reply may only replace the draft it was prepared for.
+export function resolveDraft(snapshot, input, reply) {
+  return snapshot === input ? {input:reply, preview:''} : {input, preview:reply};
+}

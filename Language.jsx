@@ -10,5 +10,5 @@ export function Language() {
   };
   const hint = english ? 'Переключить на русский' : 'Switch to English';
   return <button type="button" className="lang-toggle" onClick={changeLanguage}
-    lang={english ? 'ru' : 'en'} aria-label={hint} title={hint}>{english ? 'RU' : 'EN'}</button>;
+    lang={english ? 'ru' : 'en'} aria-label={hint} title={hint}><span aria-hidden>{english?'EN':'RU'} / </span>{english ? 'RU' : 'EN'}</button>;
 }

@@ -72,6 +72,7 @@
 }
 .lab h4 { margin:0; color:var(--fg); font-weight:535; font-size: clamp(1.1rem,1.59vw,1.47rem); line-height:1.15; letter-spacing: -.035em; }
 .lab button { font-weight:460; }
+.lab-disclosure { color:var(--mark); font-size:.86em; line-height:1.28; font-weight:500; }
 .lab-options {
   display:flex; padding:4px; border: 1px solid #e3edff12; background:#0f1218; border-radius:14px;
 }

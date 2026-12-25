@@ -30,7 +30,7 @@ const drawings = {
   [t('Веб-прототипы')]: 'M-85-65H85V65H-85ZM-84-30H85M-62-48h.5M-43-48h.5M-33-4l-23 21 23 22M33-4l23 21-23 22M8-7-8 43',
 };
 
-function Mark({ name }) {
+export function Mark({ name }) {
   if (name === "Dexie") return <image x="-96" y="-47" width="192" height="94" href={dexie}/>;
   const logo = brands[name];
   if (!logo) return <path d={drawings[name]} fill="none" stroke="currentColor"

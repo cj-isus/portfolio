@@ -2,6 +2,7 @@ import { t } from './locale.js';
 import { Language } from './Language.jsx';
 import React, { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Icon } from './Icon.jsx';
+import { ProjectSite } from './Kit.jsx';
 import { still } from './Art.jsx';
 import { chapterFor, chaptersFor, collectionFor, relatedChapters } from './chapters.js';
 import { hashFor, nextIndex, reduce } from './navigation.js';
@@ -156,12 +157,12 @@ export function CaseNotes({ route, change, navigate, closeDetail }) {
           <h3>{!codeView && entry.purpose ? entry.purpose : entry.title}</h3>
           {description.map(p => <p key={p}>{p}</p>)}
           <p className="note-aside">{entry.note}</p>
-          {(entry.repo || sources[entry.id]) && <div className="plugin-links">
+          {(entry.site || entry.repo || sources[entry.id]) && <div className="plugin-links">
+            <ProjectSite project={entry}/>
             {(entry.id==='avitolog'&&!race?[proof.criteria,proof.benchmark]:sources[entry.id])?.map(({url,label}) =>
               <a key={url} href={url} target="_blank" rel="noreferrer">{label} <Arrow direction="up"/></a>)}
             {entry.repo && <a href={entry.repo} target="_blank" rel="noreferrer">GitHub <Arrow direction="up"/></a>}
             {entry.id === 'avitolog' && <a href="https://cj-isus.github.io/avitolog/prototype/" target="_blank" rel="noreferrer">{t('Ранний прототип · Покупки')} <Arrow direction="up"/></a>}
-            {entry.id === 'mayak' && <a href="https://cj-isus.github.io/mayak-android/app/" target="_blank" rel="noreferrer">{t("Сайт проекта")} <Arrow direction="up"/></a>}
             {entry.id === 'mayak' && <a target="_blank" rel="noreferrer" href="https://www.rustore.ru/catalog/app/app.mayak.transfer">RuStore <Arrow direction="up"/></a>}
             {entry.id === 'prompter' && <a href={entry.repo + '/releases/latest/download/sufler.plugin'}>{t('Скачать для Android')} <Icon name="download"/></a>}
           </div>}

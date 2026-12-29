@@ -86,7 +86,7 @@ export function Portrait({ navigate, profile = false }) {
       </button>
       <span className="city">{english?'Moscow':'Москва'}</span><div className="portrait-type">
         <h1 id="name" tabIndex={-1}><em>{t("Иван")}</em>{' '}<br/>{t("Родыгин")}</h1>
-        <p><img src={mts} alt=""/>{t("Frontend-разработчик в МТС")}</p>
+        <p><img src={mts} alt=""/>{t("Fullstack-разработчик в МТС")}</p>
         <span>React · TypeScript · Python · FastAPI</span>
       </div>
       <ContactLinks/>

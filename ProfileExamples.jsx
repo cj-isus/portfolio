@@ -1,6 +1,6 @@
 import { english, t } from './locale.js';
 import React, { useState } from 'react';
-import { Options, LabTitle, Rows, Result, Switch } from './Controls.jsx';
+import { Action, Options, LabTitle, Rows, Result, Switch } from './Controls.jsx';
 import { Prompter, EdgeSwitch } from './ProjectDemos.jsx';
 import { proof } from './evidence.js';
 import { Buyer } from './Buyer.jsx';
@@ -137,6 +137,33 @@ function Snowden() {
 
 // Illustrations with fixed input. No camera, microphone or OS access.
 function Mayak() {
+  const [scene,choose] = useState(0);
+  const [retrieved,confirm] = useState(false);
+  const pending = scene===1 && !retrieved;
+  return <>
+    <Options title={english?'Mayak example':'Пример работы Маяка'}
+      choices={english?['Chat','Lost receipt','File']:['Чат','Сбой связи','Файл']}
+      value={scene} set={i=>{choose(i);confirm(false);}}/>
+    {scene===2 ? <MayakFile/> : <>
+      <LabTitle>{english?'“At the station”':'«Жду у метро»'}</LabTitle>
+      <Rows rows={[
+        [english?'Sender':'Отправитель',pending ? (english?'Awaiting receipt':'Ждёт ответа') : (english?'Delivered':'Доставлено')],
+        [english?'Recipient':'Получатель',english?'1 message':'1 сообщение'],
+      ]}/>
+      <Result caution={pending}>{pending
+        ? (english?'The text arrived, but the sender missed the return signal.':'Текст дошёл, но отправитель не услышал ответный сигнал.')
+        : retrieved
+          ? (english?'The recipient confirmed the message ID. No second copy was sent.':'Получатель подтвердил доставку по номеру сообщения. Текст повторно не передавался.')
+          : (english?'One phone sent the message over ultrasound. The other sent a short receipt back.':'Первый телефон передал сообщение ультразвуком. Второй ответил коротким сигналом.')}</Result>
+      <Action onClick={()=>{choose(1);confirm(pending);}}>
+        {pending ? (english?'Check message status':'Запросить статус')
+          : (english?'Simulate a lost receipt':'Потерять подтверждение')}
+      </Action>
+    </>}
+  </>;
+}
+
+function MayakFile() {
   const [mode,set] = useState(2);
   const qr = [1,2,4,6], audio = [2,3,5,6];
   const both = new Set([...(mode===1?[]:qr), ...(mode===0?[]:audio)]);

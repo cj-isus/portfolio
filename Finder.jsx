@@ -11,6 +11,7 @@ const pages = [
   [english?'Project map':'Карта проектов', 'map', {section:'map'}, 'map'],
   [english?'MTS experience':'Опыт в МТС', 'layers', {section:'experience',work:'access'}, 'MTS'],
 
+  [t('Fullstack-разработчик'), 'code', { section:'home' }, 'fullstack full-stack фуллстак фулстек фуллстек full stack developer'],
   [t('Профиль и контакты'), 'about', { section:'about', topic:0 }, t('иван родыгин почта телеграм telegram github linkedin о себе')],
   [t('Личные проекты'), 'code', { section:'about', topic:1 }, t('Личные проекты')],
   [t('Код и тесты'), 'code', { section:'about', topic:1, code:true }, 'GitHub Vitest Playwright JUnit Dexie ' + t('Личные проекты')],

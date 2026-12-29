@@ -15,23 +15,23 @@ function Pane({x=12,y=12,width=264,height=204,r=19,fill=ink}){
  return <rect x={x} y={y} width={width} height={height} rx={r} fill={fill} stroke="currentColor" strokeOpacity=".36" strokeWidth="1.25"/>
 }
 
-// The same six positions and duplicate chunks as the two-channel transfer example.
 function Mayak(){
- const rows=[['QR',[1,2,4,6]],[l('Звук','Audio'),[2,3,5,6]]];
+ const levels=[6,12,26,18,41,24,12,32,50,28,12,7,20,30,15,41,23,9,17,6];
  return <>
   <Pane x={5} y={20} width={278} height={188}/>
-  {rows.map(([name,blocks],r)=><g key={r} transform={'translate(0 '+(43+44*r)+')'}>
-    <Label x={21} y={22} align="start" size={16}>{name}</Label>
-    {Array.from({length:6},(_,i)=><g key={i} transform={'translate('+(74+i*33)+' 0)'}>
-      <rect width="29" height="32" rx="6" fill={blocks.includes(i+1)?(r?'#92dfc6':'currentColor'):'#242e36'} stroke="currentColor" strokeOpacity=".25"/>
-      <Label x={14.5} y={22} color={blocks.includes(i+1)?ink:'#849eaf'} size={17}>{blocks.includes(i+1)?i+1:'–'}</Label>
-    </g>)}
-  </g>)}
-  <path stroke="currentColor" strokeOpacity=".22" d="M22 138H266"/>
+  <rect x="68" y="37" width="196" height="44" rx="17" fill="currentColor"/>
+  <Label x={166} y={65} size={18} color={ink}>{l('Жду у метро','At the station')}</Label>
+  <g stroke="currentColor" strokeWidth="3.5">
+    <path d="M23 108h5l9-7v27l-9-7h-5zM43 107q6 7 0 14M49 102q11 12 0 24" strokeWidth="2.5"/>
+    {levels.map((h,i)=><path className="pp-wave" key={i} style={{'--delay':i*.032+'s'}} d={'M'+(70+i*7.9)+' '+(114-h/2)+'v'+h}/>)}
+    <g strokeWidth="2.5">
+      <rect x="244" y="98" width="12" height="22" rx="6"/>
+      <path d="M239 114a11 11 0 0 0 22 0M250 125v7M244 132h12"/>
+    </g>
+  </g>
   <g className="pp-change">
     <circle cx="37" cy="170" r="15" fill="#92dfc6"/><Tick x={37} y={170}/>
-    <Label x={64} y={176} align="start" size={18}>{l('Файл собран','File complete')}</Label>
-    <Label x={264} y={176} align="end" size={16} color="currentColor">6 / 6</Label>
+    <Label x={64} y={176} align="start" size={18}>{l('Доставлено','Delivered')}</Label>
   </g>
  </>
 }

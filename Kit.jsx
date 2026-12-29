@@ -12,7 +12,7 @@ export const jobs=['access','messenger','notifications','builder','automation'].
 // Each project keeps the same position in the fan, source list, map and dialog.
 const cards = {
   mayak:{mark:'signal',hue:'#a9dcfc',platform:'Android',stack:'Java / C++',
-    task:tr('Сборка файла из QR и звука','Reassembling a file from QR and audio'),source:'JUnit'},
+    task:tr('Подтверждение доставки','Delivery receipts'),source:'JUnit'},
   prompter:{mark:'star',hue:'#ccafff',platform:'Telegram',stack:'Python / ChatGPT',
     task:tr('Защита черновика','Draft protection'),source:'Python'},
   'edge-switch':{mark:'swipe',hue:'#f9b072',platform:'Windows',stack:'C# / Win32',
@@ -29,6 +29,14 @@ const cards = {
 export const projects=chapters.projects.map(p=>({
   ...p,...cards[p.id],cardName:p.label,
 }));
+export function ProjectSite({project}){
+ if(!project.site)return null;
+ const title=t('Сайт проекта');
+ return <a className="link project-site" href={project.site} target="_blank" rel="noopener noreferrer"
+   aria-label={title+' · '+project.label}>
+   <span className="site-label">{title}</span><span className="site-short">{tr('Сайт','Site')}</span><Icon name="up"/>
+ </a>;
+}
 export const Mts=()=> <img className="mts-icon" src={mtsLogo} alt=""/>;
 export const Art=({id})=><img alt="" className="job-art" src={still(id)}/>;
 export const ProjectMark=({i})=><span className="project-symbol" style={{'--hue':projects[i].hue}}><Icon name={projects[i].mark}/></span>;

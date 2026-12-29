@@ -74,6 +74,23 @@
 .compact .map-bottom .btn{padding:0 13px;font-size:14px;gap:5px;height:41px}
 .compact .map-bottom .rise h3{font-size:18px;justify-content:start}
 .compact .map-bottom .project-symbol,.compact .map-bottom .job-art{width:40px;height:40px}
+@container (width <= 362px) {
+ .compact .map-view .map-bottom{padding:10px;gap:8px;font-size:13px}
+ .compact .map-bottom .rise h3{margin-bottom:3px;font-size:15px}
+ .compact .map-bottom .rise .num{display:none}
+ .compact .map-bottom .project-symbol,.compact .map-bottom .job-art{width:31px;height:31px}
+ .compact .map-bottom .link{font-size:12px}
+}
+@media (height <= 720px) and (width < 560px) {
+ .compact .map-view h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .compact .map-view{padding-block:9px;row-gap:6px}
+ .compact .branch-list .branch{margin-bottom:4px}
+ .compact .job-side .branch{height:59px}
+}
+@media (height <= 620px) and (width < 560px) {
+ .compact .map-view .map-bottom .rise .mut{display:none}
+ .compact .surface:has(.map-view) .topline{height:51px}
+}
 .compact .scene{padding:20px var(--pad) 14px}
 .compact .scene .compact-positions{position:absolute;display:flex;right:calc(var(--pad) + 43px);top:15px;align-items:center}
 .compact-positions button{height:42px;width:20px;display:grid;place-items:center}
@@ -184,10 +201,27 @@
 .compact .fan-facts h3{font-size:clamp(13px,3.54cqw,16px);gap:7px;letter-spacing:0}
 .compact .fan-facts h3::before{width:13px}
 .compact .fan-facts p{font-size:clamp(14px,3.87cqw,18px);line-height:1.36;margin-top:4px}
-.compact .fan-footer{position:static;gap:clamp(5px,3vw,23px)}
+.compact .fan-footer{position:static;gap:clamp(5px,3vw,23px);width:100%;justify-content:center;container:project-actions / inline-size}
+.compact .fan-footer:has(.project-site){gap:clamp(5px,1.5cqw,14px)}
 .compact .fan-footer .link{font-size:14px;gap:3px}
 .compact .fan-footer .link:before{margin-right:clamp(4px,2.4vw,16px)}
 .compact .fan-description .page-dots{--dot-width:clamp(24px,7.8cqw,35px)}
+@container project-actions (width < 495px) {
+  .compact .fan-footer .project-site .site-label{display:none}
+  .compact .fan-footer .project-site .site-short{display:inline}
+  .compact .fan-footer:has(.project-site) .link:before{margin-right:3px}
+  .compact .fan-footer:has(.project-site) .page-dots{--dot-width:clamp(17px,calc((100cqw - 183px)/7),34px)}
+}
+@container project-actions (width < 304px) {
+  .compact .fan-footer:has(.project-site) .link{font-size:13px}
+  .compact .fan-footer:has(.project-site) .link:before{display:none}
+}
+@container (width < 540px) {
+  .compact .map-bottom .project-site .site-label{display:none}
+  .compact .map-bottom .project-site .site-short{display:inline}
+  .compact .map-bottom .row:has(.project-site){flex-wrap:wrap;gap:6px 10px}
+  .compact .map-bottom .link{min-height:38px;gap:4px}
+}
 @media (height <= 790px) {
   .compact .collection{padding-top:10px}
   .compact .collect-top{gap:7px}
@@ -229,7 +263,7 @@
   .compact .fan-space{display:grid;grid-template-columns:34% 1fr;align-items:center;padding:0;min-height:calc(100svh - 160px);--fan:clamp(100px,32svh,178px)}
   .compact .fan-set{position:relative;inset:auto;overflow:clip;height:calc(var(--fan)*1.49);mask-image:linear-gradient(90deg,transparent,#000 17%,#000 85%,transparent)}
   .compact .fan-set .fan-card{top:3%}
-  .compact .fan-description{padding:0 var(--pad) 0 6px;gap:5px}
+  .compact .fan-description{min-width:0;padding:0 var(--pad) 0 6px;gap:5px}
   .compact .fan-heading h2{font-size:clamp(16px,2.4cqw,21px)}
   .compact .fan-facts{display:block}
   .compact .fan-facts h3,.compact .fan-facts p{display:inline;font-size:clamp(13px,1.72cqw,16px);line-height:inherit}
@@ -248,9 +282,10 @@
   .compact .fan-facts{grid-area:2/2/4/3;align-self:start;margin-top:3px}
   .compact .fan-facts>div{line-height:1.08}
   .compact .fan-footer{grid-area:3/1;justify-self:center}
+  .compact .fan-footer:has(.project-site){flex-wrap:wrap;justify-content:center;gap:0 10px}
   .compact .fan-footer .page-dots,.compact .fan-footer .link:before{display:none}
 }
-@media (width < 560px) and (height <= 620px) {
+@media (width < 560px) and (height <= 660px) {
   .compact .surface:has(.collection) .topline{height:51px}
   .compact .surface:has(.collection) .links{height:calc(54px + env(safe-area-inset-bottom))}
   .compact .surface:has(.collection){padding-bottom:calc(54px + env(safe-area-inset-bottom))}

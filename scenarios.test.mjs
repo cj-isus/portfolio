@@ -92,6 +92,22 @@ test('Every project has a distinct use and technical issue in both languages', (
   }
 });
 
+test('Project sites stay separate from source links and share their study entries', () => {
+  const sites = {
+    mayak:'https://cj-isus.github.io/mayak-android/app/',
+    prompter:'https://cj-isus.github.io/ayugram-sufler/',
+    audiosynchronizer:'https://cj-isus.github.io/audio_sync/',
+    avitolog:'https://cj-isus.github.io/avitolog/',
+  };
+  for (const {id,site,repo,school} of chapters.projects) {
+    assert.equal(site,sites[id],id);
+    if (!site) continue;
+    assert.notEqual(site,repo);
+    if (school) assert.equal(chapterFor({section:'education',detail:id}).site,site);
+  }
+  assert.equal(translations['Сайт проекта'],'Project site');
+});
+
 test('Experience summaries lead to the corresponding technical explanations', () => {
   const jobs = experience.filter(job => job.contributions);
   assert.equal(jobs.length, 5);
@@ -431,6 +447,9 @@ test('Full personal project names are shared by the card deck, search and projec
   const prototype=skillItems.find(item=>item.name==='Веб-прототипы');
   assert.match(prototype.note,/Авитолога.*торгом/);
   assert.match(translations[prototype.note],/comparison and negotiation/);
+  const mayak=chapters.projects.find(item=>item.id==='mayak');
+  assert.match(mayak.purpose,/Ультразвуковой мессенджер/);
+  assert.equal(translations[mayak.purpose],'Ultrasonic messenger');
   const buyer=chapterFor({section:'education',detail:'avitolog'});
   assert.equal(buyer,chapterFor({section:'about',topic:1,detail:'avitolog'}));
   assert.match(buyer.purpose,/покупателя/);

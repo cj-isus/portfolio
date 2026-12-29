@@ -19,7 +19,7 @@
 .fan-card[data-side="1"] :is(.card-caption,.card-meta){text-align:right}
 .fan-card[data-side="1"] .card-caption{justify-content:flex-end}
 .fan-description{position:absolute;inset:568px 0 0;z-index:5;pointer-events:none;justify-content:flex-start}
-.fan-description :is(button,.fan-facts){pointer-events:auto}
+.fan-description :is(button,a,.fan-facts){pointer-events:auto}
 .fan-heading{display:grid;grid-template-columns:52px 662px 52px;align-items:center;text-align:center}
 .fan-heading h2{line-height:1.1;font-size:33px;font-weight:550;letter-spacing:-.035em;text-wrap:balance}
 .open-project{font:inherit;letter-spacing:inherit;text-align:center;min-height:44px;text-wrap:balance}
@@ -35,6 +35,12 @@
 .fan-footer .link svg{font-size:17px;color:var(--project-color);transition:translate .24s var(--ease)}
 .fan-footer .link:hover svg{translate:2px -2px}
 .fan-footer .page-dots{--tint:var(--project-color)}
+.project-site{white-space:nowrap}
+.project-site .site-short{display:none}
+.fan-footer .project-site{color:var(--project-color)}
+.fan-footer .project-site:is(:hover,:focus-visible){color:var(--w)}
+.inspector-actions .project-site{color:var(--o);font-size:17px;min-height:44px}
+.inspector-actions .project-site:is(:hover,:focus-visible){color:var(--w)}
 .proof-grid{display:grid;grid-template-columns:578px minmax(0,1fr);gap:59px;margin-top:47px}
 .proof-list .label{height:35px;font-size:13px;padding:0 18px}
 .proof-row{height:94px;border:1px solid transparent;border-bottom-color:var(--thin);padding:0 18px;transition:background .3s}

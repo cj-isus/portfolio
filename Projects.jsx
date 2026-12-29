@@ -4,7 +4,7 @@ import { t } from './locale.js';
 import { nextIndex,reduce } from './navigation.js';
 import { useArrows,useSwipe } from './ui.jsx';
 import { PaginationDots,springs } from './Motion.jsx';
-import { tr,projects,ProjectMark,Tools } from './Kit.jsx';
+import { tr,projects,ProjectMark,ProjectSite,Tools } from './Kit.jsx';
 import { ListingRace } from './ListingRace.jsx';
 import { sources } from './evidence.js';
 import './collection.css';
@@ -83,6 +83,7 @@ function Fan({index,select,open}){
       <button className="link" onClick={()=>open(index)} aria-haspopup="dialog">
         {tr('Подробнее','Details')}<Icon name="up"/>
       </button>
+      <ProjectSite project={project}/>
     </div>
   </div>
  </div>
@@ -120,7 +121,10 @@ function CodePanel({i,open,openSkill}){
   {sources[p.id]&&<><div className="line"/><div className="code-links between"><b className="row g9"><Icon name="code"/>{tr('Исходники','Source')}</b>
    <div className="row g16">{sources[p.id].map(({label,url})=><a key={url} className="link" href={url} target="_blank" rel="noreferrer">{label}<Icon name="up"/></a>)}</div>
   </div></>}
-  {listing&&<button className="link small mut" onClick={()=>open(i,false)}>{t("Открыть пример торга")}<Icon name="right"/></button>}
+  <div className="row g24 inspector-actions">
+    {listing&&<button className="link small mut" onClick={()=>open(i,false)}>{t("Открыть пример торга")}<Icon name="right"/></button>}
+    <ProjectSite project={p}/>
+  </div>
  </article>
 }
 function CodeList({index,select,open,openSkill}){

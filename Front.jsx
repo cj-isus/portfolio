@@ -2,13 +2,13 @@ import React,{useState,useRef} from 'react';
 import { Icon } from './Icon.jsx';
 import { Portrait } from './Portrait.jsx';
 import { Magnetic } from './Motion.jsx';
-import { tr,jobs,projects,ProjectMark,Art,Tools,Orbit,Mts } from './Kit.jsx';
+import { tr,jobs,projects,ProjectMark,ProjectSite,Art,Tools,Orbit,Mts } from './Kit.jsx';
 import { sources } from './evidence.js';
 import { nextIndex,reduce } from './navigation.js';
 import { useArrows,useSwipe } from './ui.jsx';
 import portrait from './assets/portrait.jpg';
 import ember from './assets/sculptures/ember.webp';
-import { english,t } from './locale.js';
+import { t } from './locale.js';
 import './front.css';
 
 export function Front({navigate,openSkill}){
@@ -24,9 +24,9 @@ export function Front({navigate,openSkill}){
    <div className="intro-right">
     <div className="copper" ref={art}><Orbit/><img src={ember} alt=""/></div>
     <div className="headline">
-     <div className="kicker">React &nbsp; / &nbsp; TypeScript</div>
-     <h1 id="page-heading" tabIndex={-1}>Frontend{english?'':'-'}<br/><em>{tr('разработчик','Developer')}</em></h1>
-     <p>{t('В МТС самостоятельно разработал три модуля — группы и права доступа, мессенджер и уведомления.')}<span className="builder-credit"> {t('Участвовал в создании конструктора страниц.')}</span></p>
+     <div className="kicker">React &nbsp; / &nbsp; TypeScript &nbsp; / &nbsp; Python &nbsp; / &nbsp; FastAPI</div>
+     <h1 id="page-heading" tabIndex={-1} aria-label={t('Fullstack-разработчик')}>{tr('Fullstack-','Full-Stack')}<br/><em>{tr('разработчик','Developer')}</em></h1>
+     <p>{t('В МТС самостоятельно разработал интерфейсы и серверную часть трёх модулей — мессенджера, уведомлений и управления доступом.')}<span className="builder-credit"> {t('Участвовал в создании конструктора страниц.')}</span></p>
      <Tools items={['React','TypeScript','Python']} openSkill={openSkill}/>
      <div className="row g24 intro-actions">
        <Magnetic id="show-experience" className="btn fill" onClick={()=>go('access')}>{tr('Смотреть работы','Explore my work')}<Icon name="right"/></Magnetic>
@@ -83,7 +83,7 @@ export function ProjectMap({navigate,route}){
   <Branches selected={chosen}/>
   <h1 id="page-heading" tabIndex={-1}>{tr('Карта','Project')} <em className="accent">{tr('проектов','map')}</em></h1>
   <button className="origin" onClick={()=>navigate({section:'about',topic:0})}>
-   <img alt="" src={portrait}/><b>{t('Иван Родыгин')}</b><span className="mut">{tr('Frontend-разработчик','Frontend developer')}</span>
+   <img alt="" src={portrait}/><b>{t('Иван Родыгин')}</b><span className="mut">{t('Fullstack-разработчик')}</span>
   </button>
   <section className="branch-list job-side"><h3 className="row g12"><Mts/>{tr('Опыт в МТС','MTS work')}<span className="tiny mut">05</span></h3>{nodes(jobs,false)}</section>
   <section className="branch-list own-side"><h3 className="row g12"><Icon name="code"/>{t('Личные проекты')}<span className="tiny mut">07</span></h3>{nodes(projects,true)}</section>
@@ -94,6 +94,7 @@ export function ProjectMap({navigate,route}){
      <div className="mut">{personal?item.purpose:item.compact}</div></div>
    </div>
    <div className="row g32">
+    {personal && <ProjectSite project={item}/>}
     {(!personal || sources[item.id]) && <button className="link" onClick={()=>enter(chosen,true)}>{personal?t('Код и тесты'):i===4?tr('Пример','Example'):tr('Интерфейс','Interface')}<Icon name="up"/></button>}
     <button className="btn fill" onClick={()=>enter(chosen)}>{personal?tr('Открыть','Open'):tr('Мой вклад','My work')}<Icon name="right"/></button>
    </div>

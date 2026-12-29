@@ -29,7 +29,7 @@ export const proof = {
 export const sources = {
   windows: [proof.match, proof.restore],
   prompter: [proof.draft, proof.typing, proof.undo],
-  mayak: [proof.hybrid, proof.assembly, proof.receipt, proof.receive],
+  mayak: [proof.receipt, proof.receive, proof.hybrid, proof.assembly],
   snowden: [proof.state, proof.race, proof.pages],
   avitolog: [proof.write, proof.limit, proof.criteria],
   audiosynchronizer: [proof.clock, proof.position, proof.frames],

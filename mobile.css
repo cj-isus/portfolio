@@ -20,8 +20,9 @@
 .compact .desk .btn{font-size:16px;height:50px}
 .compact .desk .small{font-size:14px}
 .compact .desk .circle{width:40px;height:40px}
-.compact .intro{padding:18px var(--pad) 4px;display:block}
-.compact .intro .portrait-cover{width:100%;max-width:490px;margin:auto;height:clamp(310px,100svh - 386px - env(safe-area-inset-bottom),560px);padding:19px;border-radius:22px;display:flex;flex-direction:column;justify-content:flex-end;--inset:19px}
+.compact .intro{padding:18px var(--pad) 4px;display:flex;flex-direction:column;gap:0;min-height:calc(100svh - 144px - env(safe-area-inset-bottom))}
+.compact .intro .intro-right{flex:none}
+.compact .intro .portrait-cover{width:100%;max-width:490px;margin:0 auto;flex:1 0 268px;height:auto;max-height:560px;padding:19px;border-radius:22px;display:flex;flex-direction:column;justify-content:flex-end;--inset:19px}
 .compact .intro .portrait-cover .portrait-type h1{font-size:clamp(32px,10.6cqw,55px);white-space:nowrap}
 .compact .intro .portrait-hit img{object-position:center 34%}
 .compact .intro .portrait-type p{font-size:clamp(14px,4cqw,19px);margin-top:13px;gap:8px}
@@ -48,9 +49,9 @@
  .compact .intro .portrait-type p{margin-top:7px}
  .compact .intro .contacts{margin-top:9px;padding-top:5px}
 }
-@media(max-height:660px){
+@media(max-height:710px){
  .compact .intro{padding-top:10px}
- .compact .intro .portrait-cover{height:clamp(268px,100svh - 300px - env(safe-area-inset-bottom),350px)}
+ .compact .intro .portrait-hit img{object-position:center 63%}
  .compact .intro .headline{margin-top:10px}
  .compact .intro .headline>p{font-size:14px;margin-bottom:0}
  .compact .intro .headline .tools{display:none}
@@ -342,8 +343,8 @@
 .compact .academic .study-extra{padding-top:0;border:none}
 .compact .academic .study-extra a{min-height:44px;color:var(--o)}
 .compact .academic .study-extra p{font-size:16px;gap:6px}
-.compact .academic .prints-study{max-width:min(100%,48svh);align-self:center}
-.compact .academic .prints-study figure+figure{margin-top:min(28cqw,15svh)}
+.compact .academic .prints-study{width:min(100%,clamp(252px,100svh - 540px,420px));align-self:center}
+.compact .academic .prints-study figure+figure{margin-top:min(25cqw,12svh)}
 .compact .degree{font-size:11px;letter-spacing:.03em;gap:4px;padding-left:44px;min-height:34px}
 .compact .degree span{font-size:12px}
 .compact .degree span:before{margin-right:5px}
@@ -373,7 +374,7 @@
 .compact .sports .volley-links{justify-content:center;justify-self:center;gap:20px}
 .compact .sport-stack .volley-print{border-radius:12px}
 @media(max-width:370px){
- .compact .intro .portrait-cover{padding:14px}
+ .compact .intro .portrait-cover{padding:14px 14px 10px}
  .compact .intro .headline .tools{gap:10px;font-size:13px}
  .compact .story .mail svg,.compact .intro .contacts .mail svg{display:none}
  .compact .story .mail{font-size:13px}

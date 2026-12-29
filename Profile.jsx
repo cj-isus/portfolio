@@ -1,6 +1,6 @@
 import { t } from './locale.js';
 import React from 'react';
-import { article } from './content.js';
+import { Publication } from './Publication.jsx';
 import { Collection } from './Projects.jsx';
 import { tr, Orbit } from './Kit.jsx';
 import { Arrow, Back, Photo } from './ui.jsx';
@@ -18,6 +18,7 @@ import './personal.css';
 export function Education({ openDetail }) {
   const [degree,select]=React.useState(1);
   return <div className="academic" data-degree={degree}>
+    <Publication extended/>
     <div className="prints-study">
       <Orbit/>
       <figure><Photo className="graduation-shot" src={graduation} alt={t("Иван Родыгин на выпускном в Технологическом университете им. А. А. Леонова")}
@@ -30,7 +31,6 @@ export function Education({ openDetail }) {
     <div className="study-words">
       <header className="study-head">
         <h1 id="page-heading" tabIndex={-1}>{t("Образование")}</h1>
-
       </header>
       <div className="segment degree-switch" role="group" aria-label={t('Образование')}>
         {[t('Магистратура'),t('Бакалавриат'),tr('Ещё','More')].map((label,i)=>
@@ -68,12 +68,10 @@ export function Education({ openDetail }) {
       </ol>
       <footer className="study-extra">
         <div><Icon name="code"/><p><strong>{t("Яндекс Лицей · Python")}</strong><span>{t("ЦДООШ Кирова · математика, физика, биология")}</span></p></div>
-        <a href={article} target="_blank" rel="noreferrer">{t("Статья ВАК о сетях 5G")} <Arrow direction="up"/></a>
       </footer>
     </div>
   </div>;
 }
-
 
 export function About(props) {
   if (props.route.topic === 1) return <Collection {...props}/>;

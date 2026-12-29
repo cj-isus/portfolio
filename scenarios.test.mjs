@@ -7,11 +7,23 @@ import assert from 'node:assert/strict';
 import { grants, visibleRange, initialSession, updateTicket } from './previewLogic.ts';
 import {checkTeams, grantsForMember, compareRoster, saveDraft, publishDraft, recordAttempt} from './workScenarios.ts';
 import { sources } from './evidence.js';
-import { experience, skillItems, relatedWork } from './content.js';
+import { experience, skillItems, relatedWork, publication } from './content.js';
 import { startingChapters, chapterFor, chapters, chaptersFor, firstChapter, relatedChapters } from './chapters.js';
 import { matchLayout, pageRights, missingActions, groupActions, channels, onMoveIn, applyStatusReply, resolveDraft } from './scenarios.js';
 import translations from './english.js';
 import { hashFor, readRoute } from './navigation.js';
+
+test('The paper links to the publisher and retains both bylines and the full title', () => {
+  assert.equal(publication.year, 2026);
+  assert.equal(publication.url, 'https://resources.today/05INOR126.html');
+  assert.equal(publication.pdf, 'https://resources.today/PDF/05INOR126.pdf');
+  assert.match(publication.topic, /5G/);
+  assert.match(translations[publication.topic], /5G/);
+  assert.match(publication.authors, /Родыгин.*Шульженко/);
+  assert.match(translations[publication.authors], /Rodygin.*Shulzhenko/);
+  assert.match(publication.title, /системного анализа.*трафика.*нестационарных нагрузок/);
+  assert.match(translations[publication.title], /systems analysis.*traffic.*non-stationary loads/);
+});
 
 test('The same three MTS modules are attributed to independent work in both languages', () => {
   const solo = experience.filter(job => job.solo);

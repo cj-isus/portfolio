@@ -10,6 +10,7 @@ import portrait from './assets/portrait.jpg';
 import ember from './assets/sculptures/ember.webp';
 import { t } from './locale.js';
 import './front.css';
+import { Publication } from './Publication.jsx';
 
 export function Front({navigate,openSkill}){
  const art=useRef(null);
@@ -31,6 +32,7 @@ export function Front({navigate,openSkill}){
      <div className="row g24 intro-actions">
        <Magnetic id="show-experience" className="btn fill" onClick={()=>go('access')}>{tr('Смотреть работы','Explore my work')}<Icon name="right"/></Magnetic>
        <button className="link" id="show-map" onClick={()=>navigate({section:'map'})}><Icon name="map"/>{tr('Карта проектов','Project map')}</button>
+       <Publication/>
      </div>
     </div>
     <div className="quick">

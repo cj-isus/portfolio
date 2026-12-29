@@ -1,6 +1,13 @@
 import { english, t } from './locale.js';
 export const github = 'https://github.com/cj-isus';
-export const article = 'https://doi.org/10.15862/05INOR126';
+export const publication = {
+  year: 2026,
+  url: english ? 'https://resources.today/en/05INOR126.html' : 'https://resources.today/05INOR126.html',
+  pdf: 'https://resources.today/PDF/05INOR126.pdf',
+  topic: t('Прогноз нагрузки в сетях 5G'),
+  title: t('Применение системного анализа для моделирования трафика в мобильных сетях пятого поколения с интеграцией методов машинного обучения для предиктивной аналитики нестационарных нагрузок'),
+  authors: t('И. Р. Родыгин, С. Н. Шульженко'),
+};
 
 export const team = t('Функциональная группа аналитики и автоматизации Дирекции развития и координации сети ПАО «МТС»');
 

@@ -1,7 +1,7 @@
 import { t, english } from './locale.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon.jsx';
-import { experience, skillItems, skills } from './content.js';
+import { experience, skillItems, skills, publication } from './content.js';
 import { nextIndex } from './navigation.js';
 import { chapters } from './chapters.js';
 import { still } from './Art.jsx';
@@ -17,7 +17,7 @@ const pages = [
   [t('Код и тесты'), 'code', { section:'about', topic:1, code:true }, 'GitHub Vitest Playwright JUnit Dexie ' + t('Личные проекты')],
   [t('Вне работы'), 'layers', { section:'about', topic:2 }, t('хобби спорт теннис плавание тяжелая атлетика алиса')],
   [t('Волейбол'), 'sport', { section:'volleyball' }, t('лига чемпионов лчб мсси pinkov фото галерея')],
-  [t('Образование'), 'education', { section:'education' }, t('вшэ фкн леонова яндекс прикладная информатика диплом ии маркетинг вак статья')],
+  [t('Образование'), 'education', { section:'education' }, t('вшэ фкн леонова яндекс прикладная информатика диплом ии маркетинг')],
   [t('Навыки'), 'skills', { section:'skills' }, t('технологии инструменты стек')],
 ];
 const normalize = str => str.toLowerCase().replaceAll('ё', 'е').trim();
@@ -27,6 +27,9 @@ const index = [
     keywords: [project.label, project.tools?.join(' '), project.detail, project.intro, project.contributions?.map(x=>x.title).join(' ')].join(' '),
     route: { section:project.id==='telemetry'?'work':'experience', work:project.id, shot:0 },
   })),
+  {label:publication.topic, icon:'file', hint:t('Статья ВАК'),
+    keywords:[publication.title,publication.authors,publication.year,'вак vak статья научная публикация research paper 5g 5г doi 10.15862/05INOR126'].join(' '),
+    route:{section:'education'}},
   ...pages.map(([label, icon, route, keywords]) => ({label, icon, route, keywords, hint:t('Раздел')})),
   {label:t('Одновременная запись в Dexie'), icon:'code', hint:t('Авитолог'),
     keywords:'Avitolog Dexie IndexedDB ' + t('Тест лимита'), route:{section:'about', topic:1, code:true, detail:'avitolog'}},

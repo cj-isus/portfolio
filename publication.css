@@ -1,0 +1,60 @@
+.paper-card {
+  pointer-events:auto;
+  container:paper / inline-size;
+  position:relative;
+  color:var(--w);
+  border:1px solid #ffb47a55;
+  border-radius:1.125rem;
+  background:linear-gradient(106deg,#38251e 0%,#211917 100%);
+  transition:border-color .22s,box-shadow .22s;
+}
+.paper-card:focus-within,.paper-card:hover {border-color:#ffae7fbb;box-shadow:0 6px 25px #ff8e3612}
+.paper-link {display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;border-radius:inherit;text-align:left}
+.paper-mark {flex:none;width:2.85rem;height:auto}
+.paper-sheet {transform-origin:24px 46px;transform:rotate(5deg);transition:transform .35s var(--ease)}
+.paper-link:is(:hover,:focus-visible) .paper-sheet {transform:translate(1px,-2px) rotate(10deg)}
+.paper-copy {display:grid;gap:.36rem;min-width:0;flex:1}
+.paper-meta {display:flex;align-items:center;gap:.67em;color:var(--o);font:600 .87rem/1.2 'Onest Variable',sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.paper-meta span {font-weight:450;color:#efc8af;letter-spacing:.03em}
+.paper-meta span::before {content:'·';margin-right:.67em}
+.paper-copy strong {font-size:1.29rem;font-weight:540;line-height:1.19;letter-spacing:-.023em;text-wrap:balance}
+.paper-link>svg:last-child,.paper-pdf svg {flex:none;width:1.34rem;height:1.34rem;color:var(--o);transition:transform .2s var(--ease)}
+.paper-link:is(:focus-visible,:hover)>svg:last-child,.paper-pdf:is(:focus-visible,:hover) svg {transform:translate(2px,-2px)}
+.paper-link:focus-visible,.paper-pdf:focus-visible {outline:2px solid var(--o);outline-offset:3px}
+.intro-actions {position:relative}
+.paper-intro {width:27.5rem;margin-left:auto}
+html:not(.compact) .intro-actions {height:3.6rem}
+html:not(.compact) .paper-study .paper-topic,.compact .paper-study .paper-title {display:none}
+.paper-study {z-index:1;align-self:end;grid-area:2/1}
+.paper-study .paper-link {align-items:flex-start;padding:1.1rem 1.35rem;gap:.5rem}
+.paper-study .paper-copy {gap:.55rem}
+.paper-study strong {font-size:1.125rem;line-height:1.24;text-wrap:pretty}
+.paper-authors {color:#ebcdb9;font-size:1rem;line-height:1.25;padding-right:4.2rem}
+.paper-pdf {position:absolute;bottom:.48rem;right:.65rem;display:inline-flex;align-items:center;gap:.25rem;min-height:2.5rem;padding:0 .65rem;border-radius:1.8rem;font-size:1rem;font-weight:550;color:var(--o)}
+.paper-pdf:hover {background-color:#ffad7a14}
+.paper-pdf svg {width:1.1rem;height:1.1rem}
+html:not(.compact) .academic {grid-template-rows:632px auto;row-gap:1.2rem;padding-top:42px}
+html:not(.compact) .academic .study-words {grid-area:1/2/3/3}
+html:not(.compact) .academic .prints-study {grid-area:1/1;padding-top:38px}
+.compact .intro .paper-intro {width:100%;margin:0}
+.compact .intro .paper-link {gap:.8rem;padding:.68rem .88rem}
+.compact .intro .paper-mark {width:2rem}
+.compact .intro .paper-copy strong {font-size:1rem}
+.compact .paper-meta {font-size:.73rem}
+.compact .paper-study {align-self:stretch}
+.compact .paper-study .paper-link {padding:.78rem .94rem}
+.compact .paper-study .paper-copy {gap:.4rem}
+.compact .paper-study strong {font-size:.99rem}
+.compact .paper-authors {font-size:.875rem}
+.compact .paper-pdf {right:.35rem;bottom:.22rem;min-height:2.75rem;font-size:.86rem}
+@container paper (width < 325px) {
+  .compact .intro .paper-mark {width:1.65rem}
+  .compact .intro .paper-link {gap:.55rem;padding:.59rem .7rem}
+  .compact .intro .paper-copy strong {font-size:.912rem}
+  .paper-link>svg:last-child {width:1.05rem;height:1.05rem}
+  .compact .paper-study strong {font-size:.93rem}
+  .compact .paper-study .paper-link {gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .paper-card,.paper-card * {transition:none!important}
+}
